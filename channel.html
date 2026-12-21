@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="قناة Zawya | زاوية على يوتيوب — أسرار وحقائق غريبة بشرح بسيط، وفيديو جديد كل يوم." />
+<link rel="icon" href="data:," />
+<title>قناة Zawya | زاوية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0f1a2e; --card:#14233c; --card2:#182a47;
+    --line:rgba(125,180,255,.18); --text:#eef4ff; --muted:#9db4d4;
+    --blue:#2ea8ff; --blue2:#6fd3ff; --gold:#ffb627; --gold2:#ffd166;
+    --green:#2ee6a8; --red:#ff5d73; --yt:#ff0033; --radius:20px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Cairo",system-ui,sans-serif; color:var(--text);
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(46,168,255,.22), transparent 60%),
+      radial-gradient(700px 420px at 0% 110%, rgba(255,182,39,.13), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+    min-height:100vh; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),0px);
+  }
+  a{color:inherit}
+  .wrap{max-width:1020px; margin:0 auto; padding:14px 16px 56px}
+
+  .topbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:6px 0 14px}
+  .brand{display:flex; align-items:center; gap:9px; font-weight:900; font-size:19px; text-decoration:none}
+  .brand .mark{
+    width:38px;height:38px;border-radius:11px; display:grid;place-items:center; flex:none;
+    background:linear-gradient(135deg,var(--blue),#1663c7); color:#fff; font-size:20px; font-weight:900;
+    box-shadow:0 0 18px rgba(46,168,255,.55);
+  }
+  .brand small{display:block; font-size:11px; color:var(--muted); font-weight:700; line-height:1}
+  .game-link{margin-inline-start:auto; display:inline-flex; align-items:center; min-height:44px;
+    text-decoration:none; background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#08111f;
+    border-radius:999px; padding:8px 18px; font-weight:900; font-size:14.5px;
+    box-shadow:0 6px 20px rgba(255,182,39,.35)}
+
+  .hero{text-align:center; padding:26px 8px 8px}
+  .hero .badge{
+    display:inline-block; padding:6px 16px; border-radius:999px; font-weight:800; font-size:14px;
+    color:var(--gold2); border:1px solid rgba(255,182,39,.45); background:rgba(255,182,39,.08);
+  }
+  .hero h1{
+    margin:14px 0 4px; font-size:clamp(42px,10vw,76px); font-weight:900; line-height:1.2;
+    background:linear-gradient(90deg,var(--blue2),var(--blue) 45%,var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 22px rgba(46,168,255,.35));
+  }
+  .hero .handle{direction:ltr; unicode-bidi:embed; color:var(--blue2); font-weight:900; font-size:18px; margin:0 0 10px}
+  .hero p.sub{margin:0 auto; max-width:560px; color:var(--muted); font-size:17px; font-weight:600; line-height:1.8}
+  .subscribe-btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:22px; min-height:52px;
+    background:linear-gradient(135deg,#ff3355,var(--yt)); color:#fff; text-decoration:none;
+    border-radius:999px; padding:13px 34px; font-size:18px; font-weight:900;
+    box-shadow:0 10px 28px rgba(255,0,51,.4);
+  }
+  .subscribe-btn:hover,.subscribe-btn:focus-visible{filter:brightness(1.12)}
+  .subscribe-btn .play{
+    width:26px;height:26px;border-radius:8px; background:#fff; color:var(--yt);
+    display:grid; place-items:center; font-size:13px; line-height:1;
+  }
+
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:820px; margin:30px auto 0}
+  .stat{
+    background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px 12px; text-align:center;
+  }
+  .stat .value{font-size:30px; font-weight:900; line-height:1.2; color:var(--gold2)}
+  .stat .label{color:var(--muted); font-size:13.5px; font-weight:800; line-height:1.7}
+  .goal{max-width:820px; margin:14px auto 0; background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px}
+  .goal .row{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-weight:900; font-size:15px}
+  .goal .row span:last-child{color:var(--gold2)}
+  .goal .track{height:14px; border-radius:999px; background:#0c1930; border:1px solid var(--line);
+    margin-top:10px; overflow:hidden}
+  .goal .fill{height:100%; width:84%; border-radius:999px;
+    background:linear-gradient(90deg,var(--blue),var(--gold)); box-shadow:0 0 14px rgba(255,182,39,.5)}
+  .goal p{margin:9px 0 0; color:var(--muted); font-size:13.5px; font-weight:700; line-height:1.7}
+
+  .section-head{text-align:center; margin:44px 0 6px}
+  .section-head h2{margin:0; font-size:clamp(26px,6vw,36px); font-weight:900}
+  .section-head p{margin:6px auto 0; max-width:560px; color:var(--muted); font-weight:600; line-height:1.8}
+
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px}
+  .video-card{
+    display:block; text-decoration:none; overflow:hidden; border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
+    transition:transform .18s ease, border-color .18s ease;
+  }
+  .video-card:hover,.video-card:focus-visible{transform:translateY(-3px); border-color:rgba(111,211,255,.55)}
+  .thumb{position:relative; aspect-ratio:16/9; background:#0c1930; overflow:hidden}
+  .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .thumb .fallback{
+    position:absolute; inset:0; display:none; place-items:center; text-align:center; padding:16px;
+    background:linear-gradient(135deg,#1663c7,var(--blue) 45%,#8a5a00);
+    font-size:34px; line-height:1.4;
+  }
+  .thumb.no-thumb img{display:none}
+  .thumb.no-thumb .fallback{display:grid}
+  .thumb .date{
+    position:absolute; bottom:10px; inset-inline-start:10px; padding:4px 12px; border-radius:999px;
+    background:rgba(8,17,31,.85); border:1px solid rgba(255,209,102,.5); color:var(--gold2);
+    font-size:12.5px; font-weight:900;
+  }
+  .video-card .body{padding:14px 16px 16px}
+  .video-card h3{margin:0; font-size:16.5px; font-weight:900; line-height:1.65}
+  .video-card .watch{margin-top:8px; color:var(--blue2); font-size:13.5px; font-weight:900}
+  .note{text-align:center; color:var(--muted); font-weight:700; line-height:1.9; margin:20px auto 0; max-width:640px}
+
+  .game-cta{
+    margin-top:44px; text-align:center; border-radius:26px; padding:32px 20px;
+    background:
+      radial-gradient(520px 240px at 50% -20%, rgba(255,182,39,.25), transparent 65%),
+      linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid rgba(255,209,102,.4);
+  }
+  .game-cta h2{margin:0 0 8px; font-size:clamp(26px,6vw,36px); font-weight:900}
+  .game-cta p{margin:0 auto; max-width:560px; color:var(--muted); font-weight:600; line-height:1.85}
+  .play-btn{
+    display:inline-flex; align-items:center; min-height:52px; margin-top:20px;
+    background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#08111f; text-decoration:none;
+    border-radius:999px; padding:13px 34px; font-size:18px; font-weight:900;
+    box-shadow:0 10px 28px rgba(255,182,39,.35);
+  }
+  .play-btn:hover,.play-btn:focus-visible{filter:brightness(1.06)}
+
+  footer{text-align:center; color:var(--muted); font-weight:700; font-size:14px; margin-top:44px; line-height:1.9}
+  footer .handle{direction:ltr; unicode-bidi:embed; color:var(--blue2); font-weight:900}
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .stat{padding:14px 12px}
+    .brand small{display:none}
+    .hero{padding-top:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s !important; transition-duration:.001s !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">ز</span>
+      <span>Zawya | زاوية<small>قناة يوتيوب</small></span>
+    </a>
+    <a class="game-link" href="index.html">العب لعبة زاوية 🎮</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">قناة شرح وحقائق بالعربية</span>
+      <h1>Zawya | زاوية</h1>
+      <p class="handle">@ZawyaMedia-w7q</p>
+      <p class="sub">أسرار وحقائق غريبة بشرح بسيط، فيديو جديد كل يوم 1 ظهرًا بتوقيت قطر — من زوايا التاريخ والعلم والتقنية والألعاب، بفيديوهات قصيرة بتوصلك المعلومة بدقيقة.</p>
+      <a class="subscribe-btn" href="https://www.youtube.com/@ZawyaMedia-w7q" target="_blank" rel="noopener">
+        <span class="play" aria-hidden="true">▶</span>
+        اشترك بالقناة
+      </a>
+    </section>
+
+    <section class="stats" aria-label="أرقام القناة">
+      <div class="stat">
+        <div class="value">84</div>
+        <div class="label">مشتركًا حتى الآن</div>
+      </div>
+      <div class="stat">
+        <div class="value">100</div>
+        <div class="label">الهدف قبل نهاية السنة</div>
+      </div>
+      <div class="stat">
+        <div class="value">كل يوم</div>
+        <div class="label">فيديو جديد الساعة 1 ظهرًا بتوقيت قطر</div>
+      </div>
+    </section>
+
+    <section class="goal" aria-label="تقدم هدف المشتركين">
+      <div class="row"><span>الطريق إلى 100 مشترك</span><span>84 من 100</span></div>
+      <div class="track" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="84 من 100 مشترك">
+        <div class="fill"></div>
+      </div>
+      <p>بقي 16 مشتركًا بس على الهدف قبل نهاية 2026 — اشتراكك ممكن يكون هو اللي بيكمل الرقم.</p>
+    </section>
+
+    <section aria-labelledby="videos-title">
+      <div class="section-head">
+        <h2 id="videos-title">من فيديوهات القناة</h2>
+        <p>مختارات من فيديوهات القناة المنشورة — كل فيديو بيفتح على يوتيوب.</p>
+      </div>
+
+      <div class="grid">
+        <a class="video-card" href="https://youtube.com/shorts/opgVUvAmdjo" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="https://i.ytimg.com/vi/opgVUvAmdjo/hqdefault.jpg" alt="غلاف فيديو: ليش سعر تذكرة الطيران بيطير فجأة؟" loading="lazy"
+                 onerror="this.closest('.thumb').classList.add('no-thumb')">
+            <div class="fallback" aria-hidden="true">✈️💸</div>
+            <span class="date">جديد اليوم</span>
+          </div>
+          <div class="body">
+            <h3>ليش سعر تذكرة الطيران بيطير فجأة؟ ✈️💸</h3>
+            <div class="watch">شاهد على يوتيوب ▶</div>
+          </div>
+        </a>
+
+        <a class="video-card" href="https://youtube.com/shorts/k4q9qXbvi1w" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="https://i.ytimg.com/vi/k4q9qXbvi1w/hqdefault.jpg" alt="غلاف فيديو: وقف السكرول! اقتراحك ممكن يصير الحلقة الجاية" loading="lazy"
+                 onerror="this.closest('.thumb').classList.add('no-thumb')">
+            <div class="fallback" aria-hidden="true">🎤💡</div>
+            <span class="date">847 مشاهدة</span>
+          </div>
+          <div class="body">
+            <h3>وقف السكرول! اقتراحك ممكن يصير الحلقة الجاية 🎤💡</h3>
+            <div class="watch">شاهد على يوتيوب ▶</div>
+          </div>
+        </a>
+
+        <a class="video-card" href="https://youtube.com/shorts/x3_QG9JyfyI" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="https://i.ytimg.com/vi/x3_QG9JyfyI/hqdefault.jpg" alt="غلاف فيديو: وصلنا 50 مشترك! والهدف 100 قبل نهاية السنة" loading="lazy"
+                 onerror="this.closest('.thumb').classList.add('no-thumb')">
+            <div class="fallback" aria-hidden="true">🚀</div>
+            <span class="date">1K مشاهدة</span>
+          </div>
+          <div class="body">
+            <h3>وصلنا 50 مشترك! والهدف 100 قبل نهاية السنة 🚀</h3>
+            <div class="watch">شاهد على يوتيوب ▶</div>
+          </div>
+        </a>
+
+        <a class="video-card" href="https://youtube.com/shorts/_xK0XDCTSMo" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="https://i.ytimg.com/vi/_xK0XDCTSMo/hqdefault.jpg" alt="غلاف فيديو: أبعد نقطة في المحيط… أقرب جيرانك فيها رواد الفضاء!" loading="lazy"
+                 onerror="this.closest('.thumb').classList.add('no-thumb')">
+            <div class="fallback" aria-hidden="true">🌊🛰️</div>
+            <span class="date">828 مشاهدة</span>
+          </div>
+          <div class="body">
+            <h3>أبعد نقطة في المحيط… أقرب جيرانك فيها رواد الفضاء! 🌊🛰️</h3>
+            <div class="watch">شاهد على يوتيوب ▶</div>
+          </div>
+        </a>
+
+        <a class="video-card" href="https://youtube.com/shorts/N_f7BSbt61Y" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="https://i.ytimg.com/vi/N_f7BSbt61Y/hqdefault.jpg" alt="غلاف فيديو: ليش تعلق الأغنية في راسك وما تطلع؟" loading="lazy"
+                 onerror="this.closest('.thumb').classList.add('no-thumb')">
+            <div class="fallback" aria-hidden="true">🎵🧠</div>
+            <span class="date">605 مشاهدة</span>
+          </div>
+          <div class="body">
+            <h3>ليش تعلق الأغنية في راسك وما تطلع؟ 🎵🧠</h3>
+            <div class="watch">شاهد على يوتيوب ▶</div>
+          </div>
+        </a>
+
+        <a class="video-card" href="https://youtube.com/shorts/gfrGIcVt2JY" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="https://i.ytimg.com/vi/gfrGIcVt2JY/hqdefault.jpg" alt="غلاف فيديو: المخيخ وسر الدغدغة" loading="lazy"
+                 onerror="this.closest('.thumb').classList.add('no-thumb')">
+            <div class="fallback" aria-hidden="true">🧠</div>
+            <span class="date">1.3K مشاهدة</span>
+          </div>
+          <div class="body">
+            <h3>المخيخ وسر الدغدغة: لماذا تضحك من غيرك ولا تضحك من نفسك؟</h3>
+            <div class="watch">شاهد على يوتيوب ▶</div>
+          </div>
+        </a>
+      </div>
+
+      <p class="note">فيديو جديد كل يوم الساعة 1 ظهرًا بتوقيت قطر — اشترك وفعّل الجرس حتى يوصلك كل جديد.</p>
+    </section>
+
+    <section class="game-cta">
+      <h2>العب لعبة زاوية 🎮</h2>
+      <p>خريطة عالم مقفلة دولة دولة، وكل دولة مستوى من أسئلة فيديوهات القناة. إذا شفت الفيديوهات، الأجوبة عندك — جاوب صح، لوّن الخريطة، واجمع الحروف المخبّية.</p>
+      <a class="play-btn" href="index.html">العب لعبة زاوية 🎮</a>
+    </section>
+  </main>
+
+  <footer>
+    Zawya | زاوية على يوتيوب<br>
+    <span class="handle">@ZawyaMedia-w7q</span>
+  </footer>
+
+</div>
+</body>
+</html>
