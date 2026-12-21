@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>لعبة زاوية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0f1a2e; --card:#14233c; --card2:#182a47;
+    --line:rgba(125,180,255,.18); --text:#eef4ff; --muted:#9db4d4;
+    --blue:#2ea8ff; --blue2:#6fd3ff; --gold:#ffb627; --gold2:#ffd166;
+    --green:#2ee6a8; --red:#ff5d73; --radius:20px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Cairo",system-ui,sans-serif; color:var(--text);
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(46,168,255,.22), transparent 60%),
+      radial-gradient(700px 420px at 0% 110%, rgba(255,182,39,.13), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font-family:inherit; cursor:pointer; min-height:44px}
+  .wrap{max-width:1020px; margin:0 auto; padding:14px 16px 56px}
+
+  /* ---------- top bar / HUD ---------- */
+  .topbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:6px 0 14px}
+  .brand{display:flex; align-items:center; gap:9px; font-weight:900; font-size:19px}
+  .brand .mark{
+    width:38px;height:38px;border-radius:11px; display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--blue),#1663c7); color:#fff; font-size:20px; font-weight:900;
+    box-shadow:0 0 18px rgba(46,168,255,.55);
+  }
+  .brand small{display:block; font-size:11px; color:var(--muted); font-weight:700; line-height:1}
+  .hud{margin-inline-start:auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+  .pill{
+    display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:999px;
+    background:rgba(20,35,60,.85); border:1px solid var(--line); font-weight:800; font-size:15px;
+  }
+  .pill[hidden]{display:none}
+  .pill .lbl{color:var(--muted); font-size:12px; font-weight:700}
+  .hearts{color:var(--red); letter-spacing:2px; font-size:16px}
+  .hearts .off{color:#3a4a66}
+  .flame{width:17px;height:17px; vertical-align:-3px}
+  .sound-btn{background:rgba(20,35,60,.85); color:var(--text); border:1px solid var(--line);
+    border-radius:999px; padding:7px 14px; font-weight:800; font-size:14px}
+  .sound-btn[aria-pressed="true"]{color:var(--muted)}
+
+  .screen{display:none}
+  .screen.active{display:block; animation:fadeIn .35s ease}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+
+  /* ---------- start ---------- */
+  .hero{text-align:center; padding:26px 8px 8px}
+  .hero .channel{
+    display:inline-block; padding:6px 16px; border-radius:999px; font-weight:800; font-size:14px;
+    color:var(--gold2); border:1px solid rgba(255,182,39,.45); background:rgba(255,182,39,.08);
+  }
+  .hero h1{
+    margin:14px 0 6px; font-size:clamp(46px,11vw,84px); font-weight:900; line-height:1.15;
+    background:linear-gradient(90deg,var(--blue2),var(--blue) 45%,var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 22px rgba(46,168,255,.35));
+  }
+  .hero p.sub{margin:0 auto; max-width:560px; color:var(--muted); font-size:17px; font-weight:600; line-height:1.8}
+  .how{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:820px; margin:26px auto 6px}
+  .how .card{
+    background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:18px 14px; text-align:center;
+  }
+  .how .num{
+    width:40px;height:40px;margin:0 auto 8px;border-radius:50%; display:grid;place-items:center;
+    font-weight:900; font-size:18px; color:#08111f; background:linear-gradient(135deg,var(--gold2),var(--gold));
+    box-shadow:0 0 16px rgba(255,182,39,.45);
+  }
+  .how h3{margin:0 0 4px; font-size:16px; font-weight:900}
+  .how p{margin:0; color:var(--muted); font-size:13.5px; font-weight:600; line-height:1.7}
+  .big-btn{
+    display:inline-block; margin-top:26px; border:0; border-radius:999px; padding:16px 54px;
+    font-size:22px; font-weight:900; color:#08111f;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));
+    box-shadow:0 10px 34px rgba(255,182,39,.4), inset 0 1px 0 rgba(255,255,255,.6);
+    transition:transform .15s ease;
+  }
+  .big-btn:active{transform:scale(.96)}
+  .hero .meta{margin-top:14px; color:var(--muted); font-weight:700; font-size:14px}
+
+  /* ---------- map ---------- */
+  .section-head{display:flex; align-items:end; gap:12px; flex-wrap:wrap; margin:10px 0 12px}
+  .section-head h2{margin:0; font-size:clamp(24px,5vw,34px); font-weight:900}
+  .section-head p{margin:0; color:var(--muted); font-weight:600}
+  .progress-track{height:12px; border-radius:999px; background:#0a1526; border:1px solid var(--line); overflow:hidden}
+  .progress-fill{height:100%; width:0%; border-radius:999px;
+    background:linear-gradient(90deg,var(--blue),var(--green)); transition:width .6s ease;
+    box-shadow:0 0 14px rgba(46,230,168,.6)}
+  .progress-row{display:flex; justify-content:space-between; font-weight:800; font-size:14px; margin-bottom:7px}
+  .progress-row span:last-child{color:var(--muted)}
+
+  .map-box{
+    position:relative; margin-top:14px; border-radius:26px; overflow:hidden;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(rgba(111,211,255,.16) 1.2px, transparent 1.3px) 0 0/26px 26px,
+      linear-gradient(180deg,#0d1d36,#0a1628);
+    aspect-ratio:16/10.5;
+    box-shadow:inset 0 0 80px rgba(46,168,255,.12), 0 18px 44px rgba(0,0,0,.45);
+  }
+  .map-box svg.land{position:absolute; inset:0; width:100%; height:100%}
+  .route{fill:none; stroke:rgba(255,209,102,.65); stroke-width:2.4; stroke-dasharray:7 8; stroke-linecap:round;
+    animation:dashmove 1.6s linear infinite}
+  @keyframes dashmove{to{stroke-dashoffset:-15}}
+  .node{
+    position:absolute; transform:translate(-50%,-50%); width:64px; border:0; background:none; padding:0;
+    display:flex; flex-direction:column; align-items:center; gap:3px; z-index:2;
+  }
+  .node .bubble{
+    width:52px;height:52px;border-radius:50%; display:grid; place-items:center; font-size:26px;
+    background:#22334f; border:2px solid #3a4f73; color:#8fa6c6; position:relative;
+    transition:transform .15s ease;
+  }
+  .node .nm{font-size:12px; font-weight:900; color:#c9d9f2; text-shadow:0 2px 8px #000; line-height:1.1; white-space:nowrap}
+  .node.done .bubble{background:linear-gradient(135deg,var(--c1),var(--c2)); border-color:rgba(255,255,255,.55);
+    box-shadow:0 0 20px var(--glow)}
+  .node.next .bubble{background:linear-gradient(135deg,#1c3d68,#14304f); border-color:var(--gold);
+    box-shadow:0 0 0 0 rgba(255,182,39,.55); animation:pulse 1.6s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,182,39,.55)} 100%{box-shadow:0 0 0 18px rgba(255,182,39,0)}}
+  .node.locked{opacity:.75}
+  .node:active .bubble{transform:scale(.92)}
+  .node .check{
+    position:absolute; top:-5px; inset-inline-end:-5px; width:20px;height:20px;border-radius:50%;
+    background:var(--green); color:#06281c; font-size:13px; font-weight:900; display:grid; place-items:center;
+    border:2px solid #0b1220;
+  }
+  .node.shake{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(calc(-50% - 5px),-50%)}75%{transform:translate(calc(-50% + 5px),-50%)}}
+
+  .letters{
+    margin-top:16px; background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line); border-radius:var(--radius); padding:16px;
+  }
+  .letters h3{margin:0 0 4px; font-size:17px; font-weight:900}
+  .letters p{margin:0 0 12px; color:var(--muted); font-size:13.5px; font-weight:600; line-height:1.7}
+  .tray{display:flex; gap:7px; flex-wrap:wrap}
+  .slot{
+    width:42px;height:48px;border-radius:12px; display:grid; place-items:center;
+    font-size:22px; font-weight:900; border:2px dashed #37507a; color:#5b739c; background:#0c1930;
+  }
+  .slot.got{border-style:solid; border-color:var(--gold); color:#08111f;
+    background:linear-gradient(135deg,var(--gold2),var(--gold)); box-shadow:0 0 16px rgba(255,182,39,.5);
+    animation:pop .45s ease}
+  @keyframes pop{0%{transform:scale(.4) rotate(-10deg)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+  .levels{display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:11px; margin-top:16px}
+  .level-card{
+    text-align:right; border:1px solid var(--line); border-radius:18px; padding:14px 16px; color:var(--text);
+    background:linear-gradient(180deg,var(--card2),var(--card)); display:flex; gap:12px; align-items:center; width:100%;
+  }
+  .level-card .flag{font-size:30px; line-height:1}
+  .level-card b{display:block; font-size:16px; font-weight:900}
+  .level-card span{color:var(--muted); font-size:13px; font-weight:700}
+  .level-card .state{margin-inline-start:auto; font-size:12px; font-weight:900; padding:4px 10px; border-radius:999px; white-space:nowrap}
+  .state.done{background:rgba(46,230,168,.15); color:var(--green)}
+  .state.next{background:rgba(255,182,39,.16); color:var(--gold2)}
+  .state.locked{background:rgba(120,145,185,.14); color:#8fa6c6}
+
+  /* ---------- quiz ---------- */
+  .quiz-card{
+    position:relative; max-width:760px; margin:6px auto 0; border-radius:26px; padding:22px;
+    background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid var(--line);
+    box-shadow:0 18px 44px rgba(0,0,0,.4); overflow:hidden;
+  }
+  .quiz-top{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+  .quiz-top .flag{font-size:40px; line-height:1}
+  .quiz-top h2{margin:0; font-size:24px; font-weight:900}
+  .quiz-top p{margin:0; color:var(--muted); font-weight:700; font-size:14px}
+  .back-btn{margin-inline-start:auto; background:#0c1930; color:var(--text); border:1px solid var(--line);
+    border-radius:999px; padding:8px 16px; font-weight:800}
+  .q-dots{display:flex; gap:7px; margin:18px 0 6px}
+  .q-dots i{flex:1; height:8px; border-radius:99px; background:#0a1526; border:1px solid var(--line)}
+  .q-dots i.on{background:linear-gradient(90deg,var(--blue),var(--blue2))}
+  .q-dots i.good{background:var(--green)} .q-dots i.bad{background:var(--red)}
+  .timer-row{display:flex; align-items:center; gap:12px; margin:12px 0 4px}
+  .timer-track{flex:1; height:12px; border-radius:99px; background:#0a1526; border:1px solid var(--line); overflow:hidden}
+  .timer-fill{height:100%; width:100%; background:linear-gradient(90deg,var(--gold),var(--gold2)); border-radius:99px}
+  .timer-fill.danger{background:linear-gradient(90deg,#ff5d73,#ff8a5c)}
+  .timer-num{font-weight:900; font-size:20px; min-width:44px; text-align:center; font-variant-numeric:tabular-nums}
+  .question{font-size:clamp(21px,4.6vw,28px); font-weight:900; line-height:1.65; margin:16px 0 18px}
+  .options{display:grid; gap:11px}
+  .opt{
+    text-align:right; width:100%; padding:15px 18px; border-radius:16px; font-size:17px; font-weight:800;
+    color:var(--text); background:#0e1e38; border:2px solid #2b4470; line-height:1.6;
+    transition:transform .12s ease, border-color .12s ease, background .12s ease;
+    display:flex; gap:11px; align-items:center;
+  }
+  .opt .key{
+    flex:none; width:30px;height:30px;border-radius:9px; display:grid; place-items:center;
+    background:#1a3157; color:var(--blue2); font-size:15px; font-weight:900;
+  }
+  .opt:not(:disabled):active{transform:scale(.985)}
+  .opt.correct{background:rgba(46,230,168,.16); border-color:var(--green); box-shadow:0 0 18px rgba(46,230,168,.35)}
+  .opt.correct .key{background:var(--green); color:#06281c}
+  .opt.wrong{background:rgba(255,93,115,.15); border-color:var(--red)}
+  .opt.wrong .key{background:var(--red); color:#2b060d}
+  .opt.dim{opacity:.45}
+  .feedback{display:none; margin-top:16px; border-radius:16px; padding:15px 17px; line-height:1.8; font-weight:700}
+  .feedback.show{display:block; animation:fadeIn .3s ease}
+  .feedback.good{background:rgba(46,230,168,.12); border:1px solid rgba(46,230,168,.5)}
+  .feedback.bad{background:rgba(255,93,115,.1); border:1px solid rgba(255,93,115,.5)}
+  .feedback b{font-size:17px}
+  .feedback .pts{color:var(--gold2); font-weight:900}
+  .next-btn{
+    display:none; width:100%; margin-top:14px; border:0; border-radius:999px; padding:15px;
+    font-size:19px; font-weight:900; color:#08111f;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));
+    box-shadow:0 10px 28px rgba(255,182,39,.35);
+  }
+  .next-btn.show{display:block}
+  .hidden-letter{
+    position:absolute; top:86px; inset-inline-end:16px; z-index:5; width:58px;height:58px; border-radius:16px;
+    border:2px solid var(--gold); font-size:30px; font-weight:900; color:#08111f;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));
+    box-shadow:0 0 26px rgba(255,182,39,.75); display:none; place-items:center;
+    animation:floaty .7s ease-in-out infinite alternate;
+  }
+  .hidden-letter.show{display:grid}
+  @keyframes floaty{from{transform:translateY(-4px) rotate(-5deg)} to{transform:translateY(5px) rotate(5deg)}}
+
+  /* ---------- overlay / celebration ---------- */
+  .overlay{
+    position:fixed; inset:0; z-index:40; display:none; place-items:center; padding:18px;
+    background:rgba(4,9,18,.78); backdrop-filter:blur(4px);
+  }
+  .overlay.show{display:grid}
+  .modal{
+    width:min(460px,100%); text-align:center; border-radius:28px; padding:30px 24px 24px; position:relative;
+    background:linear-gradient(180deg,#1a2f52,#12233f); border:1px solid rgba(255,209,102,.4);
+    box-shadow:0 24px 60px rgba(0,0,0,.6), 0 0 40px rgba(255,182,39,.18);
+    animation:pop .45s ease;
+  }
+  .modal .big-flag{font-size:76px; line-height:1.1}
+  .modal h2{margin:6px 0 4px; font-size:30px; font-weight:900}
+  .modal p{margin:0 auto; color:var(--muted); font-weight:700; line-height:1.85; max-width:360px}
+  .modal .gain{color:var(--gold2); font-weight:900; font-size:19px; margin-top:10px}
+  .modal .row{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap}
+  .btn{flex:1; border-radius:999px; padding:14px 18px; font-size:17px; font-weight:900; border:0; min-width:140px}
+  .btn.primary{color:#08111f; background:linear-gradient(135deg,var(--gold2),var(--gold))}
+  .btn.ghost{background:#0c1930; color:var(--text); border:1px solid var(--line)}
+  #confetti{position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden}
+  .confetto{position:absolute; top:-14px; width:10px; height:16px; border-radius:3px; opacity:.95;
+    animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+
+  /* ---------- end ---------- */
+  .end-card{max-width:720px; margin:10px auto 0; text-align:center; border-radius:28px; padding:30px 22px;
+    background:linear-gradient(180deg,var(--card2),var(--card)); border:1px solid rgba(255,209,102,.35);
+    box-shadow:0 18px 44px rgba(0,0,0,.4)}
+  .trophy{width:92px;height:92px;margin:0 auto; display:grid; place-items:center; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffe9ad, var(--gold) 65%); box-shadow:0 0 42px rgba(255,182,39,.55)}
+  .trophy svg{width:52px;height:52px}
+  .end-card h2{margin:14px 0 2px; font-size:clamp(28px,6vw,40px); font-weight:900}
+  .rank{color:var(--gold2); font-weight:900; font-size:20px}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:22px 0}
+  .stat{background:#0c1930; border:1px solid var(--line); border-radius:16px; padding:14px 6px}
+  .stat b{display:block; font-size:24px; font-weight:900; font-variant-numeric:tabular-nums}
+  .stat span{color:var(--muted); font-size:12.5px; font-weight:800}
+  .name-row{display:flex; gap:10px; flex-wrap:wrap}
+  .name-row input{
+    flex:1; min-width:190px; border-radius:999px; border:2px solid #2b4470; background:#0c1930; color:var(--text);
+    padding:13px 20px; font-family:inherit; font-size:17px; font-weight:800; outline:none;
+  }
+  .name-row input:focus{border-color:var(--blue)}
+  .board{margin-top:22px; text-align:right}
+  .board h3{margin:0 0 10px; font-size:19px; font-weight:900}
+  .board ol{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+  .board li{display:flex; align-items:center; gap:12px; background:#0c1930; border:1px solid var(--line);
+    border-radius:14px; padding:11px 16px; font-weight:800}
+  .board .pos{width:30px;height:30px;border-radius:50%; display:grid; place-items:center; background:#1a3157;
+    color:var(--blue2); font-weight:900; flex:none}
+  .board li:first-child .pos{background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#08111f}
+  .board .sc{margin-inline-start:auto; color:var(--gold2); font-weight:900; font-variant-numeric:tabular-nums}
+  .board .empty{color:var(--muted); font-weight:700; text-align:center; padding:8px}
+  .end-actions{display:flex; gap:10px; margin-top:22px; flex-wrap:wrap}
+
+  .toast{
+    position:fixed; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    left:50%; transform:translate(-50%,90px); z-index:60; max-width:min(92vw,480px);
+    background:#16294a; border:1px solid rgba(255,209,102,.5); color:var(--text);
+    padding:13px 22px; border-radius:999px; font-weight:900; text-align:center;
+    box-shadow:0 16px 40px rgba(0,0,0,.55); transition:transform .35s ease; pointer-events:none;
+  }
+  .toast.show{transform:translate(-50%,0)}
+  .sr{position:absolute; width:1px;height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+  @media (max-width:640px){
+    .how{grid-template-columns:1fr; max-width:420px}
+    .how .card{display:flex; gap:14px; text-align:right; align-items:center; padding:14px 16px}
+    .how .num{margin:0; flex:none}
+    .map-box{aspect-ratio:1/1.02}
+    .node{width:54px} .node .bubble{width:46px;height:46px;font-size:23px}
+    .node .nm{font-size:11px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .quiz-card{padding:18px 15px}
+    .brand small{display:none}
+    .pill{padding:6px 10px; font-size:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s !important; animation-iteration-count:1 !important; transition-duration:.001s !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">ز</span>
+      <span>لعبة زاوية<small>Zawya | زاوية</small></span>
+    </div>
+    <div class="hud" aria-label="حالة اللعب">
+      <span class="pill"><span class="lbl">النقاط</span><span id="hud-score">٠</span></span>
+      <span class="pill"><span class="lbl">القلوب</span><span class="hearts" id="hud-hearts" aria-label="٣ قلوب"></span></span>
+      <span class="pill" id="hud-streak-pill" hidden>
+        <svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff8a3c" d="M12 2c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.4-2-5-.3 1.2-1 2-2 2.4C13.6 6.6 13 4 12 2z"/><path fill="#ffd166" d="M12 21a3.2 3.2 0 0 1-3.2-3.2c0-2.3 2-3.4 3.2-5.8 1.2 2.4 3.2 3.5 3.2 5.8A3.2 3.2 0 0 1 12 21z"/></svg>
+        <span id="hud-streak">٠</span>
+      </span>
+      <button class="sound-btn" id="sound-btn" aria-pressed="false">الصوت: يعمل</button>
+    </div>
+  </header>
+
+  <!-- ======= START ======= -->
+  <main class="screen active" id="screen-start">
+    <div class="hero">
+      <span class="channel">قناة Zawya | زاوية تقدّم</span>
+      <h1>لعبة زاوية</h1>
+      <p class="sub">خريطة عالم مقفلة دولة دولة، وكل دولة مستوى من أسئلة فيديوهات القناة. جاوب صح، لوّن الخريطة، واجمع الحروف المخبّية.</p>
+      <div class="how">
+        <div class="card"><div class="num">١</div><div><h3>اختر الدولة</h3><p>ابدأ من قطر، وكل دولة بتخلّصها بتفتح اللي بعدها على الخريطة.</p></div></div>
+        <div class="card"><div class="num">٢</div><div><h3>جاوب بسرعة</h3><p>٣ أسئلة بكل دولة، ١٥ ثانية للسؤال، وكل ما جاوبت أسرع أخذت نقاط أكثر.</p></div></div>
+        <div class="card"><div class="num">٣</div><div><h3>اصطد الحرف</h3><p>حرف ذهبي مخبّى بيظهر لحظات بكل مستوى. اكبسه قبل ما يختفي واجمع الكلمة السرية.</p></div></div>
+      </div>
+      <button class="big-btn" id="start-btn">ابدأ اللعب</button>
+      <p class="meta">١٠ دول &nbsp;•&nbsp; ٣٠ سؤالًا &nbsp;•&nbsp; ٣ قلوب &nbsp;•&nbsp; كلمة سرية واحدة</p>
+    </div>
+  </main>
+
+  <!-- ======= MAP ======= -->
+  <main class="screen" id="screen-map">
+    <div class="section-head">
+      <h2>خريطة المغامرة</h2>
+      <p id="map-hint">اكبس على الدولة المضيئة لتبدأ مستواها.</p>
+    </div>
+    <div class="progress-row"><span>الدول المفتوحة</span><span id="progress-label">٠ من ١٠</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <div class="map-box" id="map-box" role="group" aria-label="خريطة الدول">
+      <svg class="land" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="rgba(70,120,190,.28)" stroke="rgba(111,211,255,.35)" stroke-width="2">
+          <!-- stylized continents -->
+          <path d="M60 150 L210 90 L330 120 L300 210 L230 250 L200 330 L150 300 L110 230 L60 210 Z"/>
+          <path d="M215 360 L300 350 L320 450 L270 560 L225 540 L200 440 Z"/>
+          <path d="M420 120 L560 80 L700 110 L760 180 L690 240 L600 220 L560 300 L500 260 L450 300 L420 210 Z"/>
+          <path d="M460 330 L580 320 L620 430 L560 560 L490 540 L450 440 Z"/>
+          <path d="M760 300 L900 290 L940 380 L850 450 L770 410 Z"/>
+          <path d="M800 500 L920 490 L950 560 L840 590 L790 550 Z"/>
+        </g>
+        <path class="route" id="route-path" d=""/>
+      </svg>
+      <!-- nodes injected -->
+    </div>
+
+    <section class="letters" aria-label="الحروف المخبّية">
+      <h3>الحروف المخبّية</h3>
+      <p>بكل مستوى في حرف ذهبي بيظهر ثواني وبيختفي. اجمع الحروف العشرة واكتشف الكلمة السرية — نفس حروف الشورتس.</p>
+      <div class="tray" id="tray"></div>
+    </section>
+
+    <div class="levels" id="levels"></div>
+  </main>
+
+  <!-- ======= QUIZ ======= -->
+  <main class="screen" id="screen-quiz">
+    <div class="quiz-card">
+      <button class="hidden-letter" id="hidden-letter" aria-label="حرف مخبّى، اكبسه لتجميعه"></button>
+      <div class="quiz-top">
+        <span class="flag" id="quiz-flag"></span>
+        <div>
+          <h2 id="quiz-country"></h2>
+          <p id="quiz-topic"></p>
+        </div>
+        <button class="back-btn" id="back-btn">الخريطة</button>
+      </div>
+      <div class="q-dots" id="q-dots"><i></i><i></i><i></i></div>
+      <div class="timer-row">
+        <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+        <div class="timer-num" id="timer-num">١٥</div>
+      </div>
+      <p class="question" id="question"></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status"></div>
+      <button class="next-btn" id="next-btn">السؤال اللي بعده</button>
+    </div>
+  </main>
+
+  <!-- ======= END ======= -->
+  <main class="screen" id="screen-end">
+    <div class="end-card">
+      <div class="trophy" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="#7a4b00"/><path d="M7 5H4a3 3 0 0 0 3.2 4M17 5h3a3 3 0 0 1-3.2 4" stroke="#7a4b00" stroke-width="1.8"/><path d="M12 14v3M8.5 20h7M10 17h4l.6 3H9.4L10 17z" stroke="#7a4b00" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>لوّنت الخريطة كلها</h2>
+      <div class="rank" id="end-rank"></div>
+      <div class="stats">
+        <div class="stat"><b id="st-score">٠</b><span>النقاط</span></div>
+        <div class="stat"><b id="st-countries">٠/١٠</b><span>دولة مفتوحة</span></div>
+        <div class="stat"><b id="st-correct">٠/٣٠</b><span>إجابة صحيحة</span></div>
+        <div class="stat"><b id="st-letters">٠/١٠</b><span>حرف مخبّى</span></div>
+      </div>
+      <p id="end-word" style="font-weight:800; color:var(--muted); line-height:1.9; margin:0 0 18px"></p>
+      <div class="name-row">
+        <label class="sr" for="player-name">اسمك في لوحة الصدارة</label>
+        <input id="player-name" type="text" maxlength="24" placeholder="اكتب اسمك للوحة الصدارة">
+        <button class="btn primary" id="save-score-btn" style="flex:none">سجّل نتيجتي</button>
+      </div>
+      <section class="board" aria-label="لوحة الصدارة">
+        <h3>لوحة الصدارة <span style="color:var(--muted); font-size:13px">(هذه الجلسة)</span></h3>
+        <ol id="board-list"><li class="empty">لسا ما في نتائج مسجّلة — كن أول اسم عليها.</li></ol>
+      </section>
+      <div class="end-actions">
+        <button class="btn primary" id="copy-btn">انسخ نتيجتي وشاركها</button>
+        <button class="btn ghost" id="again-btn">العب من جديد</button>
+        <button class="btn ghost" id="end-map-btn">شوف الخريطة</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ======= MODAL ======= -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="big-flag" id="modal-flag"></div>
+    <h2 id="modal-title"></h2>
+    <p id="modal-text"></p>
+    <div class="gain" id="modal-gain"></div>
+    <div class="row">
+      <button class="btn primary" id="modal-primary"></button>
+      <button class="btn ghost" id="modal-secondary"></button>
+    </div>
+  </div>
+</div>
+<div id="confetti" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= data: levels from the channel's video topics ================= */
+var SECRET = ["خ","ر","ي","ط","ة","ز","ا","و","ي","ة"];
+var LEVELS = [
+ {country:"قطر", flag:"🇶🇦", topic:"ليش أسعار الطيران بتتبدّل؟", x:62, y:38, c1:"#8a1538", c2:"#c21847", glow:"rgba(194,24,71,.55)", qs:[
+   {q:"ليش سعر نفس تذكرة الطيران بيتبدّل من يوم ليوم؟",
+    o:["لأن الطيّارة بتتعب","حسب الطلب وعدد المقاعد اللي ضلّت","حسب لون المقعد","لأن المطار بيغيّر اسمه"], a:1,
+    why:"شركات الطيران بتستخدم تسعيرًا ديناميكيًا: كل ما زاد الطلب وقلّت المقاعد، ارتفع السعر."},
+   {q:"شو بيساعدك غالبًا تلاقي تذكرة أرخص؟",
+    o:["تحجز قبل ساعة من الإقلاع","تحدّث الصفحة مئة مرة","تكون مرنًا بمواعيد سفرك","تختار يوم عطلة رسمية"], a:2,
+    why:"المرونة بالأيام والساعات بتفتح لك مقاعد أرخص، خصوصًا بأيام وسط الأسبوع."},
+   {q:"هل التصفح الخفي بيضمن لك أرخص سعر دائمًا؟",
+    o:["نعم، دائمًا","بس إذا بحثت بالليل","بس على الهاتف","لا، السعر بيتأثر أساسًا بالطلب والمقاعد"], a:3,
+    why:"تغيّر السعر سببه الحقيقي الطلب والمقاعد المتبقية، مو ملفات تعريف الارتباط."}
+ ]},
+ {country:"مصر", flag:"🇪🇬", topic:"ليش بتصحى قبل المنبّه؟", x:47, y:55, c1:"#b8860b", c2:"#e0a81c", glow:"rgba(224,168,28,.5)", qs:[
+   {q:"ليش أحيانًا بتصحى قبل المنبّه بدقائق؟",
+    o:["ساعتك البيولوجية بتتوقّع موعد الصحيان","المنبّه بيخاف منك","السرير بيهتز لحاله","الحلم بيخلص دائمًا بنفس الوقت"], a:0,
+    why:"جسمك بيتعلّم موعد استيقاظك المعتاد وبيبلّش يجهّزك للصحيان قبله بقليل."},
+   {q:"أي هرمون بيرتفع قبل الصحيان وبيساعدك تفيق؟",
+    o:["الميلاتونين","الإنسولين","الكورتيزول","الأوكسيتوسين"], a:2,
+    why:"الميلاتونين للنوم، أما الكورتيزول فبيرتفع قرب الصباح ليجهّز جسمك لليقظة."},
+   {q:"شو بيقوّي ساعتك البيولوجية؟",
+    o:["السهر كل يوم لوقت مختلف","النوم والصحيان بأوقات ثابتة","قيلولة ست ساعات","كافيين قبل النوم مباشرة"], a:1,
+    why:"الانتظام بمواعيد النوم والتعرض لضوء النهار بيضبط ساعة جسمك الداخلية."}
+ ]},
+ {country:"السعودية", flag:"🇸🇦", topic:"كراش اللعبة باللحظة المهمة", x:68, y:63, c1:"#0b6e3c", c2:"#17a35c", glow:"rgba(23,163,92,.5)", qs:[
+   {q:"شو سبب شائع لكراش اللعبة فجأة؟",
+    o:["الصوت عالٍ زيادة","اسم اللاعب طويل","امتلاء الذاكرة أو ضغط كبير على الجهاز","الشاشة زعلانة"], a:2,
+    why:"المشاهد المزدحمة والمؤثرات الكثيرة بتضغط على المعالج والذاكرة فتنهار اللعبة."},
+   {q:"ليش بنحس إن الكراش بيصير دائمًا باللحظة المهمة؟",
+    o:["اللعبة بتراقبنا","لأننا بنتذكّر اللحظات المؤلمة أكثر","اليد التحكم بتقرّر","الإنترنت بيحب الدراما"], a:1,
+    why:"انحياز الذاكرة: الكراش بوقت عادي بينتسى، أما باللحظة الحاسمة فبينحفر بالذاكرة."},
+   {q:"أي خطوة بتقلّل الكراشات فعلًا؟",
+    o:["رفع السطوع للآخر","تغيير اسم الحساب","اللعب بدون سماعات","تحديث اللعبة والتعريفات وإغلاق البرامج الزايدة"], a:3,
+    why:"التحديثات بتصلّح أخطاء معروفة، وإغلاق البرامج بيحرّر ذاكرة للعبة."}
+ ]},
+ {country:"الإمارات", flag:"🇦🇪", topic:"خدع متاجر الألعاب", x:78, y:37, c1:"#0e7c86", c2:"#14b8c4", glow:"rgba(20,184,196,.5)", qs:[
+   {q:"عدّاد «بقي خمس دقائق بس!» بمتجر اللعبة هدفه غالبًا؟",
+    o:["يعلّمك الرياضيات","يخلق استعجالًا وخوفًا من فوات الفرصة","يبرّد الجهاز","يزيد سرعة الإنترنت"], a:1,
+    why:"الاستعجال المصطنع بيضغط عليك تشتري قبل ما تفكّر إذا بتحتاج الشي فعلًا."},
+   {q:"ليش الألعاب بتستخدم عملات داخلية بدل السعر الحقيقي؟",
+    o:["حتى يصعب عليك تحسب كم دفعت فعليًا","لأن العملات أجمل بس","حتى تصير اللعبة أسرع","لأن الدفع المباشر ممنوع"], a:0,
+    why:"لما يتحوّل المال لجواهر ونقاط، بيخفّ إحساسك بقيمة ما عم تصرفه."},
+   {q:"وسم «الأكثر شعبية» على حزمة بالنص غالبًا شو وظيفته؟",
+    o:["قانون عالمي ملزم","يعني إنها مجانية","توجيهك لاختيار معيّن حتى لو ما ناسبك","صدفة دائمًا"], a:2,
+    why:"المتاجر بترتّب الحزم وبتبرز واحدة لتقودك نحو الخيار اللي بدها ياه."}
+ ]},
+ {country:"المغرب", flag:"🇲🇦", topic:"هبوط البطارية عند ١٠٪", x:32, y:51, c1:"#a4133c", c2:"#e5386d", glow:"rgba(229,56,109,.5)", qs:[
+   {q:"ليش نسبة البطارية بتهبط بسرعة بآخر ١٠٪؟",
+    o:["الهاتف بيملّ","تقدير النسبة مو خطّي وجهد البطارية بينخفض أسرع قرب النفاد","الشاشة بتكبر","التطبيقات بتنام"], a:1,
+    why:"النسبة تقدير تقريبي، وقرب النفاد بينخفض جهد البطارية بسرعة فينهار الرقم."},
+   {q:"البرد الشديد شو بيعمل ببطارية الهاتف؟",
+    o:["بيشحنها","بيضاعف عمرها فورًا","ما بيأثر أبدًا","بيضعف أداءها مؤقتًا"], a:3,
+    why:"البرد بيبطئ التفاعلات الكيميائية داخل البطارية، فبتنخفض قدرتها مؤقتًا."},
+   {q:"شو أكثر شي بيضر عمر البطارية على المدى الطويل؟",
+    o:["الحرارة العالية المستمرة","وضع الطيران","الخلفية السوداء","شحنها حتى ٨٠٪"], a:0,
+    why:"الحرارة العدو الأول لبطاريات الليثيوم وبتسرّع تدهورها مع الوقت."}
+ ]},
+ {country:"إيطاليا", flag:"🇮🇹", topic:"ليش السنة الجديدة بتبدأ بـ١ يناير؟", x:54, y:21, c1:"#1d7a3a", c2:"#3cb85c", glow:"rgba(60,184,92,.5)", qs:[
+   {q:"مين ثبّت ١ يناير بدايةً للسنة بالتقويم الروماني؟",
+    o:["نابليون","كولومبوس","يوليوس قيصر","ليوناردو دافنشي"], a:2,
+    why:"يوليوس قيصر أصلح التقويم سنة ٤٦ قبل الميلاد وجعل ١ يناير أول أيام السنة."},
+   {q:"اسم «يناير» جاي من يانوس، وهو عند الرومان إله شو؟",
+    o:["البحر","البدايات والأبواب","الحرب","الحصاد"], a:1,
+    why:"يانوس بوجهين: واحد ينظر للماضي وآخر للمستقبل، فهو إله البدايات والعبور."},
+   {q:"قبل هالتقويم، أي شهر كان بداية السنة عند الرومان الأوائل؟",
+    o:["أغسطس","ديسمبر","يونيو","مارس"], a:3,
+    why:"ولهذا «سبتمبر» من كلمة تعني سبعة باللاتينية: كان الشهر السابع فعلًا."}
+ ]},
+ {country:"أمريكا", flag:"🇺🇸", topic:"ليش GTA VI كسرت الدنيا؟", x:13, y:34, c1:"#2743a6", c2:"#4a6cf7", glow:"rgba(74,108,247,.55)", qs:[
+   {q:"إمتى نزلت GTA VI رسميًا؟",
+    o:["١٩ نوفمبر ٢٠٢٦","١ يناير ٢٠٢٧","٣١ ديسمبر ٢٠٢٥","لسا ما نزلت"], a:0,
+    why:"نزلت بـ١٩ نوفمبر ٢٠٢٦ بعد انتظار دام أكثر من عقد كامل."},
+   {q:"كم نسخة انباعت قبل الإصدار؟",
+    o:["مئة ألف نسخة","٥ ملايين نسخة","٣٢٫٥ مليون نسخة","مليار نسخة"], a:2,
+    why:"٣٢٫٥ مليون نسخة قبل يوم الإطلاق وحده رقم ما صار بتاريخ الألعاب."},
+   {q:"كم حقّقت مبيعات بأول يوم؟",
+    o:["١٠ ملايين دولار","٣٫٧٩ مليار دولار","٥٠٠ مليون دولار","٥٠ مليار دولار"], a:1,
+    why:"٣٫٧٩ مليار دولار بيوم واحد: أضخم إطلاق ترفيهي على الإطلاق."}
+ ]},
+ {country:"إسبانيا", flag:"🇪🇸", topic:"أغرب عادات رأس السنة", x:34, y:24, c1:"#c1440e", c2:"#f0762b", glow:"rgba(240,118,43,.55)", qs:[
+   {q:"بإسبانيا، شو بياكلوا مع دقّات نص الليل؟",
+    o:["١٢ قطعة بيتزا","صحن عدس كامل","٧ تمرات","١٢ حبة عنب"], a:3,
+    why:"حبة عنب مع كل دقّة، وحبة لكل شهر، جلبًا للحظ بالسنة الجديدة."},
+   {q:"بالدنمارك، شو العادة الغريبة ليلة رأس السنة؟",
+    o:["كسر صحون قديمة على أبواب الأصدقاء","رمي الهواتف","النوم بالشارع","إطفاء أنوار المدينة"], a:0,
+    why:"كل ما انكسرت صحون أكثر على بابك، دلّ ذلك على أصدقاء أكثر وحظ أكبر."},
+   {q:"بكولومبيا، حمل حقيبة سفر فاضية حول الحي بيرمز لشو؟",
+    o:["الهروب من البيت","أمل بسفر كثير بالسنة الجديدة","بيع الحقيبة","رياضة ليلية"], a:1,
+    why:"بيحملوا الحقيبة ويلفّوا حول الحي أملًا بسنة مليئة بالسفر والمغامرات."}
+ ]},
+ {country:"بريطانيا", flag:"🇬🇧", topic:"ليش قرارات السنة الجديدة بتفشل؟", x:42, y:11, c1:"#5b2ea6", c2:"#8b5cf6", glow:"rgba(139,92,246,.55)", qs:[
+   {q:"ليش أغلب قرارات السنة الجديدة بتفشل؟",
+    o:["لأن يناير شهر قصير","لأنها كبيرة وغامضة وبدون خطة صغيرة","لأن الناس ما بتحب التغيير أبدًا","لأن القرار بينكتب بس"], a:1,
+    why:"«بدي أتغيّر» مو خطة. الهدف الغامض الكبير بينهار عند أول يوم صعب."},
+   {q:"«يوم الاستسلام» عن القرارات بيجي عادة إمتى؟",
+    o:["أول يوم بالسنة","٣١ ديسمبر","ثاني جمعة من يناير","بعد ستة شهور"], a:2,
+    why:"بيانات تطبيقات اللياقة أظهرت أن أغلب الناس بتترك قراراتها بثاني جمعة من يناير."},
+   {q:"أي طريقة بتزيد فرصة نجاح العادة الجديدة؟",
+    o:["تغيير حياتك كلها بيوم واحد","انتظار الحماس الكامل","إخفاء الهدف عن الكل دائمًا","خطوة صغيرة محددة كل يوم"], a:3,
+    why:"الخطوات الصغيرة المحددة بتتراكم وبتصير عادة، بدون ما تنهار عند أول تعثّر."}
+ ]},
+ {country:"كيريباتي", flag:"🇰🇮", topic:"أول دولة بتحتفل… وآخر دولة", x:90, y:65, c1:"#b8860b", c2:"#f2b01e", glow:"rgba(242,176,30,.55)", qs:[
+   {q:"أول مكان مأهول بيستقبل السنة الجديدة هو؟",
+    o:["جزر لاين في كيريباتي","نيويورك","لندن","طوكيو"], a:0,
+    why:"جزر لاين بتوقيت UTC+14 هي أول من يدخل السنة الجديدة على الكوكب."},
+   {q:"وآخر مكان مأهول بيودّع السنة القديمة؟",
+    o:["قطر","أستراليا","ساموا الأمريكية","البرازيل"], a:2,
+    why:"ساموا الأمريكية من آخر الأماكن المأهولة التي تصلها السنة الجديدة."},
+   {q:"كم الفرق بين أقصى منطقة زمنية شرقًا وأقصاها غربًا؟",
+    o:["١٢ ساعة","٢٦ ساعة","٢٤ ساعة بالضبط دائمًا","٤٨ ساعة"], a:1,
+    why:"من UTC+14 إلى UTC-12 الفرق ٢٦ ساعة كاملة: أكثر من يوم بين أول وآخر احتفال."}
+ ]}
+];
+
+/* ================= state (in-memory for this session) ================= */
+var state = {
+  score:0, hearts:3, streak:0, completed:0, letters:{},
+  level:-1, q:0, levelScore:0, answered:false, firstTry:{},
+  board:[], saved:false, muted:false
+};
+var timerId=null, letterTimers=[], timeLeft=15;
+var QUESTION_TIME=15;
+
+function $(id){return document.getElementById(id);}
+function ar(n){return Number(n).toLocaleString("ar-EG");}
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* ================= sound ================= */
+var audioCtx=null;
+function beep(freq,dur,delay,type){
+  if(state.muted) return;
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var t=audioCtx.currentTime+(delay||0);
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type||"sine"; o.frequency.value=freq;
+    g.gain.setValueAtTime(.16,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+function sndClick(){beep(620,.07,0,"triangle");}
+function sndGood(){beep(660,.12,0,"triangle");beep(880,.16,.09,"triangle");beep(1320,.2,.18,"sine");}
+function sndBad(){beep(220,.22,0,"sawtooth");beep(160,.28,.1,"sawtooth");}
+function sndLetter(){beep(1046,.1,0,"sine");beep(1568,.18,.08,"sine");}
+function sndFanfare(){[523,659,784,1046,1318].forEach(function(f,i){beep(f,.22,i*.11,"triangle");});}
+$("sound-btn").addEventListener("click",function(){
+  state.muted=!state.muted;
+  this.textContent=state.muted?"الصوت: صامت":"الصوت: يعمل";
+  this.setAttribute("aria-pressed",state.muted?"true":"false");
+  if(!state.muted) sndClick();
+});
+
+/* ================= HUD / toast ================= */
+function renderHUD(){
+  $("hud-score").textContent=ar(state.score);
+  var h="";
+  for(var i=0;i<3;i++) h+='<span class="'+(i<state.hearts?"":"off")+'">♥</span>';
+  $("hud-hearts").innerHTML=h;
+  $("hud-hearts").setAttribute("aria-label",ar(state.hearts)+" قلوب");
+  $("hud-streak-pill").hidden=state.streak<2;
+  $("hud-streak").textContent=ar(state.streak);
+}
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
+}
+function show(id){
+  ["screen-start","screen-map","screen-quiz","screen-end"].forEach(function(s){
+    $(s).classList.toggle("active",s===id);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ================= map ================= */
+var lockSVG='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="#8fa6c6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#8fa6c6" stroke-width="2.4"/></svg>';
+function buildMap(){
+  var box=$("map-box");
+  box.querySelectorAll(".node").forEach(function(n){n.remove();});
+  var d=LEVELS.map(function(l,i){return (i===0?"M":"L")+(l.x*10)+" "+(l.y*6.6);}).join(" ");
+  $("route-path").setAttribute("d",d);
+  LEVELS.forEach(function(l,i){
+    var status=i<state.completed?"done":(i===state.completed?"next":"locked");
+    var b=document.createElement("button");
+    b.className="node "+status;
+    b.style.left=l.x+"%"; b.style.top=l.y+"%";
+    b.style.setProperty("--c1",l.c1); b.style.setProperty("--c2",l.c2); b.style.setProperty("--glow",l.glow);
+    b.setAttribute("aria-label",l.country+" — "+(status==="done"?"مفتوحة، العب من جديد":status==="next"?"المستوى التالي":"مقفلة"));
+    b.innerHTML='<span class="bubble">'+(status==="locked"?lockSVG:l.flag)+
+      (status==="done"?'<span class="check">✓</span>':"")+'</span><span class="nm">'+l.country+'</span>';
+    b.addEventListener("click",function(){pickLevel(i,b);});
+    box.appendChild(b);
+  });
+  /* level cards */
+  var wrap=$("levels"); wrap.innerHTML="";
+  LEVELS.forEach(function(l,i){
+    var status=i<state.completed?"done":(i===state.completed?"next":"locked");
+    var label=status==="done"?"مفتوحة ✓":status==="next"?"العب الآن":"مقفلة";
+    var c=document.createElement("button");
+    c.className="level-card";
+    c.innerHTML='<span class="flag">'+(status==="locked"?"🔒":l.flag)+'</span><span><b>'+ar(i+1)+". "+l.country+'</b><span>'+l.topic+'</span></span><span class="state '+status+'">'+label+'</span>';
+    c.addEventListener("click",function(){pickLevel(i,c);});
+    wrap.appendChild(c);
+  });
+  /* progress + letters */
+  $("progress-label").textContent=ar(state.completed)+" من "+ar(10);
+  $("progress-fill").style.width=(state.completed*10)+"%";
+  $("map-hint").textContent=state.completed>=10
+    ?"الخريطة كاملة! فيك تعيد أي دولة لتجمع الحروف اللي فاتتك."
+    :"اكبس على "+LEVELS[state.completed].country+" المضيئة لتبدأ مستواها: "+LEVELS[state.completed].topic;
+  var tray=$("tray"); tray.innerHTML="";
+  SECRET.forEach(function(ch,i){
+    var s=document.createElement("span");
+    s.className="slot"+(state.letters[i]?" got":"");
+    s.textContent=state.letters[i]?ch:"؟";
+    tray.appendChild(s);
+  });
+}
+function pickLevel(i,el){
+  if(i>state.completed){
+    sndBad();
+    if(el&&el.classList.contains("node")){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}
+    toast("هالدولة لسا مقفلة — خلّص "+LEVELS[state.completed].country+" أولًا.");
+    return;
+  }
+  sndClick(); startLevel(i);
+}
+
+/* ================= quiz ================= */
+function startLevel(i){
+  state.level=i; state.q=0; state.levelScore=0;
+  if(state.hearts<=0) state.hearts=3;
+  var l=LEVELS[i];
+  $("quiz-flag").textContent=l.flag;
+  $("quiz-country").textContent=l.country;
+  $("quiz-topic").textContent=l.topic+" • المستوى "+ar(i+1)+" من "+ar(10);
+  renderHUD(); show("screen-quiz"); renderQuestion();
+}
+function clearTimers(){
+  if(timerId){clearInterval(timerId);timerId=null;}
+  letterTimers.forEach(clearTimeout); letterTimers=[];
+  $("hidden-letter").classList.remove("show");
+}
+function renderQuestion(){
+  clearTimers();
+  state.answered=false;
+  var l=LEVELS[state.level], item=l.qs[state.q];
+  var dots=$("q-dots").children;
+  for(var i=0;i<3;i++) dots[i].className=i<state.q?"good":(i===state.q?"on":"");
+  $("question").textContent=item.q;
+  $("feedback").className="feedback"; $("feedback").innerHTML="";
+  $("next-btn").classList.remove("show");
+  var keys=["أ","ب","ج","د"];
+  var order=shuffle(item.o.map(function(t,idx){return {t:t,ok:idx===item.a};}));
+  var box=$("options"); box.innerHTML="";
+  order.forEach(function(opt,idx){
+    var b=document.createElement("button");
+    b.className="opt"; b.dataset.ok=opt.ok?"1":"";
+    b.innerHTML='<span class="key">'+keys[idx]+'</span><span>'+opt.t+'</span>';
+    b.addEventListener("click",function(){answer(b,opt.ok,false);});
+    box.appendChild(b);
+  });
+  /* hidden letter: flashes during the 2nd question of each level */
+  if(state.q===1&&!state.letters[state.level]){
+    var hl=$("hidden-letter");
+    hl.textContent=SECRET[state.level];
+    letterTimers.push(setTimeout(function(){
+      if(!state.answered){hl.classList.add("show");beep(1568,.12,0,"sine");}
+      letterTimers.push(setTimeout(function(){hl.classList.remove("show");},3200));
+    },1400));
+  }
+  /* timer */
+  timeLeft=QUESTION_TIME; paintTimer();
+  var started=Date.now();
+  timerId=setInterval(function(){
+    timeLeft=QUESTION_TIME-(Date.now()-started)/1000;
+    if(timeLeft<=0){timeLeft=0;paintTimer();answer(null,false,true);return;}
+    paintTimer();
+  },100);
+}
+function paintTimer(){
+  var fill=$("timer-fill");
+  fill.style.width=(timeLeft/QUESTION_TIME*100)+"%";
+  fill.classList.toggle("danger",timeLeft<=5);
+  $("timer-num").textContent=ar(Math.ceil(timeLeft));
+}
+$("hidden-letter").addEventListener("click",function(){
+  if(state.letters[state.level]) return;
+  state.letters[state.level]=true;
+  state.score+=50; state.levelScore+=50;
+  this.classList.remove("show");
+  sndLetter(); renderHUD();
+  toast("اصطدت الحرف «"+SECRET[state.level]+"» ‎+٥٠ نقطة");
+});
+function answer(btn,ok,timeout){
+  if(state.answered) return;
+  state.answered=true; clearTimers();
+  var item=LEVELS[state.level].qs[state.q];
+  var key=state.level+"-"+state.q;
+  if(!(key in state.firstTry)) state.firstTry[key]=ok;
+  var dots=$("q-dots").children;
+  dots[state.q].className=ok?"good":"bad";
+  Array.prototype.forEach.call($("options").children,function(b){
+    b.disabled=true;
+    if(b.dataset.ok) b.classList.add("correct");
+    else if(b===btn) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  var fb=$("feedback"), pts=0;
+  if(ok){
+    state.streak++;
+    pts=100+Math.round(timeLeft)*10+Math.min(state.streak-1,5)*20;
+    state.score+=pts; state.levelScore+=pts;
+    sndGood();
+    fb.className="feedback show good";
+    fb.innerHTML="<b>صح! أحسنت.</b> <span class='pts'>+"+ar(pts)+" نقطة</span>"+
+      (state.streak>=2?" • سلسلة "+ar(state.streak)+" إجابات صحيحة":"")+"<br>"+item.why;
+  }else{
+    state.streak=0; state.hearts=Math.max(0,state.hearts-1);
+    sndBad();
+    fb.className="feedback show bad";
+    fb.innerHTML="<b>"+(timeout?"خلص الوقت!":"مو صح.")+"</b> الإجابة الصحيحة مظللة بالأخضر، وخسرت قلبًا.<br>"+item.why;
+  }
+  renderHUD();
+  var nb=$("next-btn");
+  nb.textContent=state.q<2?"السؤال اللي بعده":"شوف نتيجة الدولة";
+  nb.classList.add("show"); nb.focus({preventScroll:true});
+}
+$("next-btn").addEventListener("click",function(){
+  sndClick();
+  if(state.hearts<=0){failLevel();return;}
+  if(state.q<2){state.q++;renderQuestion();}
+  else completeLevel();
+});
+$("back-btn").addEventListener("click",function(){
+  clearTimers(); sndClick(); buildMap(); show("screen-map");
+});
+
+/* ================= level end ================= */
+function confetti(){
+  var box=$("confetti"); box.innerHTML="";
+  var colors=["#2ea8ff","#ffb627","#2ee6a8","#ff5d73","#8b5cf6","#ffd166"];
+  for(var i=0;i<90;i++){
+    var c=document.createElement("span");
+    c.className="confetto";
+    c.style.left=Math.random()*100+"%";
+    c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(2.2+Math.random()*1.8)+"s";
+    c.style.animationDelay=(Math.random()*.5)+"s";
+    c.style.transform="rotate("+(Math.random()*360)+"deg)";
+    box.appendChild(c);
+  }
+  setTimeout(function(){box.innerHTML="";},4800);
+}
+var modalActions={primary:null,secondary:null};
+function openModal(flag,title,text,gain,primaryLabel,secondaryLabel,onPrimary,onSecondary){
+  $("modal-flag").textContent=flag;
+  $("modal-title").textContent=title;
+  $("modal-text").textContent=text;
+  $("modal-gain").textContent=gain||"";
+  $("modal-primary").textContent=primaryLabel;
+  $("modal-secondary").textContent=secondaryLabel;
+  modalActions.primary=onPrimary; modalActions.secondary=onSecondary;
+  $("overlay").classList.add("show");
+  $("modal-primary").focus({preventScroll:true});
+}
+function closeModal(){$("overlay").classList.remove("show");}
+$("modal-primary").addEventListener("click",function(){sndClick();closeModal();if(modalActions.primary)modalActions.primary();});
+$("modal-secondary").addEventListener("click",function(){sndClick();closeModal();if(modalActions.secondary)modalActions.secondary();});
+
+function completeLevel(){
+  var i=state.level, l=LEVELS[i], firstTime=i===state.completed;
+  if(firstTime){
+    state.completed++;
+    if(state.hearts<3) state.hearts++;
+  }
+  renderHUD(); confetti(); sndFanfare();
+  var letterNote=state.letters[i]
+    ?"وجمعت حرفها المخبّى «"+SECRET[i]+"»."
+    :"بس الحرف المخبّى فاتك هالمرة — فيك تعيد الدولة وتصطده.";
+  if(state.completed>=10&&firstTime){
+    openModal(l.flag,"فتحت "+l.country+" وكمّلت الخريطة!",
+      "آخر دولة تلوّنت. "+letterNote,
+      "+"+ar(state.levelScore)+" نقطة بهالمستوى",
+      "شوف نتيجتي النهائية","الخريطة",
+      showEnd,function(){buildMap();show("screen-map");});
+  }else{
+    var next=LEVELS[state.completed];
+    openModal(l.flag,"فتحت "+l.country+"!",
+      "تلوّنت على الخريطة. "+letterNote+(firstTime&&next?" الدولة الجاية: "+next.country+" — "+next.topic:""),
+      "+"+ar(state.levelScore)+" نقطة بهالمستوى",
+      next&&firstTime?"العب "+next.country:"ارجع للخريطة","الخريطة",
+      function(){ if(next&&firstTime) startLevel(state.completed); else {buildMap();show("screen-map");} },
+      function(){buildMap();show("screen-map");});
+  }
+}
+function failLevel(){
+  var lost=state.levelScore;
+  state.score=Math.max(0,state.score-lost);
+  state.levelScore=0; state.hearts=3; state.streak=0;
+  renderHUD();
+  var l=LEVELS[state.level];
+  openModal("💔","خلصت القلوب في "+l.country,
+    "ما مشكلة، هيك اللعبة. رجعت لك ٣ قلوب، وحاول من جديد — الأسئلة صارت معروفة لك هلا.",
+    lost>0?"خسرت نقاط هالمحاولة ("+ar(lost)+")":"",
+    "حاول من جديد","الخريطة",
+    function(){startLevel(state.level);},
+    function(){buildMap();show("screen-map");});
+}
+
+/* ================= end ================= */
+function correctCount(){
+  return Object.keys(state.firstTry).filter(function(k){return state.firstTry[k];}).length;
+}
+function letterCount(){return Object.keys(state.letters).length;}
+function rankTitle(){
+  if(state.score>=7500) return "لقبك: أسطورة زاوية";
+  if(state.score>=5500) return "لقبك: مستكشف زاوية";
+  if(state.score>=3800) return "لقبك: رحّالة المعرفة";
+  return "لقبك: بداية المغامرة";
+}
+function showEnd(){
+  $("end-rank").textContent=rankTitle();
+  $("st-score").textContent=ar(state.score);
+  $("st-countries").textContent=ar(state.completed)+"/"+ar(10);
+  $("st-correct").textContent=ar(correctCount())+"/"+ar(30);
+  $("st-letters").textContent=ar(letterCount())+"/"+ar(10);
+  $("end-word").textContent=letterCount()===10
+    ?"وجمعت الحروف العشرة كلها: الكلمة السرية هي «خريطة زاوية». اكتبها بالتعليقات ليعرف الكل إنك كمّلتها."
+    :"جمعت "+ar(letterCount())+" من ١٠ حروف مخبّية. ارجع للخريطة وأعد الدول اللي فاتك حرفها لتكشف الكلمة السرية.";
+  confetti(); sndFanfare();
+  show("screen-end");
+}
+function renderBoard(){
+  var list=$("board-list"); list.innerHTML="";
+  if(!state.board.length){
+    list.innerHTML='<li class="empty">لسا ما في نتائج مسجّلة — كن أول اسم عليها.</li>';
+    return;
+  }
+  state.board.slice().sort(function(a,b){return b.score-a.score;}).slice(0,10).forEach(function(e,i){
+    var li=document.createElement("li");
+    var pos=document.createElement("span"); pos.className="pos"; pos.textContent=ar(i+1);
+    var nm=document.createElement("span"); nm.textContent=e.name;
+    var rk=document.createElement("span"); rk.style.color="var(--muted)"; rk.style.fontSize="13px"; rk.textContent=e.rank;
+    var sc=document.createElement("span"); sc.className="sc"; sc.textContent=ar(e.score);
+    li.appendChild(pos); li.appendChild(nm); li.appendChild(rk); li.appendChild(sc);
+    list.appendChild(li);
+  });
+}
+$("save-score-btn").addEventListener("click",function(){
+  if(state.saved){toast("نتيجتك مسجّلة أصلًا بهالجلسة.");return;}
+  var name=$("player-name").value.trim()||"لاعب زاوية";
+  state.board.push({name:name,score:state.score,rank:rankTitle().replace("لقبك: ","")});
+  state.saved=true; sndLetter(); renderBoard();
+  toast("تسجّلت على لوحة الصدارة يا "+name);
+});
+$("copy-btn").addEventListener("click",function(){
+  var text="لعبت «لعبة زاوية» من قناة Zawya | زاوية ولوّنت الخريطة كلها!\n"+
+    "نقاطي: "+ar(state.score)+" • "+rankTitle()+"\n"+
+    "إجابات صحيحة: "+ar(correctCount())+"/"+ar(30)+" • حروف مخبّية: "+ar(letterCount())+"/"+ar(10)+"\n"+
+    "مين بيقدر يتفوّق عليّ؟";
+  function done(){toast("اننسخت نتيجتك — الصقها وين ما بدك.");sndLetter();}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand("copy");done();}
+    catch(e){toast("ما قدرت أنسخ تلقائيًا على هالمتصفح.");}
+    ta.remove();
+  }
+});
+$("again-btn").addEventListener("click",function(){
+  state.score=0; state.hearts=3; state.streak=0; state.completed=0;
+  state.letters={}; state.firstTry={}; state.saved=false;
+  $("player-name").value="";
+  renderHUD(); buildMap(); sndClick(); show("screen-map");
+  toast("خريطة جديدة بانتظارك — ابدأ من قطر.");
+});
+$("end-map-btn").addEventListener("click",function(){sndClick();buildMap();show("screen-map");});
+$("start-btn").addEventListener("click",function(){
+  sndFanfare(); buildMap(); show("screen-map");
+});
+
+renderHUD(); buildMap(); renderBoard();
+</script>
+</body>
+</html>
