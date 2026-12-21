@@ -52,6 +52,42 @@
   .sound-btn{background:rgba(20,35,60,.85); color:var(--text); border:1px solid var(--line);
     border-radius:999px; padding:7px 14px; font-weight:800; font-size:14px}
   .sound-btn[aria-pressed="true"]{color:var(--muted)}
+  .account-btn{background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#08111f; border:0;
+    border-radius:999px; padding:8px 18px; font-weight:900; font-size:14.5px;
+    box-shadow:0 6px 20px rgba(255,182,39,.35)}
+  .user-chip{display:inline-flex; align-items:center; gap:8px; padding:5px 6px 5px 14px; border-radius:999px;
+    background:rgba(20,35,60,.85); border:1px solid rgba(255,209,102,.45); font-weight:900; font-size:14px;
+    max-width:min(72vw,300px)}
+  .user-chip[hidden]{display:none}
+  .user-chip .avatar{flex:none; width:30px;height:30px;border-radius:50%; display:grid; place-items:center;
+    background:linear-gradient(135deg,var(--blue2),var(--blue)); color:#08111f; font-weight:900; font-size:15px}
+  .user-chip .uname{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .user-chip button{background:#0c1930; color:var(--gold2); border:1px solid var(--line); border-radius:999px;
+    padding:5px 12px; font-weight:900; font-size:13px; min-height:36px}
+  .auth-modal{text-align:right}
+  .auth-modal h2{text-align:center}
+  .auth-modal .sub{text-align:center; margin-bottom:18px}
+  .google-btn{width:100%; display:flex; align-items:center; justify-content:center; gap:11px;
+    background:#fff; color:#1f1f1f; border:0; border-radius:999px; padding:14px 18px;
+    font-size:17px; font-weight:900; box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .google-btn:disabled,.auth-submit:disabled{opacity:.55; cursor:wait}
+  .auth-or{display:flex; align-items:center; gap:12px; color:var(--muted); font-weight:800; margin:18px 0 14px}
+  .auth-or::before,.auth-or::after{content:""; flex:1; height:1px; background:var(--line)}
+  .auth-field{display:block; margin-bottom:12px}
+  .auth-field span{display:block; font-weight:900; font-size:14px; margin-bottom:6px}
+  .auth-field input{width:100%; border-radius:14px; border:2px solid #2b4470; background:#0c1930; color:var(--text);
+    padding:13px 16px; font-family:inherit; font-size:16px; font-weight:700; outline:none}
+  .auth-field input:focus{border-color:var(--blue)}
+  .auth-field input[type="email"],.auth-field input[type="password"]{direction:ltr; text-align:left}
+  .auth-error{display:none; background:rgba(255,93,115,.12); border:1px solid rgba(255,93,115,.55);
+    color:#ffc2cb; border-radius:14px; padding:11px 15px; font-weight:800; line-height:1.7; margin-bottom:12px}
+  .auth-error.show{display:block}
+  .auth-submit{width:100%; border:0; border-radius:999px; padding:14px 18px; font-size:17px; font-weight:900;
+    color:#08111f; background:linear-gradient(135deg,var(--gold2),var(--gold))}
+  .auth-switch{width:100%; background:none; border:0; color:var(--blue2); font-weight:900; font-size:15px; padding:12px 6px 2px}
+  .auth-close{position:absolute; top:12px; inset-inline-end:12px; width:40px;height:40px; border-radius:50%;
+    background:#0c1930; color:var(--text); border:1px solid var(--line); font-size:19px; font-weight:900; line-height:1}
+  .auth-note{text-align:center; color:var(--muted); font-size:13px; font-weight:700; line-height:1.8; margin:12px 0 0}
 
   .screen{display:none}
   .screen.active{display:block; animation:fadeIn .35s ease}
@@ -330,6 +366,12 @@
         <svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff8a3c" d="M12 2c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.4-2-5-.3 1.2-1 2-2 2.4C13.6 6.6 13 4 12 2z"/><path fill="#ffd166" d="M12 21a3.2 3.2 0 0 1-3.2-3.2c0-2.3 2-3.4 3.2-5.8 1.2 2.4 3.2 3.5 3.2 5.8A3.2 3.2 0 0 1 12 21z"/></svg>
         <span id="hud-streak">٠</span>
       </span>
+      <button class="account-btn" id="account-btn">تسجيل الدخول</button>
+      <span class="user-chip" id="user-chip" hidden>
+        <span class="avatar" id="user-avatar" aria-hidden="true">ز</span>
+        <span class="uname" id="user-name"></span>
+        <button id="signout-btn" type="button">تسجيل الخروج</button>
+      </span>
       <button class="sound-btn" id="sound-btn" aria-pressed="false">الصوت: يعمل</button>
     </div>
   </header>
@@ -347,6 +389,7 @@
       </div>
       <button class="big-btn" id="start-btn">ابدأ اللعب</button>
       <p class="meta">١٠ دول &nbsp;•&nbsp; ٣٠ سؤالًا &nbsp;•&nbsp; ٣ قلوب &nbsp;•&nbsp; كلمة سرية واحدة</p>
+      <p class="meta" id="guest-note">فيك تلعب كضيف فورًا، أو سجّل دخولك حتى ينحفظ تقدّمك وتدخل لوحة الصدارة العالمية.</p>
     </div>
   </main>
 
@@ -429,7 +472,7 @@
         <button class="btn primary" id="save-score-btn" style="flex:none">سجّل نتيجتي</button>
       </div>
       <section class="board" aria-label="لوحة الصدارة">
-        <h3>لوحة الصدارة <span style="color:var(--muted); font-size:13px">(هذه الجلسة)</span></h3>
+        <h3>لوحة الصدارة <span id="board-scope" style="color:var(--muted); font-size:13px">(هذه الجلسة)</span></h3>
         <ol id="board-list"><li class="empty">لسا ما في نتائج مسجّلة — كن أول اسم عليها.</li></ol>
       </section>
       <div class="end-actions">
@@ -452,6 +495,37 @@
       <button class="btn primary" id="modal-primary"></button>
       <button class="btn ghost" id="modal-secondary"></button>
     </div>
+  </div>
+</div>
+<!-- ======= AUTH MODAL ======= -->
+<div class="overlay" id="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <div class="modal auth-modal">
+    <button class="auth-close" id="auth-close" type="button" aria-label="إغلاق">✕</button>
+    <h2 id="auth-title">تسجيل الدخول</h2>
+    <p class="sub">سجّل دخولك حتى ينحفظ تقدّمك على كل أجهزتك وتظهر نتيجتك بلوحة الصدارة العالمية.</p>
+    <button class="google-btn" id="google-btn" type="button">
+      <svg width="21" height="21" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg>
+      الدخول بحساب Google
+    </button>
+    <div class="auth-or">أو بالبريد الإلكتروني</div>
+    <div class="auth-error" id="auth-error" role="alert"></div>
+    <form id="auth-form" novalidate>
+      <label class="auth-field" id="auth-name-field" hidden>
+        <span>اسمك في لوحة الصدارة</span>
+        <input id="auth-name" type="text" maxlength="24" autocomplete="name" placeholder="مثال: بطل زاوية">
+      </label>
+      <label class="auth-field">
+        <span>البريد الإلكتروني</span>
+        <input id="auth-email" type="email" autocomplete="email" placeholder="name@example.com" required>
+      </label>
+      <label class="auth-field">
+        <span>كلمة السر</span>
+        <input id="auth-password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      </label>
+      <button class="auth-submit" id="auth-submit" type="submit">دخول</button>
+    </form>
+    <button class="auth-switch" id="auth-switch" type="button">ما عندك حساب؟ أنشئ حسابًا جديدًا</button>
+    <p class="auth-note">اللعب كضيف متاح دائمًا بدون حساب، وتقدّمك بينحفظ على جهازك.</p>
   </div>
 </div>
 <div id="confetti" aria-hidden="true"></div>
@@ -574,12 +648,68 @@ var LEVELS = [
  ]}
 ];
 
-/* ================= state (in-memory for this session) ================= */
+/* ================= state (guest progress in localStorage; cloud merge when signed in) ================= */
 var state = {
   score:0, hearts:3, streak:0, completed:0, letters:{},
   level:-1, q:0, levelScore:0, answered:false, firstTry:{},
-  board:[], saved:false, muted:false
+  board:[], saved:false, muted:false, playerName:""
 };
+var LOCAL_KEY="zawya-progress-v1";
+function loadLocal(){
+  try{
+    var raw=localStorage.getItem(LOCAL_KEY);
+    if(!raw) return;
+    var d=JSON.parse(raw);
+    if(typeof d.score==="number") state.score=Math.max(0,d.score);
+    if(typeof d.completed==="number") state.completed=Math.max(0,Math.min(10,d.completed));
+    if(d.letters&&typeof d.letters==="object") state.letters=d.letters;
+    if(d.firstTry&&typeof d.firstTry==="object") state.firstTry=d.firstTry;
+    if(Array.isArray(d.board)) state.board=d.board;
+    if(typeof d.playerName==="string") state.playerName=d.playerName;
+  }catch(e){}
+}
+function saveLocal(){
+  try{
+    localStorage.setItem(LOCAL_KEY,JSON.stringify({
+      score:state.score, completed:state.completed, letters:state.letters,
+      firstTry:state.firstTry, board:state.board, playerName:state.playerName
+    }));
+  }catch(e){}
+}
+/* persist locally always; cloud save (debounced) only when signed in */
+function persist(){
+  saveLocal();
+  if(window.__cloudSaveDebounced) window.__cloudSaveDebounced();
+}
+function letterIndices(){
+  return Object.keys(state.letters).filter(function(k){return state.letters[k];})
+    .map(Number).sort(function(a,b){return a-b;});
+}
+function progressSnapshot(){
+  return {score:state.score, countriesUnlocked:state.completed,
+          letters:letterIndices(), name:state.playerName};
+}
+/* merge a cloud/better progress into local state, keeping the better of both */
+function applyMergedProgress(p){
+  if(!p) return;
+  if(typeof p.score==="number") state.score=Math.max(state.score,p.score);
+  var done=(typeof p.countriesUnlocked==="number")?p.countriesUnlocked:p.completed;
+  if(typeof done==="number") state.completed=Math.max(state.completed,Math.min(10,done));
+  var letters=p.letters;
+  if(Array.isArray(letters)) letters.forEach(function(i){ if(i>=0&&i<10) state.letters[i]=true; });
+  else if(letters&&typeof letters==="object")
+    Object.keys(letters).forEach(function(k){ if(letters[k]) state.letters[k]=true; });
+  if(p.firstTry&&typeof p.firstTry==="object")
+    Object.keys(p.firstTry).forEach(function(k){
+      if(p.firstTry[k]) state.firstTry[k]=true;
+      else if(!(k in state.firstTry)) state.firstTry[k]=false;
+    });
+  if(p.name&&!state.playerName) state.playerName=p.name;
+  saveLocal(); renderHUD(); buildMap();
+  var nameInput=$("player-name");
+  if(nameInput&&state.playerName&&!nameInput.value) nameInput.value=state.playerName;
+}
+loadLocal();
 var timerId=null, letterTimers=[], timeLeft=15;
 var QUESTION_TIME=15;
 
@@ -753,7 +883,7 @@ $("hidden-letter").addEventListener("click",function(){
   state.letters[state.level]=true;
   state.score+=50; state.levelScore+=50;
   this.classList.remove("show");
-  sndLetter(); renderHUD();
+  sndLetter(); renderHUD(); persist();
   toast("اصطدت الحرف «"+SECRET[state.level]+"» ‎+٥٠ نقطة");
 });
 function answer(btn,ok,timeout){
@@ -785,7 +915,7 @@ function answer(btn,ok,timeout){
     fb.className="feedback show bad";
     fb.innerHTML="<b>"+(timeout?"خلص الوقت!":"مو صح.")+"</b> الإجابة الصحيحة مظللة بالأخضر، وخسرت قلبًا.<br>"+item.why;
   }
-  renderHUD();
+  renderHUD(); persist();
   var nb=$("next-btn");
   nb.textContent=state.q<2?"السؤال اللي بعده":"شوف نتيجة الدولة";
   nb.classList.add("show"); nb.focus({preventScroll:true});
@@ -838,7 +968,9 @@ function completeLevel(){
     state.completed++;
     if(state.hearts<3) state.hearts++;
   }
-  renderHUD(); confetti(); sndFanfare();
+  renderHUD(); persist();
+  if(window.__cloudSaveNow) window.__cloudSaveNow();
+  confetti(); sndFanfare();
   var letterNote=state.letters[i]
     ?"وجمعت حرفها المخبّى «"+SECRET[i]+"»."
     :"بس الحرف المخبّى فاتك هالمرة — فيك تعيد الدولة وتصطده.";
@@ -862,7 +994,7 @@ function failLevel(){
   var lost=state.levelScore;
   state.score=Math.max(0,state.score-lost);
   state.levelScore=0; state.hearts=3; state.streak=0;
-  renderHUD();
+  renderHUD(); persist();
   var l=LEVELS[state.level];
   openModal("💔","خلصت القلوب في "+l.country,
     "ما مشكلة، هيك اللعبة. رجعت لك ٣ قلوب، وحاول من جديد — الأسئلة صارت معروفة لك هلا.",
@@ -892,8 +1024,19 @@ function showEnd(){
   $("end-word").textContent=letterCount()===10
     ?"وجمعت الحروف العشرة كلها: الكلمة السرية هي «خريطة زاوية». اكتبها بالتعليقات ليعرف الكل إنك كمّلتها."
     :"جمعت "+ar(letterCount())+" من ١٠ حروف مخبّية. ارجع للخريطة وأعد الدول اللي فاتك حرفها لتكشف الكلمة السرية.";
+  if(state.playerName&&!$("player-name").value) $("player-name").value=state.playerName;
+  persist();
+  if(window.__cloudSaveNow) window.__cloudSaveNow();
+  if(window.__refreshBoard) window.__refreshBoard();
   confetti(); sndFanfare();
   show("screen-end");
+}
+function setGlobalBoard(entries){
+  if(!entries||!entries.length) return false;
+  state.board=entries;
+  var scope=$("board-scope"); if(scope) scope.textContent="(العالمية)";
+  renderBoard();
+  return true;
 }
 function renderBoard(){
   var list=$("board-list"); list.innerHTML="";
@@ -905,17 +1048,26 @@ function renderBoard(){
     var li=document.createElement("li");
     var pos=document.createElement("span"); pos.className="pos"; pos.textContent=ar(i+1);
     var nm=document.createElement("span"); nm.textContent=e.name;
-    var rk=document.createElement("span"); rk.style.color="var(--muted)"; rk.style.fontSize="13px"; rk.textContent=e.rank;
+    var rk=document.createElement("span"); rk.style.color="var(--muted)"; rk.style.fontSize="13px";
+    rk.textContent=(typeof e.countries==="number")?(ar(e.countries)+"/"+ar(10)+" دولة"):(e.rank||"");
     var sc=document.createElement("span"); sc.className="sc"; sc.textContent=ar(e.score);
     li.appendChild(pos); li.appendChild(nm); li.appendChild(rk); li.appendChild(sc);
     list.appendChild(li);
   });
 }
 $("save-score-btn").addEventListener("click",function(){
+  var name=$("player-name").value.trim()||state.playerName||"لاعب زاوية";
+  state.playerName=name;
+  if(window.__cloudUser){
+    /* signed in: name + best progress go to Firestore; global board refreshes */
+    state.saved=true; sndLetter(); persist();
+    if(window.__cloudSaveNow) window.__cloudSaveNow(name);
+    toast("تسجّلت نتيجتك بلوحة الصدارة العالمية يا "+name);
+    return;
+  }
   if(state.saved){toast("نتيجتك مسجّلة أصلًا بهالجلسة.");return;}
-  var name=$("player-name").value.trim()||"لاعب زاوية";
   state.board.push({name:name,score:state.score,rank:rankTitle().replace("لقبك: ","")});
-  state.saved=true; sndLetter(); renderBoard();
+  state.saved=true; sndLetter(); renderBoard(); persist();
   toast("تسجّلت على لوحة الصدارة يا "+name);
 });
 $("copy-btn").addEventListener("click",function(){
@@ -939,8 +1091,7 @@ $("copy-btn").addEventListener("click",function(){
 $("again-btn").addEventListener("click",function(){
   state.score=0; state.hearts=3; state.streak=0; state.completed=0;
   state.letters={}; state.firstTry={}; state.saved=false;
-  $("player-name").value="";
-  renderHUD(); buildMap(); sndClick(); show("screen-map");
+  renderHUD(); buildMap(); saveLocal(); sndClick(); show("screen-map");
   toast("خريطة جديدة بانتظارك — ابدأ من قطر.");
 });
 $("end-map-btn").addEventListener("click",function(){sndClick();buildMap();show("screen-map");});
@@ -949,6 +1100,251 @@ $("start-btn").addEventListener("click",function(){
 });
 
 renderHUD(); buildMap(); renderBoard();
+if(state.playerName) $("player-name").value=state.playerName;
+/* if the Firebase module cannot load (offline/CDN), login explains itself; guest play is unaffected */
+$("account-btn").addEventListener("click",function(){
+  if(!window.__authReady) toast("تسجيل الدخول يحتاج اتصالًا بالإنترنت — فيك تلعب كضيف هلا.");
+});
+$("auth-form").addEventListener("submit",function(e){ e.preventDefault(); });
+</script>
+<script type="module">
+/* ================= Firebase: Auth (Google + Email) + Firestore progress/leaderboard =================
+   Guest play never depends on this module: every network path is wrapped and
+   failures fall back to localStorage progress + the local leaderboard. */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, updateProfile, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, collection, query, orderBy, limit,
+  getDocs, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD0iFYIbrxnr38iWQhliCuzQfIqEnmEM9c",
+  authDomain: "zawya-game.firebaseapp.com",
+  projectId: "zawya-game",
+  storageBucket: "zawya-game.firebasestorage.app",
+  messagingSenderId: "78722641295",
+  appId: "1:78722641295:web:1801cfe7532b7560186ffa",
+  measurementId: "G-TNFDDWQ692"
+};
+
+window.__authReady = true;
+const $ = (id) => document.getElementById(id);
+let auth = null, db = null, currentUser = null;
+let cloudBest = null;          // best known cloud progress, so a replay never overwrites it
+let saveTimer = null, signupMode = false, busy = false;
+
+try {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+} catch (e) {
+  console.warn("Firebase init failed, guest mode only:", e);
+}
+
+function playerNameFor(user, fallback) {
+  if (fallback) return fallback;
+  if (user && user.displayName) return user.displayName;
+  if (user && user.email) return user.email.split("@")[0];
+  return "لاعب زاوية";
+}
+
+/* merge local snapshot with best-known cloud progress, keeping the better state */
+function mergedProgress(nameOverride) {
+  const local = window.progressSnapshot();
+  const cloud = cloudBest || {};
+  const letters = new Set([...(cloud.letters || []), ...(local.letters || [])]);
+  return {
+    name: nameOverride || local.name || cloud.name || playerNameFor(currentUser),
+    score: Math.max(local.score || 0, cloud.score || 0),
+    countriesUnlocked: Math.max(local.countriesUnlocked || 0, cloud.countriesUnlocked || 0),
+    letters: [...letters].sort((a, b) => a - b)
+  };
+}
+
+async function saveToCloud(nameOverride) {
+  if (!currentUser || !db) return;
+  try {
+    const data = mergedProgress(nameOverride);
+    await setDoc(doc(db, "players", currentUser.uid),
+      { ...data, updatedAt: serverTimestamp() }, { merge: true });
+    cloudBest = data;
+    refreshBoard();
+  } catch (e) {
+    console.warn("Cloud save failed (progress kept locally):", e);
+  }
+}
+window.__cloudSaveNow = (name) => { clearTimeout(saveTimer); saveToCloud(name); };
+window.__cloudSaveDebounced = () => {
+  if (!currentUser) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => saveToCloud(), 900);
+};
+
+async function refreshBoard() {
+  if (!db) return;
+  try {
+    const q = query(collection(db, "players"), orderBy("score", "desc"), limit(10));
+    const snap = await getDocs(q);
+    const entries = [];
+    snap.forEach((d) => {
+      const v = d.data() || {};
+      entries.push({
+        name: v.name || "لاعب زاوية",
+        score: typeof v.score === "number" ? v.score : 0,
+        countries: typeof v.countriesUnlocked === "number" ? v.countriesUnlocked : 0
+      });
+    });
+    if (entries.length) window.setGlobalBoard(entries);
+    /* empty global board: keep the local one as-is */
+  } catch (e) {
+    console.warn("Global leaderboard unavailable, keeping local board:", e);
+  }
+}
+window.__refreshBoard = refreshBoard;
+
+/* ---------- account UI ---------- */
+function showAuthError(msg) {
+  const el = $("auth-error");
+  el.textContent = msg || "";
+  el.classList.toggle("show", !!msg);
+}
+function setBusy(on) {
+  busy = on;
+  $("google-btn").disabled = on;
+  $("auth-submit").disabled = on;
+  $("auth-submit").textContent = on ? "لحظة…" : (signupMode ? "إنشاء الحساب" : "دخول");
+}
+function openAuth() { showAuthError(""); $("auth-overlay").classList.add("show"); }
+function closeAuth() { $("auth-overlay").classList.remove("show"); }
+
+function arabicAuthError(err) {
+  const code = (err && err.code) || "";
+  const map = {
+    "auth/invalid-email": "البريد الإلكتروني مو صحيح، تأكد منه وحاول من جديد.",
+    "auth/user-not-found": "ما في حساب بهالبريد. أنشئ حسابًا جديدًا من تحت.",
+    "auth/wrong-password": "كلمة السر غلط، حاول مرة ثانية.",
+    "auth/invalid-credential": "البريد أو كلمة السر غلط، تأكد وحاول من جديد.",
+    "auth/email-already-in-use": "هالبريد مسجّل أصلًا. سجّل دخولك بدل إنشاء حساب.",
+    "auth/weak-password": "كلمة السر ضعيفة، لازم تكون ٦ أحرف على الأقل.",
+    "auth/too-many-requests": "محاولات كثيرة ورا بعض. استنى شوي وحاول من جديد.",
+    "auth/popup-closed-by-user": "سكرت نافذة الدخول قبل ما تكمل. حاول من جديد.",
+    "auth/popup-blocked": "المتصفح حجب نافذة الدخول. اسمح بالنوافذ المنبثقة وحاول من جديد.",
+    "auth/network-request-failed": "ما في اتصال بالإنترنت. تأكد من اتصالك وحاول من جديد.",
+    "auth/operation-not-allowed": "طريقة الدخول هي لسا مو مفعّلة. جرّب طريقة ثانية."
+  };
+  return map[code] || "صار خطأ بتسجيل الدخول. حاول من جديد بعد شوي.";
+}
+
+$("account-btn").addEventListener("click", () => { window.sndClick && sndClick(); openAuth(); });
+$("auth-close").addEventListener("click", closeAuth);
+$("auth-overlay").addEventListener("click", (e) => { if (e.target === e.currentTarget) closeAuth(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAuth(); });
+
+$("auth-switch").addEventListener("click", () => {
+  signupMode = !signupMode;
+  showAuthError("");
+  $("auth-title").textContent = signupMode ? "إنشاء حساب جديد" : "تسجيل الدخول";
+  $("auth-name-field").hidden = !signupMode;
+  $("auth-password").autocomplete = signupMode ? "new-password" : "current-password";
+  $("auth-switch").textContent = signupMode
+    ? "عندك حساب أصلًا؟ سجّل دخولك"
+    : "ما عندك حساب؟ أنشئ حسابًا جديدًا";
+  setBusy(false);
+});
+
+$("google-btn").addEventListener("click", async () => {
+  if (busy || !auth) return;
+  setBusy(true); showAuthError("");
+  try {
+    await signInWithPopup(auth, new GoogleAuthProvider());
+    closeAuth();
+  } catch (e) {
+    showAuthError(arabicAuthError(e));
+  } finally { setBusy(false); }
+});
+
+$("auth-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (busy || !auth) return;
+  const email = $("auth-email").value.trim();
+  const password = $("auth-password").value;
+  const name = $("auth-name").value.trim();
+  if (!email || !password) { showAuthError("اكتب البريد الإلكتروني وكلمة السر أولًا."); return; }
+  if (signupMode && password.length < 6) { showAuthError("كلمة السر ضعيفة، لازم تكون ٦ أحرف على الأقل."); return; }
+  setBusy(true); showAuthError("");
+  try {
+    if (signupMode) {
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      if (name) {
+        try { await updateProfile(cred.user, { displayName: name }); } catch (_) {}
+        window.state.playerName = name;
+      }
+    } else {
+      await signInWithEmailAndPassword(auth, email, password);
+    }
+    closeAuth();
+  } catch (err) {
+    showAuthError(arabicAuthError(err));
+  } finally { setBusy(false); }
+});
+
+$("signout-btn").addEventListener("click", async () => {
+  if (!auth) return;
+  try { await signOut(auth); window.toast("سجّلت خروجك. تقدّمك محفوظ بحسابك وبجهازك."); }
+  catch (e) { console.warn("Sign-out failed:", e); }
+});
+
+function renderAccount(user) {
+  $("account-btn").hidden = !!user;
+  $("user-chip").hidden = !user;
+  const note = $("guest-note");
+  if (user) {
+    const name = playerNameFor(user, window.state.playerName);
+    $("user-name").textContent = name;
+    $("user-avatar").textContent = (name.trim()[0] || "ز").toUpperCase();
+    if (note) note.textContent = "أهلًا " + name + "، تقدّمك بينحفظ بحسابك تلقائيًا.";
+    if (!window.state.playerName) window.state.playerName = name;
+    const input = $("player-name");
+    if (input && !input.value) input.value = name;
+  } else if (note) {
+    note.textContent = "فيك تلعب كضيف فورًا، أو سجّل دخولك حتى ينحفظ تقدّمك وتدخل لوحة الصدارة العالمية.";
+  }
+}
+
+if (auth && db) {
+  onAuthStateChanged(auth, async (user) => {
+    currentUser = user;
+    window.__cloudUser = user || null;
+    renderAccount(user);
+    if (!user) { cloudBest = null; return; }
+    try {
+      const snap = await getDoc(doc(db, "players", user.uid));
+      if (snap.exists()) {
+        const v = snap.data() || {};
+        cloudBest = {
+          name: v.name || "",
+          score: typeof v.score === "number" ? v.score : 0,
+          countriesUnlocked: typeof v.countriesUnlocked === "number" ? v.countriesUnlocked : 0,
+          letters: Array.isArray(v.letters) ? v.letters : []
+        };
+        window.applyMergedProgress(cloudBest);
+      }
+      /* write back the merged (better) state so guest progress joins the account */
+      await saveToCloud();
+      window.toast("أهلًا " + playerNameFor(user, window.state.playerName) + "، تقدّمك محفوظ بحسابك.");
+    } catch (e) {
+      console.warn("Cloud progress load failed (playing locally):", e);
+    }
+    refreshBoard();
+  });
+  refreshBoard();
+} else {
+  renderAccount(null);
+}
 </script>
 </body>
 </html>
