@@ -176,12 +176,12 @@
 
     <section class="stats" aria-label="أرقام القناة">
       <div class="stat">
-        <div class="value">84</div>
+        <div class="value" id="sub-count">84</div>
         <div class="label">مشتركًا حتى الآن</div>
       </div>
       <div class="stat">
-        <div class="value">100</div>
-        <div class="label">الهدف قبل نهاية السنة</div>
+        <div class="value" id="goal-value">100</div>
+        <div class="label" id="goal-label">الهدف قبل نهاية السنة</div>
       </div>
       <div class="stat">
         <div class="value">كل يوم</div>
@@ -190,11 +190,11 @@
     </section>
 
     <section class="goal" aria-label="تقدم هدف المشتركين">
-      <div class="row"><span>الطريق إلى 100 مشترك</span><span>84 من 100</span></div>
-      <div class="track" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="84 من 100 مشترك">
-        <div class="fill"></div>
+      <div class="row"><span id="goal-title">الطريق إلى 100 مشترك</span><span id="goal-ratio">84 من 100</span></div>
+      <div class="track" id="goal-track" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="84 من 100 مشترك">
+        <div class="fill" id="goal-fill"></div>
       </div>
-      <p>بقي 16 مشتركًا بس على الهدف قبل نهاية 2026 — اشتراكك ممكن يكون هو اللي بيكمل الرقم.</p>
+      <p id="goal-note">بقي 16 مشتركًا بس على الهدف قبل نهاية 2026 — اشتراكك ممكن يكون هو اللي بيكمل الرقم.</p>
     </section>
 
     <section aria-labelledby="videos-title">
@@ -299,5 +299,43 @@
   </footer>
 
 </div>
+<script>
+(function () {
+  var CHANNEL_ID = "UCIC_9sLEVs6C5xCIRV9aN5Q";
+  var API_KEY = "AIzaSyBZTKkt7p1qCiJX6Vti5Qxq0RBV9AaSG3Y";
+  var url = "https://www.googleapis.com/youtube/v3/channels?part=statistics&id=" +
+    encodeURIComponent(CHANNEL_ID) + "&key=" + encodeURIComponent(API_KEY);
+  fetch(url)
+    .then(function (res) {
+      if (!res.ok) throw new Error("YouTube API " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      var stats = data && data.items && data.items[0] && data.items[0].statistics;
+      if (!stats || stats.hiddenSubscriberCount) return;
+      var count = parseInt(stats.subscriberCount, 10);
+      if (!isFinite(count) || count < 0) return;
+      var goal = count >= 100 ? 500 : 100;
+      var fmt = function (n) { return n.toLocaleString("en-US"); };
+      document.getElementById("sub-count").textContent = fmt(count);
+      document.getElementById("goal-value").textContent = fmt(goal);
+      document.getElementById("goal-label").textContent =
+        goal === 500 ? "الهدف الجاي" : "الهدف قبل نهاية السنة";
+      document.getElementById("goal-title").textContent =
+        goal === 500 ? "وصلنا 100! الطريق إلى 500 مشترك 🎯" : "الطريق إلى 100 مشترك";
+      document.getElementById("goal-ratio").textContent = fmt(count) + " من " + fmt(goal);
+      document.getElementById("goal-fill").style.width =
+        Math.min(100, (count / goal) * 100) + "%";
+      var track = document.getElementById("goal-track");
+      track.setAttribute("aria-valuenow", String(count));
+      track.setAttribute("aria-valuemax", String(goal));
+      track.setAttribute("aria-label", fmt(count) + " من " + fmt(goal) + " مشترك");
+      document.getElementById("goal-note").textContent = goal === 500
+        ? "وصلنا الهدف 100! الهدف الجاي 500 🎯 — اشتراكك بيقرّبنا منه."
+        : "بقي " + fmt(goal - count) + " مشتركًا بس على الهدف قبل نهاية 2026 — اشتراكك ممكن يكون هو اللي بيكمل الرقم.";
+    })
+    .catch(function () { /* keep hardcoded fallback values */ });
+})();
+</script>
 </body>
 </html>
