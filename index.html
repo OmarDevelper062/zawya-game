@@ -411,6 +411,26 @@
   .dl-cta{display:inline-flex;align-items:center;gap:8px;min-height:52px;margin-top:18px;background:linear-gradient(135deg,#2ea8ff,#1663c7);color:#fff;text-decoration:none;border-radius:999px;padding:13px 32px;font-size:17px;font-weight:900;box-shadow:0 10px 28px rgba(46,168,255,.35)}
   .dl-cta:hover,.dl-cta:focus-visible{filter:brightness(1.1)}
   @media (max-width:560px){.site-nav-in{justify-content:center}.site-links{margin-inline-start:0;justify-content:center}.site-links a{padding:7px 12px;font-size:13.5px}}
+
+  /* extras: modes/challenge/wheel/wardrobe */
+  .mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+  .mode-btn{background:linear-gradient(135deg,#182a47,#14233c);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:16px 10px;font-weight:900;font-size:16px}
+  .mode-btn small{display:block;color:var(--muted);font-weight:700;font-size:12.5px;margin-top:4px}
+  .mode-btn:hover{border-color:rgba(255,209,102,.6)}
+  .char-stage{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .char-face{position:relative;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe0b2,#f4b183);display:grid;place-items:center;font-size:58px;box-shadow:0 10px 28px rgba(0,0,0,.35);flex:none}
+  .char-hat{position:absolute;top:-26px;inset-inline-start:50%;transform:translateX(50%);font-size:52px}
+  .char-glasses{position:absolute;top:34px;inset-inline-start:50%;transform:translateX(50%);font-size:40px}
+  .char-acc{position:absolute;bottom:-8px;inset-inline-end:-8px;font-size:36px}
+  .wheel-wrap{text-align:center}
+  .wheel{width:220px;height:220px;margin:14px auto;border-radius:50%;border:10px solid var(--gold);display:grid;place-items:center;font-size:64px;background:conic-gradient(#ffb627 0 45deg,#2ea8ff 45deg 90deg,#2ee6a8 90deg 135deg,#ff5d73 135deg 180deg,#8b5cf6 180deg 225deg,#ffd166 225deg 270deg,#38bdf8 270deg 315deg,#fb7185 315deg 360deg);transition:transform 3.2s cubic-bezier(.12,.8,.16,1)}
+  .wheel-in{background:#0f1a2e;border-radius:50%;width:96px;height:96px;display:grid;place-items:center}
+  .extra-map{position:relative;background:rgba(10,22,42,.8);border:1px solid var(--line);border-radius:18px;min-height:340px;overflow:hidden}
+  .extra-dot{position:absolute;width:34px;height:34px;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,var(--blue),#1663c7);color:#fff;border:2px solid rgba(255,255,255,.7);font-size:15px;display:grid;place-items:center;padding:0}
+  .extra-dot.good{background:var(--green);color:#06281c}.extra-dot.bad{background:var(--red)}
+  .link-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .link-row input{flex:1;min-width:200px;background:#0f1a2e;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;font-family:inherit;direction:ltr;text-align:left}
+  .weekly-list{margin:8px 0;padding-inline-start:22px;line-height:2;font-weight:800}
 </style>
 </head>
 <body>
@@ -419,7 +439,7 @@
 
   <header class="topbar">
     <div class="brand">
-      <span class="mark" aria-hidden="true">ز</span>
+      <span class="mark" id="brand-char" aria-hidden="true">🧑</span>
       <span>لعبة زاوية<small>Zawya | زاوية</small></span>
     </div>
     <div class="hud" aria-label="حالة اللعب">
@@ -438,7 +458,7 @@
         <span class="uname" id="user-name"></span>
         <button id="signout-btn" type="button">تسجيل الخروج</button>
       </span>
-      <button class="sound-btn" id="sound-btn" aria-pressed="false">الصوت: يعمل</button>
+      <button class="sound-btn" id="sound-btn" aria-pressed="false">الصوت: يعمل</button><button class="sound-btn" id="music-btn" aria-pressed="false">الموسيقى: متوقفة</button>
     </div>
   </header>
 
@@ -522,6 +542,48 @@
       <div class="ach-grid" id="ach-grid"></div>
     </section>
 
+
+    <section class="panel" aria-label="أوضاع لعب جديدة">
+      <h3>🎮 أوضاع جديدة</h3>
+      <p>جرّب تحديات سريعة من ١٠ أسئلة، واكسب عملات ونقاط بطولة أسبوعية.</p>
+      <div class="mode-grid">
+        <button class="mode-btn" data-mode="flags">🏳️ الأعلام<small>هذا علم أي دولة؟</small></button>
+        <button class="mode-btn" data-mode="capitals">🏛️ العواصم<small>ما عاصمة الدولة؟</small></button>
+        <button class="mode-btn" data-mode="currencies">💱 العملات<small>عملة أي دولة؟</small></button>
+        <button class="mode-btn" data-mode="foods">🍽️ أكلات مشهورة<small>هذه الأكلة من وين؟</small></button>
+        <button class="mode-btn" data-mode="mapmode">🗺️ اضغط على الخريطة<small>حدّد مكان الدولة</small></button>
+        <button class="mode-btn" id="challenge-btn">⚔️ ضد صديق<small>رابط تحدّي بنفس الأسئلة</small></button>
+      </div>
+      <p id="challenge-invite" hidden></p>
+      <div class="link-row" id="challenge-link-row" hidden>
+        <input id="challenge-link" readonly aria-label="رابط التحدي">
+        <button class="btn primary" id="challenge-copy">انسخ رابط التحدي</button>
+        <button class="btn ghost" id="challenge-share">شارك</button>
+      </div>
+    </section>
+
+    <section class="panel wheel-wrap" aria-label="عجلة الحظ اليومية">
+      <h3>🎡 عجلة الحظ اليومية</h3>
+      <p id="wheel-status">دوّر مرة كل يوم واربح عملات أو قلبًا أو تلميحًا.</p>
+      <div class="wheel" id="wheel"><div class="wheel-in">🎁</div></div>
+      <button class="daily-btn" id="wheel-btn">دوّر العجلة</button>
+    </section>
+
+    <section class="panel" aria-label="البطولة الأسبوعية">
+      <h3>🏆 البطولة الأسبوعية</h3>
+      <p id="weekly-status"></p>
+      <ol class="weekly-list" id="weekly-list"></ol>
+      <p id="weekly-word"></p>
+    </section>
+
+    <section class="panel" aria-label="شخصيتك ومتجر الملابس">
+      <h3>👤 شخصيتك ومتجر الملابس</h3>
+      <div class="char-stage">
+        <div class="char-face" aria-label="شخصيتك"><span class="char-hat" id="char-hat"></span><span id="char-emoji">🧑</span><span class="char-glasses" id="char-glasses"></span><span class="char-acc" id="char-acc"></span></div>
+        <p style="flex:1;min-width:200px">اشترِ قبعات ونظارات وإكسسوارات بالعملات، واكبس على ما تملكه لتلبسه أو تخلعه. شخصيتك تظهر هنا وفي أعلى اللعبة.</p>
+      </div>
+      <div class="shop-grid" id="wardrobe-grid"></div>
+    </section>
     <div class="levels" id="levels"></div>
   </main>
 
@@ -583,6 +645,21 @@
         <button class="btn ghost" id="again-btn">العب من جديد</button>
         <button class="btn ghost" id="end-map-btn">شوف الخريطة</button>
       </div>
+    </div>
+  </main>
+
+  <main class="screen" id="screen-extra">
+    <div class="quiz-card">
+      <div class="quiz-top">
+        <span class="flag" id="extra-flag">🎮</span>
+        <div><h2 id="extra-title"></h2><p id="extra-topic"></p></div>
+        <button class="back-btn" id="extra-back">الخريطة</button>
+      </div>
+      <p class="question" id="extra-question"></p>
+      <div class="options" id="extra-options"></div>
+      <div class="extra-map" id="extra-map" hidden></div>
+      <div class="feedback" id="extra-feedback" role="status"></div>
+      <button class="next-btn" id="extra-next">التالي</button>
     </div>
   </main>
   <footer class="site-footer">
@@ -1101,7 +1178,7 @@ function sndBad(){beep(220,.22,0,"sawtooth");beep(160,.28,.1,"sawtooth");}
 function sndLetter(){beep(1046,.1,0,"sine");beep(1568,.18,.08,"sine");}
 function sndFanfare(){[523,659,784,1046,1318].forEach(function(f,i){beep(f,.22,i*.11,"triangle");});}
 $("sound-btn").addEventListener("click",function(){
-  state.muted=!state.muted;
+  state.muted=!state.muted; if(window.__saveMute) window.__saveMute(state.muted); if(state.muted&&window.__stopMusic) window.__stopMusic();
   this.textContent=state.muted?"الصوت: صامت":"الصوت: يعمل";
   this.setAttribute("aria-pressed",state.muted?"true":"false");
   if(!state.muted) sndClick();
@@ -1127,7 +1204,7 @@ function toast(msg){
   toastTimer=setTimeout(function(){t.classList.remove("show");},2600);
 }
 function show(id){
-  ["screen-start","screen-map","screen-quiz","screen-end"].forEach(function(s){
+  ["screen-start","screen-map","screen-quiz","screen-end","screen-extra"].forEach(function(s){
     $(s).classList.toggle("active",s===id);
   });
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1444,6 +1521,7 @@ function answer(btn,ok,timeout){
     pts=100+Math.round(Math.min(timeLeft,QUESTION_TIME))*10+Math.min(state.streak-1,5)*20;
     state.score+=pts; state.levelScore+=pts;
     addCoins(5);
+    if(window.__addWeekly) window.__addWeekly(pts);
     sndGood();
     fb.className="feedback show good";
     fb.innerHTML="<b>صح! أحسنت.</b> <span class='pts'>+"+ar(pts)+" نقطة</span> • +٥ 🪙"+
@@ -1681,6 +1759,294 @@ $("account-btn").addEventListener("click",function(){
 });
 $("auth-form").addEventListener("submit",function(e){ e.preventDefault(); });
 </script>
+<script>
+"use strict";
+/* ===== extras: modes, friend challenge, weekly, wheel, map mode, music, wardrobe ===== */
+var EX_KEY="zawya-extras-v1";
+var ex={wheelLast:"",owned:{},equipped:{hat:"",glasses:"",acc:""},weeklyKey:"",weeklyScore:0,weeklyBoard:[],muted:false,music:false};
+try{var _raw=localStorage.getItem(EX_KEY);if(_raw){var _d=JSON.parse(_raw);for(var _k in ex)if(_k in _d)ex[_k]=_d[_k];}}catch(e){}
+function exSave(){try{localStorage.setItem(EX_KEY,JSON.stringify(ex));}catch(e){}}
+function isoWeekKey(d){d=d||new Date();var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day+3);var first=new Date(Date.UTC(t.getUTCFullYear(),0,4));var wk=1+Math.round(((t-first)/864e5-3+((first.getUTCDay()+6)%7))/7);return t.getUTCFullYear()+"-W"+(wk<10?"0":"")+wk;}
+function exWeek(){var k=isoWeekKey();if(ex.weeklyKey!==k){ex.weeklyKey=k;ex.weeklyScore=0;ex.weeklyBoard=[];exSave();}return k;}
+exWeek();
+window.__weeklySnapshot=function(){return{key:exWeek(),score:ex.weeklyScore};};
+window.__addWeekly=function(n){exWeek();ex.weeklyScore+=n;exSave();renderWeekly();if(window.__cloudSaveDebounced)window.__cloudSaveDebounced();};
+window.__setWeeklyBoard=function(entries){ex.weeklyBoard=entries;exSave();renderWeekly(true);};
+window.__saveMute=function(m){ex.muted=!!m;exSave();};
+var WEEK_WORDS=["نجم الأسبوع","بطل الخريطة","صياد النجوم","ملك الزاوية","رحالة الأسبوع","أسطورة صغيرة"];
+function weekWord(){var k=exWeek(),h=0;for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))>>>0;return WEEK_WORDS[h%WEEK_WORDS.length];}
+function renderWeekly(global){
+  var el=$("weekly-status");if(!el)return;
+  el.textContent="نقاطك هذا الأسبوع ("+exWeek()+"): "+ar(ex.weeklyScore)+" نقطة. كل إجابة صحيحة بأي وضع تضيف نقاطًا، واللوحة تتجدد كل اثنين.";
+  var list=$("weekly-list");list.innerHTML="";
+  var rows=(ex.weeklyBoard||[]).slice();
+  var me=state.playerName||"أنت";
+  if(!rows.some(function(r){return r.name===me;}))rows.push({name:me+" (أنت)",score:ex.weeklyScore});
+  rows.sort(function(a,b){return b.score-a.score;}).slice(0,10).forEach(function(r){
+    var li=document.createElement("li");li.textContent=r.name+" — "+ar(r.score)+" نقطة";list.appendChild(li);});
+  $("weekly-word").textContent=ex.weeklyScore>0?("🎖️ كلمة الأسبوع السرية للمشاركين: «"+weekWord()+"» — اكتبها بالتعليقات!"):"العب أي وضع هذا الأسبوع لتكشف كلمة الأسبوع السرية.";
+}
+
+/* ---- data for new modes (verified facts) ---- */
+var COUNTRIES=[
+["قطر","🇶🇦","الدوحة","الريال القطري"],["مصر","🇪🇬","القاهرة","الجنيه المصري"],["السعودية","🇸🇦","الرياض","الريال السعودي"],
+["الإمارات","🇦🇪","أبوظبي","الدرهم الإماراتي"],["المغرب","🇲🇦","الرباط","الدرهم المغربي"],["إيطاليا","🇮🇹","روما","اليورو"],
+["أمريكا","🇺🇸","واشنطن","الدولار الأمريكي"],["إسبانيا","🇪🇸","مدريد","اليورو"],["بريطانيا","🇬🇧","لندن","الجنيه الإسترليني"],
+["اليابان","🇯🇵","طوكيو","الين"],["البرازيل","🇧🇷","برازيليا","الريال البرازيلي"],["كندا","🇨🇦","أوتاوا","الدولار الكندي"],
+["أستراليا","🇦🇺","كانبرا","الدولار الأسترالي"],["الهند","🇮🇳","نيودلهي","الروبية الهندية"],["فرنسا","🇫🇷","باريس","اليورو"],
+["ألمانيا","🇩🇪","برلين","اليورو"],["جنوب أفريقيا","🇿🇦","بريتوريا","الراند"],["تركيا","🇹🇷","أنقرة","الليرة التركية"],
+["آيسلندا","🇮🇸","ريكيافيك","الكرونة الآيسلندية"],["الصين","🇨🇳","بكين","اليوان"],["روسيا","🇷🇺","موسكو","الروبل"],
+["المكسيك","🇲🇽","مكسيكو سيتي","البيزو المكسيكي"],["الأرجنتين","🇦🇷","بوينس آيرس","البيزو الأرجنتيني"],
+["نيجيريا","🇳🇬","أبوجا","النايرا"],["كينيا","🇰🇪","نيروبي","الشلن الكيني"],["نيوزيلندا","🇳🇿","ويلينغتون","الدولار النيوزيلندي"],
+["كوريا الجنوبية","🇰🇷","سيول","الوون"],["إندونيسيا","🇮🇩","جاكرتا","الروبية الإندونيسية"],["فيتنام","🇻🇳","هانوي","الدونغ"],
+["سوريا","🇸🇾","دمشق","الليرة السورية"],["الأردن","🇯🇴","عمّان","الدينار الأردني"],["لبنان","🇱🇧","بيروت","الليرة اللبنانية"]];
+var FOODS=[["🍕 البيتزا","إيطاليا"],["🍣 السوشي","اليابان"],["🌮 التاكو","المكسيك"],["🥐 الكرواسون","فرنسا"],
+["🍔 البرغر","أمريكا"],["🥘 الباييلا","إسبانيا"],["🍜 الرامن","اليابان"],["🧆 الفلافل","مصر"],["🍛 الكاري","الهند"],
+["🥟 الدمبلنغ","الصين"],["🍖 الأسادو","الأرجنتين"],["🥙 الشاورما","سوريا"],["🍲 الكيمتشي","كوريا الجنوبية"],
+["🥨 البريتزل","ألمانيا"],["🍁 شراب القيقب","كندا"],["🥧 فطيرة اللحم","أستراليا"]];
+function seededRnd(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;var t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+function pickOpts(rnd,pool,correct,n){var opts=[correct],guard=0;while(opts.length<n&&guard++<200){var c=pool[Math.floor(rnd()*pool.length)];if(opts.indexOf(c)<0)opts.push(c);}return opts;}
+function buildModeQs(mode,seed){
+  var rnd=seed?seededRnd(seed):Math.random, qs=[];
+  if(mode==="foods"){
+    var items=shuffle(FOODS.slice()).slice(0,10);
+    if(seed){items=FOODS.slice();for(var i=items.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=items[i];items[i]=items[j];items[j]=t;}items=items.slice(0,10);}
+    var names=COUNTRIES.map(function(c){return c[0];});
+    items.forEach(function(f){qs.push({q:"أكلة "+f[0]+" مشهورة أصلًا من أي دولة؟",o:pickOpts(rnd,names,f[1],4),a:0,why:"الإجابة الصحيحة: "+f[1]+"."});});
+    return qs;
+  }
+  var idx=COUNTRIES.map(function(_,i){return i;});
+  for(var i2=idx.length-1;i2>0;i2--){var j2=Math.floor(rnd()*(i2+1));var t2=idx[i2];idx[i2]=idx[j2];idx[j2]=t2;}
+  idx.slice(0,10).forEach(function(ci){
+    var c=COUNTRIES[ci];
+    if(mode==="flags")qs.push({q:"هذا العلم "+c[1]+" علم أي دولة؟",o:pickOpts(rnd,COUNTRIES.map(function(x){return x[0];}),c[0],4),a:0,why:"هذا علم "+c[0]+"، وعاصمتها "+c[2]+"."});
+    else if(mode==="capitals")qs.push({q:"ما عاصمة "+c[0]+" "+c[1]+"؟",o:pickOpts(rnd,COUNTRIES.map(function(x){return x[2];}),c[2],4),a:0,why:"عاصمة "+c[0]+" هي "+c[2]+"."});
+    else qs.push({q:"عملة "+c[0]+" "+c[1]+" هي؟",o:pickOpts(rnd,COUNTRIES.map(function(x){return x[3];}),c[3],4),a:0,why:"عملة "+c[0]+" هي "+c[3]+"."});
+  });
+  return qs;
+}
+
+/* ---- generic extra quiz engine ---- */
+var exq={qs:[],i:0,score:0,correct:0,answered:false,title:"",onDone:null,mapTargets:[]};
+function startExtra(title,icon,qs,onDone){
+  touchPlayDay();exq={qs:qs,i:0,score:0,correct:0,answered:false,title:title,onDone:onDone,mapTargets:[]};
+  $("extra-flag").textContent=icon;$("extra-title").textContent=title;
+  show("screen-extra");renderExtra();
+}
+function renderExtra(){
+  exq.answered=false;
+  var item=exq.qs[exq.i];
+  $("extra-topic").textContent="سؤال "+ar(exq.i+1)+" من "+ar(exq.qs.length)+" • نقاطك: "+ar(exq.score);
+  $("extra-question").textContent=item.q;
+  $("extra-feedback").className="feedback";$("extra-feedback").innerHTML="";
+  $("extra-next").classList.remove("show");
+  var mapBox=$("extra-map"),box=$("extra-options");
+  if(item.map){
+    box.innerHTML="";mapBox.hidden=false;mapBox.innerHTML="";
+    var svg='<svg viewBox="0 0 1000 660" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="rgba(70,120,190,.28)" stroke="rgba(111,211,255,.35)" stroke-width="2"><path d="M60 150 L210 90 L330 120 L300 210 L230 250 L200 330 L150 300 L110 230 L60 210 Z"/><path d="M215 360 L300 350 L320 450 L270 560 L225 540 L200 440 Z"/><path d="M420 120 L560 80 L700 110 L760 180 L690 240 L600 220 L560 300 L500 260 L450 300 L420 210 Z"/><path d="M460 330 L580 320 L620 430 L560 560 L490 540 L450 440 Z"/><path d="M760 300 L900 290 L940 380 L850 450 L770 410 Z"/><path d="M800 500 L920 490 L950 560 L840 590 L790 550 Z"/></g></svg>';
+    mapBox.innerHTML=svg;
+    LEVELS.forEach(function(l,li){
+      var b=document.createElement("button");b.className="extra-dot";b.textContent="📍";
+      b.style.left=l.x+"%";b.style.top=l.y+"%";b.setAttribute("aria-label","نقطة على الخريطة");
+      b.dataset.country=l.country;
+      b.addEventListener("click",function(){answerExtra(b,l.country===item.map);});
+      mapBox.appendChild(b);
+    });
+  }else{
+    mapBox.hidden=true;box.innerHTML="";
+    var keys=["أ","ب","ج","د"];
+    shuffle(item.o.map(function(t,idx){return{t:t,ok:idx===item.a};})).forEach(function(opt,idx){
+      var b=document.createElement("button");b.className="opt";b.dataset.ok=opt.ok?"1":"";
+      b.innerHTML='<span class="key">'+keys[idx]+"</span><span>"+opt.t+"</span>";
+      b.addEventListener("click",function(){answerExtra(b,opt.ok);});
+      box.appendChild(b);
+    });
+  }
+}
+function answerExtra(btn,ok){
+  if(exq.answered)return;exq.answered=true;
+  var item=exq.qs[exq.i],fb=$("extra-feedback");
+  if(item.map){
+    Array.prototype.forEach.call($("extra-map").querySelectorAll(".extra-dot"),function(b){
+      b.disabled=true;if(b.dataset.country===item.map)b.classList.add("good");else if(b===btn)b.classList.add("bad");});
+  }else{
+    Array.prototype.forEach.call($("extra-options").children,function(b){
+      b.disabled=true;if(b.dataset.ok)b.classList.add("correct");else if(b===btn)b.classList.add("wrong");else b.classList.add("dim");});
+  }
+  if(ok){exq.correct++;exq.score+=100;state.score+=100;addCoins(5);window.__addWeekly(100);sndGood();
+    fb.className="feedback show good";fb.innerHTML="<b>صح! +١٠٠ نقطة و+٥ 🪙</b><br>"+item.why;
+  }else{sndBad();fb.className="feedback show bad";fb.innerHTML="<b>مو صح.</b><br>"+item.why;}
+  renderHUD();persist();
+  var nb=$("extra-next");nb.textContent=exq.i<exq.qs.length-1?"التالي":"شوف النتيجة";nb.classList.add("show");
+}
+$("extra-next").addEventListener("click",function(){
+  sndClick();
+  if(exq.i<exq.qs.length-1){exq.i++;renderExtra();return;}
+  addCoins(20);persist();renderHUD();confetti();sndFanfare();
+  var done=exq.onDone;
+  openModal("🏁","خلّصت "+exq.title+"!",
+    "جاوبت صح على "+ar(exq.correct)+" من "+ar(exq.qs.length)+" وجمعت "+ar(exq.score)+" نقطة (+٢٠ عملة مكافأة إكمال).",
+    "نقاط بطولتك الأسبوعية: "+ar(ex.weeklyScore),
+    done?"تمام":"ارجع للخريطة","الخريطة",
+    function(){if(done)done(exq);else{buildMap();show("screen-map");}},
+    function(){buildMap();show("screen-map");});
+});
+$("extra-back").addEventListener("click",function(){sndClick();buildMap();show("screen-map");});
+
+var MODE_META={flags:["🏳️ وضع الأعلام","🏳️"],capitals:["🏛️ وضع العواصم","🏛️"],currencies:["💱 وضع العملات","💱"],foods:["🍽️ أكلات مشهورة","🍽️"]};
+Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"),function(b){
+  b.addEventListener("click",function(){
+    sndClick();var m=b.dataset.mode;
+    if(m==="mapmode"){
+      var idx=shuffle(LEVELS.map(function(_,i){return i;})).slice(0,10);
+      var qs=idx.map(function(li){var l=LEVELS[li];return{q:"اضغط على مكان دولة: "+l.country+" "+l.flag,map:l.country,why:l.country+" مكانها مظلّل بالأخضر على الخريطة."};});
+      startExtra("🗺️ اضغط على الخريطة","🗺️",qs,null);
+    }else startExtra(MODE_META[m][0],MODE_META[m][1],buildModeQs(m),null);
+  });
+});
+
+/* ---- friend challenge ---- */
+function challengeQs(seed){
+  var rnd=seededRnd(seed),pool=[];
+  LEVELS.forEach(function(l,li){l.qs.forEach(function(q,qi){pool.push({l:li,q:qi});});});
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  return pool.slice(0,5).map(function(r){var l=LEVELS[r.l],q=l.qs[r.q];
+    return{q:l.flag+" "+l.country+": "+q.q,o:q.o,a:q.a,why:q.why};});
+}
+function challengeLink(seed,name,score){
+  return location.origin+location.pathname+"?challenge="+seed+"&from="+encodeURIComponent(name)+"&score="+score;
+}
+$("challenge-btn").addEventListener("click",function(){
+  sndClick();
+  var seed=Math.floor(Math.random()*1e9)+1;
+  startExtra("⚔️ تحدّي ضد صديق","⚔️",challengeQs(seed),function(res){
+    var name=state.playerName||"لاعب زاوية";
+    var link=challengeLink(seed,name,res.score);
+    $("challenge-link").value=link;$("challenge-link-row").hidden=false;
+    buildMap();show("screen-map");
+    toast("رابط التحدي جاهز تحت أوضاع اللعب — انسخه وابعته لصديقك!");
+  });
+});
+function copyText(t,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast(msg);},function(){toast(t);});
+  else toast(t);
+}
+$("challenge-copy").addEventListener("click",function(){copyText($("challenge-link").value,"اننسخ رابط التحدي — ابعته لصديقك!");});
+$("challenge-share").addEventListener("click",function(){
+  var link=$("challenge-link").value,text="تحدّيتك بلعبة زاوية! نفس الأسئلة، مين يجيب أكثر؟ "+link;
+  if(navigator.share)navigator.share({title:"تحدي لعبة زاوية",text:text,url:link}).catch(function(){});
+  else copyText(text,"اننسخت رسالة التحدي — الصقها وين ما بدك.");
+});
+(function(){
+  try{
+    var p=new URLSearchParams(location.search);
+    if(!p.get("challenge"))return;
+    var seed=Number(p.get("challenge")),from=(p.get("from")||"صديقك").slice(0,24),their=Number(p.get("score")||0);
+    var inv=$("challenge-invite");inv.hidden=false;
+    inv.innerHTML="";
+    var span=document.createElement("span");
+    span.textContent="⚔️ "+from+" تحدّاك وجاب "+ar(their)+" نقطة بنفس الأسئلة. ";
+    var btn=document.createElement("button");btn.className="daily-btn";btn.textContent="اقبل التحدي";
+    btn.addEventListener("click",function(){
+      sndClick();
+      startExtra("⚔️ تحدّي "+from,"⚔️",challengeQs(seed),function(res){
+        var verdict=res.score>their?"🏆 فزت على "+from+"!":(res.score===their?"🤝 تعادل مع "+from+"!":"💪 "+from+" فاز هالمرة، حاول من جديد!");
+        openModal("⚔️",verdict,"نتيجتك: "+ar(res.score)+" نقطة • نتيجة "+from+": "+ar(their)+" نقطة.",
+          "شارك نتيجتك معه","انسخ نتيجتي","الخريطة",
+          function(){copyText("لعبت تحدّي لعبة زاوية ضد "+from+": جبت "+ar(res.score)+" مقابل "+ar(their)+"! "+location.origin+location.pathname,"اننسخت نتيجتك — ابعتها لصديقك!");buildMap();show("screen-map");},
+          function(){buildMap();show("screen-map");});
+      });
+    });
+    inv.appendChild(span);inv.appendChild(btn);
+  }catch(e){}
+})();
+
+/* ---- daily wheel ---- */
+var WHEEL_PRIZES=[{label:"٥٠ عملة",coins:50},{label:"قلب إضافي",item:"heart"},{label:"١٠٠ عملة",coins:100},
+{label:"تلميح",item:"hint"},{label:"٣٠ عملة",coins:30},{label:"تجميد وقت",item:"freeze"},{label:"٧٥ عملة",coins:75},{label:"٢٠ عملة",coins:20}];
+function renderWheel(){
+  var done=ex.wheelLast===todayStr();
+  $("wheel-btn").disabled=done;
+  $("wheel-btn").textContent=done?"دوّرت اليوم ✓ ارجع بكرا":"دوّر العجلة";
+  if(done)$("wheel-status").textContent="أخذت جائزة اليوم. ارجع بكرا لتدويرة جديدة!";
+}
+$("wheel-btn").addEventListener("click",function(){
+  if(ex.wheelLast===todayStr()){toast("دوّرت العجلة اليوم أصلًا — ارجع بكرا.");return;}
+  ex.wheelLast=todayStr();exSave();renderWheel();
+  var idx=Math.floor(Math.random()*WHEEL_PRIZES.length),prize=WHEEL_PRIZES[idx];
+  var w=$("wheel");w.style.transform="rotate("+(1440+idx*45)+"deg)";
+  sndClick();
+  setTimeout(function(){
+    if(prize.coins)addCoins(prize.coins);
+    if(prize.item)state.inventory[prize.item]++;
+    persist();renderHUD();renderPanels();sndFanfare();confetti();
+    $("wheel-status").textContent="🎉 ربحت: "+prize.label+"!";
+    toast("🎡 ربحت "+prize.label+" من عجلة الحظ!");
+  },3300);
+});
+
+/* ---- wardrobe / character ---- */
+var WARDROBE=[
+{id:"cap",slot:"hat",ico:"🧢",name:"قبعة رياضية",price:60},{id:"crown",slot:"hat",ico:"👑",name:"تاج ذهبي",price:200},
+{id:"grad",slot:"hat",ico:"🎓",name:"قبعة تخرج",price:120},{id:"sun",slot:"glasses",ico:"🕶️",name:"نظارة شمسية",price:80},
+{id:"nerd",slot:"glasses",ico:"👓",name:"نظارة ذكية",price:70},{id:"star",slot:"glasses",ico:"🤩",name:"عيون نجوم",price:100},
+{id:"medal",slot:"acc",ico:"🏅",name:"ميدالية",price:90},{id:"ball",slot:"acc",ico:"⚽",name:"كرة قدم",price:60},
+{id:"rocket",slot:"acc",ico:"🚀",name:"صاروخ",price:150}];
+function renderCharacter(){
+  var byId={};WARDROBE.forEach(function(w){byId[w.id]=w;});
+  $("char-hat").textContent=ex.equipped.hat&&byId[ex.equipped.hat]?byId[ex.equipped.hat].ico:"";
+  $("char-glasses").textContent=ex.equipped.glasses&&byId[ex.equipped.glasses]?byId[ex.equipped.glasses].ico:"";
+  $("char-acc").textContent=ex.equipped.acc&&byId[ex.equipped.acc]?byId[ex.equipped.acc].ico:"";
+  var brand=$("brand-char");
+  if(brand)brand.textContent=(ex.equipped.hat&&byId[ex.equipped.hat]?byId[ex.equipped.hat].ico:"")+"🧑";
+  var grid=$("wardrobe-grid");grid.innerHTML="";
+  WARDROBE.forEach(function(w){
+    var owned=!!ex.owned[w.id],worn=ex.equipped[w.slot]===w.id;
+    var d=document.createElement("div");d.className="shop-item";
+    d.innerHTML='<div class="ico">'+w.ico+"</div><b>"+w.name+"</b><span>"+(owned?(worn?"لابسها هلا ✓":"عندك ياها"):"اشترِها بالعملات")+"</span>";
+    var b=document.createElement("button");b.className="buy-btn";b.dataset.wardrobe=w.id;
+    b.textContent=owned?(worn?"اخلعها":"البسها"):("اشترِ بـ"+ar(w.price)+" 🪙");
+    b.disabled=!owned&&state.coins<w.price;
+    b.addEventListener("click",function(){wardrobeAction(w);});
+    d.appendChild(b);grid.appendChild(d);
+  });
+}
+function wardrobeAction(w){
+  if(!ex.owned[w.id]){
+    if(state.coins<w.price){sndBad();toast("عملاتك ما بتكفي — بدك "+ar(w.price)+" عملة.");return false;}
+    state.coins-=w.price;ex.owned[w.id]=true;ex.equipped[w.slot]=w.id;
+    sndFanfare();toast("اشتريت "+w.name+" ولبستها! "+w.ico);
+  }else{
+    ex.equipped[w.slot]=ex.equipped[w.slot]===w.id?"":w.id;sndClick();
+  }
+  exSave();persist();renderHUD();renderPanels();renderCharacter();
+  return true;
+}
+
+/* ---- generated background music (WebAudio, no files) ---- */
+var musicTimer=null,musicStep=0;
+var MUSIC_NOTES=[262,294,330,392,330,294,262,294,349,392,440,392,349,330,294,262];
+function musicTick(){if(state.muted)return;beep(MUSIC_NOTES[musicStep%MUSIC_NOTES.length],.42,0,"sine");musicStep++;}
+function startMusic(){if(musicTimer||state.muted)return;musicTick();musicTimer=setInterval(musicTick,460);
+  $("music-btn").textContent="الموسيقى: تعمل";$("music-btn").setAttribute("aria-pressed","true");ex.music=true;exSave();}
+window.__stopMusic=function(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+  var b=$("music-btn");if(b){b.textContent="الموسيقى: متوقفة";b.setAttribute("aria-pressed","false");}};
+$("music-btn").addEventListener("click",function(){
+  if(musicTimer){window.__stopMusic();ex.music=false;exSave();}
+  else{if(state.muted){toast("الصوت صامت — شغّله أولًا من زر الصوت.");return;}startMusic();}
+});
+document.addEventListener("click",function once(){
+  if(ex.music&&!state.muted)startMusic();
+  document.removeEventListener("click",once);
+});
+
+/* ---- init extras ---- */
+if(ex.muted){state.muted=true;var sb=$("sound-btn");sb.textContent="الصوت: صامت";sb.setAttribute("aria-pressed","true");}
+renderWeekly();renderWheel();renderCharacter();
+if(window.__refreshWeekly)setTimeout(window.__refreshWeekly,1500);
+window.__extras={ex:ex,buildModeQs:buildModeQs,challengeQs:challengeQs,challengeLink:challengeLink,wardrobeAction:wardrobeAction,WARDROBE:WARDROBE,startExtra:startExtra};
+
+</script>
 <script type="module">
 /* ================= Firebase: Auth (Google + Email) + Firestore progress/leaderboard =================
    Guest play never depends on this module: every network path is wrapped and
@@ -1746,7 +2112,9 @@ function mergedProgress(nameOverride) {
     achievements,
     dayStreak: localDay >= cloudDay ? (local.dayStreak || 0) : (cloud.dayStreak || 0),
     lastPlayDay: localDay >= cloudDay ? localDay : cloudDay,
-    dailyDone: (local.dailyDone || "") >= (cloud.dailyDone || "") ? (local.dailyDone || "") : cloud.dailyDone
+    dailyDone: (local.dailyDone || "") >= (cloud.dailyDone || "") ? (local.dailyDone || "") : cloud.dailyDone,
+    weeklyKey: (window.__weeklySnapshot ? window.__weeklySnapshot().key : (cloud.weeklyKey || "")),
+    weeklyScore: (window.__weeklySnapshot ? window.__weeklySnapshot().score : (cloud.weeklyScore || 0))
   };
 }
 
@@ -1784,12 +2152,27 @@ async function refreshBoard() {
       });
     });
     if (entries.length) window.setGlobalBoard(entries);
+    refreshWeekly();
     /* empty global board: keep the local one as-is */
   } catch (e) {
     console.warn("Global leaderboard unavailable, keeping local board:", e);
   }
 }
 window.__refreshBoard = refreshBoard;
+async function refreshWeekly() {
+  if (!db || !window.__setWeeklyBoard) return;
+  try {
+    const q = query(collection(db, "players"), orderBy("weeklyScore", "desc"), limit(30));
+    const snap = await getDocs(q);
+    const key = window.__weeklySnapshot ? window.__weeklySnapshot().key : "";
+    const entries = [];
+    snap.forEach((d) => { const v = d.data() || {};
+      if (v.weeklyKey === key && typeof v.weeklyScore === "number" && v.weeklyScore > 0)
+        entries.push({ name: v.name || "لاعب زاوية", score: v.weeklyScore }); });
+    if (entries.length) window.__setWeeklyBoard(entries);
+  } catch (e) { console.warn("Weekly board unavailable, keeping local:", e); }
+}
+window.__refreshWeekly = refreshWeekly;
 
 /* ---------- account UI ---------- */
 function showAuthError(msg) {
