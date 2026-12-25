@@ -426,14 +426,14 @@
     <div class="hero">
       <span class="channel">قناة Zawya | زاوية تقدّم</span>
       <h1>لعبة زاوية</h1>
-      <p class="sub">خريطة عالم مقفلة دولة دولة: ٢٠ دولة و٦٠ سؤالًا، تحدي يومي، عملات ومتجر وإنجازات. جاوب صح، لوّن الخريطة، واجمع الحروف المخبّية.</p>
+      <p class="sub">خريطة عالم مقفلة دولة دولة: ٣٠ دولة و٩٠ سؤالًا، تحدي يومي، عملات ومتجر وإنجازات. جاوب صح، لوّن الخريطة، واجمع الحروف المخبّية.</p>
       <div class="how">
         <div class="card"><div class="num">١</div><div><h3>اختر الدولة</h3><p>ابدأ من قطر، وكل دولة بتخلّصها بتفتح اللي بعدها على الخريطة.</p></div></div>
         <div class="card"><div class="num">٢</div><div><h3>جاوب بسرعة</h3><p>٣ أسئلة بكل دولة، ١٥ ثانية للسؤال، وكل ما جاوبت أسرع أخذت نقاط أكثر.</p></div></div>
-        <div class="card"><div class="num">٣</div><div><h3>اصطد الحرف</h3><p>حرف ذهبي مخبّى بيظهر لحظات بكل مستوى. اكبسه قبل ما يختفي واجمع الكلمتين السريتين.</p></div></div>
+        <div class="card"><div class="num">٣</div><div><h3>اصطد الحرف</h3><p>حرف ذهبي مخبّى بيظهر لحظات بكل مستوى. اكبسه قبل ما يختفي واجمع الكلمات السرية الثلاث.</p></div></div>
       </div>
       <button class="big-btn" id="start-btn">ابدأ اللعب</button>
-      <p class="meta">٢٠ دولة &nbsp;•&nbsp; ٦٠ سؤالًا &nbsp;•&nbsp; تحدي يومي &nbsp;•&nbsp; كلمتان سريتان</p>
+      <p class="meta">٣٠ دولة &nbsp;•&nbsp; ٩٠ سؤالًا &nbsp;•&nbsp; تحدي يومي &nbsp;•&nbsp; ثلاث كلمات سرية</p>
       <p class="meta" id="guest-note">فيك تلعب كضيف فورًا، أو سجّل دخولك حتى ينحفظ تقدّمك وتدخل لوحة الصدارة العالمية.</p>
     </div>
   </main>
@@ -444,7 +444,7 @@
       <h2>خريطة المغامرة</h2>
       <p id="map-hint">اكبس على الدولة المضيئة لتبدأ مستواها.</p>
     </div>
-    <div class="progress-row"><span>الدول المفتوحة</span><span id="progress-label">٠ من ١٠</span></div>
+    <div class="progress-row"><span>الدول المفتوحة</span><span id="progress-label">٠ من ٣٠</span></div>
     <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
 
     <div class="map-box" id="map-box" role="group" aria-label="خريطة الدول">
@@ -465,11 +465,13 @@
 
     <section class="letters" aria-label="الحروف المخبّية">
       <h3>الحروف المخبّية</h3>
-      <p>بكل مستوى في حرف ذهبي بيظهر ثواني وبيختفي. أول ١٠ دول بتكشف «خريطة زاوية»، والدول العشر اللي بعدها بتكشف كلمة سرية ثانية.</p>
+      <p>بكل مستوى في حرف ذهبي بيظهر ثواني وبيختفي. أول ١٠ دول بتكشف «خريطة زاوية»، والدول العشر اللي بعدها كلمة سرية ثانية، وآخر ١٠ دول كلمة سرية ثالثة.</p>
       <div class="tray-label">الكلمة الأولى — دول ١ إلى ١٠</div>
       <div class="tray" id="tray"></div>
       <div class="tray-label">الكلمة الثانية — دول ١١ إلى ٢٠</div>
       <div class="tray" id="tray2"></div>
+      <div class="tray-label">الكلمة الثالثة — دول ٢١ إلى ٣٠</div>
+      <div class="tray" id="tray3"></div>
     </section>
 
     <section class="panel daily-card" aria-label="التحدي اليومي">
@@ -540,9 +542,9 @@
       <div class="rank" id="end-rank"></div>
       <div class="stats">
         <div class="stat"><b id="st-score">٠</b><span>النقاط</span></div>
-        <div class="stat"><b id="st-countries">٠/٢٠</b><span>دولة مفتوحة</span></div>
-        <div class="stat"><b id="st-correct">٠/٦٠</b><span>إجابة صحيحة</span></div>
-        <div class="stat"><b id="st-letters">٠/٢٠</b><span>حرف مخبّى</span></div>
+        <div class="stat"><b id="st-countries">٠/٣٠</b><span>دولة مفتوحة</span></div>
+        <div class="stat"><b id="st-correct">٠/٩٠</b><span>إجابة صحيحة</span></div>
+        <div class="stat"><b id="st-letters">٠/٣٠</b><span>حرف مخبّى</span></div>
       </div>
       <p id="end-word" style="font-weight:800; color:var(--muted); line-height:1.9; margin:0 0 18px"></p>
       <div class="name-row">
@@ -613,7 +615,7 @@
 <script>
 "use strict";
 /* ================= data: levels from the channel's video topics ================= */
-var SECRET = ["خ","ر","ي","ط","ة","ز","ا","و","ي","ة","ر","ح","ل","ا","ت","ز","ا","و","ي","ة"];
+var SECRET = ["خ","ر","ي","ط","ة","ز","ا","و","ي","ة","ر","ح","ل","ا","ت","ز","ا","و","ي","ة","أ","ب","ط","ا","ل","ز","ا","و","ي","ة"];
 var LEVELS = [
  {country:"قطر", flag:"🇶🇦", topic:"ليش أسعار الطيران بتتبدّل؟", x:62, y:38, c1:"#8a1538", c2:"#c21847", glow:"rgba(194,24,71,.55)", qs:[
    {q:"ليش سعر نفس تذكرة الطيران بيتبدّل من يوم ليوم؟",
@@ -834,6 +836,116 @@ var LEVELS = [
    {q:"الأضواء الملونة في سماء آيسلندا الشتوية اسمها؟",
     o:["الشفق القطبي","قوس قزح ليلي","الشهب الذهبية","سراب الجليد"], a:0,
     why:"الشفق القطبي يظهر حين تصطدم جسيمات من الشمس بالغلاف الجوي قرب القطبين."}
+ ]},
+ {country:"الصين", flag:"🇨🇳", topic:"سور الصين العظيم والباندا", x:81, y:40, c1:"#b91c1c", c2:"#ef4444", glow:"rgba(239,68,68,.55)", qs:[
+   {q:"شو عاصمة الصين؟",
+    o:["شنغهاي","بكين","هونغ كونغ","تايبيه"], a:1,
+    why:"بكين هي العاصمة، وشنغهاي أكبر مدينة من حيث عدد السكان داخل حدود المدينة."},
+   {q:"سور الصين العظيم انبنى أساسًا ليش؟",
+    o:["ليكون طريقًا للسيارات","ليفصل الصين عن البحر","للدفاع عن الحدود الشمالية","ليخزّن المياه"], a:2,
+    why:"السور سلسلة تحصينات على الحدود الشمالية التاريخية للصين للحماية من غارات قبائل السهوب."},
+   {q:"الباندا العملاقة موطنها الأصلي وين؟",
+    o:["الصين","اليابان","أستراليا","البرازيل"], a:0,
+    why:"الباندا العملاقة متوطنة في الصين، وتعيش بريًا في غابات الخيزران الجبلية وتتغذى عليه أساسًا."}
+ ]},
+ {country:"روسيا", flag:"🇷🇺", topic:"أكبر دولة بالعالم", x:72, y:14, c1:"#1d4ed8", c2:"#60a5fa", glow:"rgba(96,165,250,.55)", qs:[
+   {q:"روسيا أكبر دولة بالعالم من حيث شو؟",
+    o:["عدد السكان","المساحة","عدد الجزر","طول السواحل"], a:1,
+    why:"روسيا أكبر دولة بالعالم مساحةً، وتمتد عبر شرق أوروبا وشمال آسيا."},
+   {q:"شو عاصمة روسيا؟",
+    o:["سانت بطرسبرغ","كييف","موسكو","مينسك"], a:2,
+    why:"موسكو هي العاصمة وأكبر مدينة روسية، وسانت بطرسبرغ كانت العاصمة سابقًا."},
+   {q:"بحيرة بايكال في سيبيريا مشهورة بأنها؟",
+    o:["أعمق بحيرة في العالم","أكبر بحيرة مالحة","بحيرة بركانية صغيرة","أقرب بحيرة لخط الاستواء"], a:0,
+    why:"بايكال أعمق بحيرة على الكوكب، وتحتوي نحو خُمس المياه العذبة السطحية غير المتجمدة في العالم."}
+ ]},
+ {country:"المكسيك", flag:"🇲🇽", topic:"حضارة المايا والتاكو", x:7, y:47, c1:"#0b7a3e", c2:"#34c759", glow:"rgba(52,199,89,.55)", qs:[
+   {q:"شو عاصمة المكسيك؟",
+    o:["كانكون","غوادالاخارا","مدينة مكسيكو","مونتيري"], a:2,
+    why:"مدينة مكسيكو هي العاصمة، وقامت على موقع مدينة تينوتشتيتلان عاصمة الأزتك القديمة."},
+   {q:"شو اللغة الأكثر انتشارًا في المكسيك؟",
+    o:["الإسبانية","البرتغالية","الفرنسية","الإنجليزية"], a:0,
+    why:"الإسبانية يتحدث بها أغلب المكسيكيين، والمكسيك أكبر دولة ناطقة بالإسبانية بعدد السكان، إلى جانب لغات أصلية كثيرة."},
+   {q:"مدينة تشيتشن إيتزا الأثرية بنتها حضارة مين؟",
+    o:["الإنكا","الرومان","الفراعنة","المايا"], a:3,
+    why:"تشيتشن إيتزا مدينة من حضارة المايا في شبه جزيرة يوكاتان، وهرمها الشهير «إل كاستيو» من عجائب الدنيا السبع الجديدة."}
+ ]},
+ {country:"الأرجنتين", flag:"🇦🇷", topic:"تانغو وأعلى قمة بالأمريكتين", x:16, y:88, c1:"#0e7c86", c2:"#38bdf8", glow:"rgba(56,189,248,.55)", qs:[
+   {q:"شو عاصمة الأرجنتين؟",
+    o:["بوينس آيرس","سانتياغو","ليما","مونتيفيديو"], a:0,
+    why:"بوينس آيرس هي العاصمة وأكبر مدينة في الأرجنتين، وتقع على نهر ريو دي لا بلاتا."},
+   {q:"قمة أكونكاغوا في الأرجنتين هي؟",
+    o:["أعلى قمة في أفريقيا","أعلى قمة في الأمريكتين","أعلى بركان نشط بالعالم","أعلى قمة في أوروبا"], a:1,
+    why:"أكونكاغوا في جبال الأنديز هي أعلى قمة في الأمريكتين وأعلى قمة خارج آسيا."},
+   {q:"رقصة التانغو نشأت وين؟",
+    o:["باريس","مدريد","أحياء بوينس آيرس ومونتيفيديو","نيويورك"], a:2,
+    why:"نشأ التانغو في أواخر القرن التاسع عشر في أحياء بوينس آيرس ومونتيفيديو على ضفتي ريو دي لا بلاتا."}
+ ]},
+ {country:"نيجيريا", flag:"🇳🇬", topic:"أكبر سكان أفريقيا", x:40, y:70, c1:"#0b6e3c", c2:"#22c55e", glow:"rgba(34,197,94,.55)", qs:[
+   {q:"شو عاصمة نيجيريا؟",
+    o:["لاغوس","أبوجا","أكرا","داكار"], a:1,
+    why:"أبوجا هي العاصمة منذ ١٩٩١، أما لاغوس فهي أكبر مدينة نيجيرية."},
+   {q:"نيجيريا مشهورة سكانيًا بأنها؟",
+    o:["أقل دولة سكانًا بأفريقيا","أكبر دولة أفريقية بالمساحة","أكبر دولة أفريقية بعدد السكان","الدولة الأفريقية الوحيدة على خط الاستواء"], a:2,
+    why:"نيجيريا هي الدولة الأكثر سكانًا في أفريقيا، بينما الجزائر هي الأكبر مساحةً."},
+   {q:"شو اللغة الرسمية في نيجيريا؟",
+    o:["الإنجليزية","الفرنسية","العربية","البرتغالية"], a:0,
+    why:"الإنجليزية هي اللغة الرسمية وتجمع مئات المجموعات العرقية واللغات المحلية مثل الهوسا واليوروبا والإيغبو."}
+ ]},
+ {country:"كينيا", flag:"🇰🇪", topic:"سفاري وهجرة الحيوانات", x:58, y:70, c1:"#a4133c", c2:"#f43f5e", glow:"rgba(244,63,94,.55)", qs:[
+   {q:"شو عاصمة كينيا؟",
+    o:["مومباسا","نيروبي","كمبالا","دار السلام"], a:1,
+    why:"نيروبي هي العاصمة وأكبر مدينة كينية، وبجوارها محمية وطنية تطل على أفق المدينة."},
+   {q:"أي خط جغرافي شهير يمرّ عبر كينيا؟",
+    o:["مدار السرطان","مدار الجدي","خط الاستواء","خط غرينتش"], a:2,
+    why:"يمر خط الاستواء عبر كينيا، فتقع أجزاء منها في نصفي الكرة الشمالي والجنوبي."},
+   {q:"محمية ماساي مارا مشهورة بهجرة أي حيوانات؟",
+    o:["البطاريق","النوّ (الويلدبيست)","الدببة القطبية","الكنغر"], a:1,
+    why:"تعبر قطعان ضخمة من حيوان النوّ محمية ماساي مارا كل عام في الهجرة الكبرى بحثًا عن العشب والماء."}
+ ]},
+ {country:"نيوزيلندا", flag:"🇳🇿", topic:"طائر الكيوي وجزيرتان", x:91, y:89, c1:"#0e6e8c", c2:"#2dd4bf", glow:"rgba(45,212,191,.55)", qs:[
+   {q:"شو عاصمة نيوزيلندا؟",
+    o:["أوكلاند","ويلينغتون","كرايستشيرش","سيدني"], a:1,
+    why:"ويلينغتون هي العاصمة، أما أوكلاند فهي المدينة الأكثر سكانًا."},
+   {q:"طائر الكيوي رمز نيوزيلندا يتميّز بأنه؟",
+    o:["أسرع طائر بالعالم","طائر لا يطير","يعيش بالثلج فقط","أكبر طائر بحري"], a:1,
+    why:"الكيوي طائر ليلي لا يطير، وهو أيقونة وطنية لدرجة أن النيوزيلنديين يُلقَّبون بالكيوي."},
+   {q:"نيوزيلندا تتكوّن أساسًا من؟",
+    o:["جزيرة واحدة كبيرة","جزيرتين رئيسيتين: الشمالية والجنوبية","أرخبيل استوائي على خط الاستواء","شبه جزيرة متصلة بأستراليا"], a:1,
+    why:"تتكون نيوزيلندا من جزيرتين رئيسيتين، الشمالية والجنوبية، يفصل بينهما مضيق كوك، إضافة إلى جزر أصغر كثيرة."}
+ ]},
+ {country:"كوريا الجنوبية", flag:"🇰🇷", topic:"سيول والتايكوندو", x:84, y:24, c1:"#2743a6", c2:"#f43f6e", glow:"rgba(244,63,110,.5)", qs:[
+   {q:"شو عاصمة كوريا الجنوبية؟",
+    o:["بوسان","سيول","بيونغ يانغ","طوكيو"], a:1,
+    why:"سيول هي العاصمة وأكبر مدينة، وبيونغ يانغ عاصمة كوريا الشمالية."},
+   {q:"شو عملة كوريا الجنوبية؟",
+    o:["الين","اليوان","الوون","الدونغ"], a:2,
+    why:"الوون هو عملة كوريا الجنوبية، بينما الين لليابان واليوان للصين."},
+   {q:"رياضة التايكوندو القتالية أصلها من وين؟",
+    o:["اليابان","الصين","تايلاند","كوريا"], a:3,
+    why:"التايكوندو فن قتالي كوري الأصل مشهور بركلاته العالية السريعة، وهو رياضة أولمبية."}
+ ]},
+ {country:"إندونيسيا", flag:"🇮🇩", topic:"أكبر أرخبيل بالعالم", x:79, y:66, c1:"#b30d2e", c2:"#fb7185", glow:"rgba(251,113,133,.55)", qs:[
+   {q:"شو عاصمة إندونيسيا؟",
+    o:["جاكرتا","بالي","كوالالمبور","مانيلا"], a:0,
+    why:"جاكرتا هي العاصمة وأكبر مدينة إندونيسية، وتقع في جزيرة جاوة الأكثر سكانًا."},
+   {q:"إندونيسيا مشهورة جغرافيًا بأنها؟",
+    o:["أكبر دولة صحراوية","أكبر أرخبيل في العالم","أصغر دولة في آسيا","دولة بلا سواحل"], a:1,
+    why:"إندونيسيا أكبر دولة أرخبيلية في العالم، وتضم آلاف الجزر بين آسيا وأستراليا."},
+   {q:"تنين كومودو، أكبر سحلية في العالم، يعيش بريًا وين؟",
+    o:["في جزر إندونيسية","في صحراء أستراليا","في غابات الأمازون","في مدغشقر"], a:0,
+    why:"تنين كومودو متوطن في جزر إندونيسية مثل كومودو ورينكا وفلوريس، وهو أكبر أنواع السحالي الحية."}
+ ]},
+ {country:"فيتنام", flag:"🇻🇳", topic:"خليج ها لونغ ودلتا الميكونغ", x:76, y:55, c1:"#c1440e", c2:"#f59e0b", glow:"rgba(245,158,11,.55)", qs:[
+   {q:"شو عاصمة فيتنام؟",
+    o:["مدينة هو تشي منه","هانوي","بانكوك","بنوم بنه"], a:1,
+    why:"هانوي هي العاصمة في شمال فيتنام، ومدينة هو تشي منه هي الأكبر سكانًا في الجنوب."},
+   {q:"شو عملة فيتنام؟",
+    o:["البات","الرينغيت","الدونغ","الروبية"], a:2,
+    why:"الدونغ هو عملة فيتنام، وأوراقه النقدية بفئات كبيرة تحمل أصفارًا كثيرة."},
+   {q:"خليج ها لونغ الشهير في فيتنام يتميّز بـ؟",
+    o:["جزر وجروف من الحجر الجيري تخرج من البحر","أنهار جليدية ضخمة","براكين نشطة تحت الماء","كثبان رملية ذهبية"], a:0,
+    why:"يضم خليج ها لونغ في شمال فيتنام آلاف الجزر والجروف الكارستية من الحجر الجيري، وهو موقع تراث عالمي لليونسكو."}
  ]}
 ];
 
@@ -854,7 +966,7 @@ function loadLocal(){
     var d=JSON.parse(raw);
     if(typeof d.score==="number") state.score=Math.max(0,d.score);
     if(typeof d.completed==="number") state.completed=Math.max(0,Math.min(LEVELS.length,d.completed));
-    if(d.letters&&typeof d.letters==="object") state.letters=d.letters;
+    if(d.letters&&typeof d.letters==="object") Object.keys(d.letters).forEach(function(k){ var i=Number(k); if(d.letters[k]&&i>=0&&i<LEVELS.length) state.letters[i]=true; });
     if(d.firstTry&&typeof d.firstTry==="object") state.firstTry=d.firstTry;
     if(Array.isArray(d.board)) state.board=d.board;
     if(typeof d.playerName==="string") state.playerName=d.playerName;
@@ -908,7 +1020,7 @@ function applyMergedProgress(p){
   var letters=p.letters;
   if(Array.isArray(letters)) letters.forEach(function(i){ if(i>=0&&i<LEVELS.length) state.letters[i]=true; });
   else if(letters&&typeof letters==="object")
-    Object.keys(letters).forEach(function(k){ if(letters[k]) state.letters[k]=true; });
+    Object.keys(letters).forEach(function(k){ var i=Number(k); if(letters[k]&&i>=0&&i<LEVELS.length) state.letters[i]=true; });
   if(p.firstTry&&typeof p.firstTry==="object")
     Object.keys(p.firstTry).forEach(function(k){
       if(p.firstTry[k]) state.firstTry[k]=true;
@@ -1030,7 +1142,7 @@ function buildMap(){
   $("map-hint").textContent=state.completed>=LEVELS.length
     ?"الخريطة كاملة! فيك تعيد أي دولة لتجمع الحروف اللي فاتتك."
     :"اكبس على "+LEVELS[state.completed].country+" المضيئة لتبدأ مستواها: "+LEVELS[state.completed].topic;
-  [["tray",0],["tray2",10]].forEach(function(pair){
+  [["tray",0],["tray2",10],["tray3",20]].forEach(function(pair){
     var tray=$(pair[0]); tray.innerHTML="";
     for(var i=pair[1];i<pair[1]+10;i++){
       var s=document.createElement("span");
@@ -1057,12 +1169,14 @@ var SHOP={heart:40,freeze:30,hint:25};
 var ACHIEVEMENTS=[
  {id:"first",ico:"🗺️",name:"أول خطوة",desc:"أكمل أول دولة"},
  {id:"ten",ico:"🌍",name:"نصف الخريطة",desc:"أكمل ١٠ دول"},
- {id:"twenty",ico:"🏆",name:"الخريطة كاملة",desc:"أكمل ٢٠ دولة"},
+ {id:"twenty",ico:"🧭",name:"عشرون دولة",desc:"أكمل ٢٠ دولة"},
+ {id:"thirty",ico:"🏆",name:"الخريطة كاملة",desc:"أكمل ٣٠ دولة"},
  {id:"perfect",ico:"🎯",name:"مستوى مثالي",desc:"أنهِ دولة بدون أي خطأ"},
  {id:"daily",ico:"📅",name:"بطل اليوم",desc:"أكمل تحديًا يوميًا"},
  {id:"streak7",ico:"🔥",name:"أسبوع كامل",desc:"العب ٧ أيام متتالية"},
  {id:"secret1",ico:"✨",name:"الكلمة الأولى",desc:"اجمع حروف «خريطة زاوية»"},
  {id:"secret2",ico:"💎",name:"الكلمة الثانية",desc:"اجمع حروف «رحلات زاوية»"},
+ {id:"secret3",ico:"👑",name:"الكلمة الثالثة",desc:"اجمع حروف «أبطال زاوية»"},
  {id:"coins",ico:"🪙",name:"جامع العملات",desc:"اجمع ٥٠٠ عملة إجمالًا"}
 ];
 function addCoins(n){
@@ -1083,11 +1197,13 @@ function unlockAch(id){
 function checkProgressAchievements(){
   if(state.completed>=1) unlockAch("first");
   if(state.completed>=10) unlockAch("ten");
-  if(state.completed>=LEVELS.length) unlockAch("twenty");
-  var first=0,second=0;
-  for(var i=0;i<10;i++){ if(state.letters[i]) first++; if(state.letters[i+10]) second++; }
+  if(state.completed>=20) unlockAch("twenty");
+  if(state.completed>=LEVELS.length) unlockAch("thirty");
+  var first=0,second=0,third=0;
+  for(var i=0;i<10;i++){ if(state.letters[i]) first++; if(state.letters[i+10]) second++; if(state.letters[i+20]) third++; }
   if(first>=10) unlockAch("secret1");
   if(second>=10) unlockAch("secret2");
+  if(third>=10) unlockAch("secret3");
   if(state.dayStreak>=7) unlockAch("streak7");
 }
 function todayStr(d){
@@ -1438,11 +1554,11 @@ function failLevel(){
 function correctCount(){
   return Object.keys(state.firstTry).filter(function(k){return state.firstTry[k];}).length;
 }
-function letterCount(){return Object.keys(state.letters).length;}
+function letterCount(){return letterIndices().filter(function(i){return i<LEVELS.length;}).length;}
 function rankTitle(){
-  if(state.score>=14000) return "لقبك: أسطورة زاوية";
-  if(state.score>=10000) return "لقبك: مستكشف زاوية";
-  if(state.score>=6500) return "لقبك: رحّالة المعرفة";
+  if(state.score>=21000) return "لقبك: أسطورة زاوية";
+  if(state.score>=15000) return "لقبك: مستكشف زاوية";
+  if(state.score>=10000) return "لقبك: رحّالة المعرفة";
   return "لقبك: بداية المغامرة";
 }
 function showEnd(){
@@ -1450,10 +1566,10 @@ function showEnd(){
   $("st-score").textContent=ar(state.score);
   $("st-countries").textContent=ar(state.completed)+"/"+ar(LEVELS.length);
   $("st-correct").textContent=ar(correctCount())+"/"+ar(LEVELS.length*3);
-  $("st-letters").textContent=ar(letterCount())+"/"+ar(20);
-  $("end-word").textContent=letterCount()===20
-    ?"وجمعت الحروف العشرين كلها: الكلمتان السريتان «خريطة زاوية» و«رحلات زاوية». اكتبهما بالتعليقات ليعرف الكل إنك كمّلتها."
-    :"جمعت "+ar(letterCount())+" من ٢٠ حرفًا مخبّيًا. ارجع للخريطة وأعد الدول اللي فاتك حرفها لتكشف الكلمتين السريتين.";
+  $("st-letters").textContent=ar(letterCount())+"/"+ar(SECRET.length);
+  $("end-word").textContent=letterCount()===SECRET.length
+    ?"وجمعت الحروف الثلاثين كلها: الكلمات السرية الثلاث «خريطة زاوية» و«رحلات زاوية» و«أبطال زاوية». اكتبها بالتعليقات ليعرف الكل إنك كمّلتها."
+    :"جمعت "+ar(letterCount())+" من ٣٠ حرفًا مخبّيًا. ارجع للخريطة وأعد الدول اللي فاتك حرفها لتكشف الكلمات السرية الثلاث.";
   if(state.playerName&&!$("player-name").value) $("player-name").value=state.playerName;
   persist();
   if(window.__cloudSaveNow) window.__cloudSaveNow();
@@ -1503,7 +1619,7 @@ $("save-score-btn").addEventListener("click",function(){
 $("copy-btn").addEventListener("click",function(){
   var text="لعبت «لعبة زاوية» من قناة Zawya | زاوية ولوّنت الخريطة كلها!\n"+
     "نقاطي: "+ar(state.score)+" • "+rankTitle()+"\n"+
-    "إجابات صحيحة: "+ar(correctCount())+"/"+ar(LEVELS.length*3)+" • حروف مخبّية: "+ar(letterCount())+"/"+ar(20)+" • عملات: "+ar(state.coins)+"\n"+
+    "إجابات صحيحة: "+ar(correctCount())+"/"+ar(LEVELS.length*3)+" • حروف مخبّية: "+ar(letterCount())+"/"+ar(SECRET.length)+" • عملات: "+ar(state.coins)+"\n"+
     "مين بيقدر يتفوّق عليّ؟";
   function done(){toast("اننسخت نتيجتك — الصقها وين ما بدك.");sndLetter();}
   if(navigator.clipboard&&navigator.clipboard.writeText){
