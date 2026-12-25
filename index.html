@@ -338,13 +338,51 @@
   .toast.show{transform:translate(-50%,0)}
   .sr{position:absolute; width:1px;height:1px; overflow:hidden; clip:rect(0 0 0 0)}
 
+  /* ---------- panels: daily / shop / achievements ---------- */
+  .panel{margin-top:16px;background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .panel h3{margin:0 0 4px;font-size:18px;font-weight:900}
+  .panel p{margin:0 0 12px;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.7}
+  .daily-card{border-color:rgba(255,182,39,.5);background:linear-gradient(135deg,rgba(255,182,39,.12),var(--card) 55%)}
+  .daily-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .daily-row .grow{flex:1;min-width:200px}
+  .daily-btn{border:0;border-radius:999px;padding:13px 26px;font-size:17px;font-weight:900;color:#08111f;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 8px 24px rgba(255,182,39,.35)}
+  .daily-btn:disabled{opacity:.55;box-shadow:none;cursor:default}
+  .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  .shop-item{background:#0c1930;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+  .shop-item .ico{font-size:32px;line-height:1.2}
+  .shop-item b{display:block;font-size:15.5px;font-weight:900;margin:4px 0 2px}
+  .shop-item span{display:block;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.6;min-height:40px}
+  .shop-item .own{color:var(--blue2);font-weight:900;font-size:13px;min-height:0;margin:6px 0}
+  .buy-btn{width:100%;border:0;border-radius:999px;padding:10px;font-weight:900;font-size:15px;color:#08111f;
+    background:linear-gradient(135deg,var(--gold2),var(--gold))}
+  .buy-btn:disabled{opacity:.45;cursor:default}
+  .ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .ach{background:#0c1930;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:center;opacity:.55}
+  .ach.got{opacity:1;border-color:rgba(255,182,39,.6);box-shadow:0 0 16px rgba(255,182,39,.18)}
+  .ach .ico{font-size:30px;line-height:1.25;filter:grayscale(1)}
+  .ach.got .ico{filter:none}
+  .ach b{display:block;font-size:14.5px;font-weight:900}
+  .ach span{color:var(--muted);font-size:12px;font-weight:700;line-height:1.55;display:block}
+  .tray-label{font-weight:900;font-size:13.5px;color:var(--gold2);margin:10px 0 7px}
+  .powerbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 2px}
+  .power-btn{flex:1;min-width:104px;border-radius:999px;padding:9px 10px;font-weight:900;font-size:14px;
+    background:#0c1930;color:var(--text);border:1px solid rgba(255,209,102,.45)}
+  .power-btn:disabled{opacity:.4;cursor:default}
+  .coin-ico{color:var(--gold);font-weight:900}
+  @media (max-width:640px){
+    .shop-grid{grid-template-columns:1fr}
+    .shop-item span{min-height:0}
+    .ach-grid{grid-template-columns:repeat(2,1fr)}
+  }
   @media (max-width:640px){
     .how{grid-template-columns:1fr; max-width:420px}
     .how .card{display:flex; gap:14px; text-align:right; align-items:center; padding:14px 16px}
     .how .num{margin:0; flex:none}
-    .map-box{aspect-ratio:1/1.02}
-    .node{width:54px} .node .bubble{width:46px;height:46px;font-size:23px}
-    .node .nm{font-size:11px}
+    .map-box{aspect-ratio:1/1.22}
+    .node{width:46px} .node .bubble{width:36px;height:36px;font-size:18px}
+    .node .nm{font-size:10px}
     .stats{grid-template-columns:repeat(2,1fr)}
     .quiz-card{padding:18px 15px}
     .brand small{display:none}
@@ -370,6 +408,8 @@
         <svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff8a3c" d="M12 2c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.4-2-5-.3 1.2-1 2-2 2.4C13.6 6.6 13 4 12 2z"/><path fill="#ffd166" d="M12 21a3.2 3.2 0 0 1-3.2-3.2c0-2.3 2-3.4 3.2-5.8 1.2 2.4 3.2 3.5 3.2 5.8A3.2 3.2 0 0 1 12 21z"/></svg>
         <span id="hud-streak">٠</span>
       </span>
+      <span class="pill"><span class="coin-ico" aria-hidden="true">🪙</span><span class="lbl">عملات</span><span id="hud-coins">٠</span></span>
+      <span class="pill" id="hud-day-pill" hidden><span aria-hidden="true">🔥</span><span class="lbl">أيام متتالية</span><span id="hud-day-streak">٠</span></span>
       <a class="channel-link" href="channel.html">قناتي 📺</a>
       <button class="account-btn" id="account-btn">تسجيل الدخول</button>
       <span class="user-chip" id="user-chip" hidden>
@@ -386,14 +426,14 @@
     <div class="hero">
       <span class="channel">قناة Zawya | زاوية تقدّم</span>
       <h1>لعبة زاوية</h1>
-      <p class="sub">خريطة عالم مقفلة دولة دولة، وكل دولة مستوى من أسئلة فيديوهات القناة. جاوب صح، لوّن الخريطة، واجمع الحروف المخبّية.</p>
+      <p class="sub">خريطة عالم مقفلة دولة دولة: ٢٠ دولة و٦٠ سؤالًا، تحدي يومي، عملات ومتجر وإنجازات. جاوب صح، لوّن الخريطة، واجمع الحروف المخبّية.</p>
       <div class="how">
         <div class="card"><div class="num">١</div><div><h3>اختر الدولة</h3><p>ابدأ من قطر، وكل دولة بتخلّصها بتفتح اللي بعدها على الخريطة.</p></div></div>
         <div class="card"><div class="num">٢</div><div><h3>جاوب بسرعة</h3><p>٣ أسئلة بكل دولة، ١٥ ثانية للسؤال، وكل ما جاوبت أسرع أخذت نقاط أكثر.</p></div></div>
-        <div class="card"><div class="num">٣</div><div><h3>اصطد الحرف</h3><p>حرف ذهبي مخبّى بيظهر لحظات بكل مستوى. اكبسه قبل ما يختفي واجمع الكلمة السرية.</p></div></div>
+        <div class="card"><div class="num">٣</div><div><h3>اصطد الحرف</h3><p>حرف ذهبي مخبّى بيظهر لحظات بكل مستوى. اكبسه قبل ما يختفي واجمع الكلمتين السريتين.</p></div></div>
       </div>
       <button class="big-btn" id="start-btn">ابدأ اللعب</button>
-      <p class="meta">١٠ دول &nbsp;•&nbsp; ٣٠ سؤالًا &nbsp;•&nbsp; ٣ قلوب &nbsp;•&nbsp; كلمة سرية واحدة</p>
+      <p class="meta">٢٠ دولة &nbsp;•&nbsp; ٦٠ سؤالًا &nbsp;•&nbsp; تحدي يومي &nbsp;•&nbsp; كلمتان سريتان</p>
       <p class="meta" id="guest-note">فيك تلعب كضيف فورًا، أو سجّل دخولك حتى ينحفظ تقدّمك وتدخل لوحة الصدارة العالمية.</p>
     </div>
   </main>
@@ -425,8 +465,37 @@
 
     <section class="letters" aria-label="الحروف المخبّية">
       <h3>الحروف المخبّية</h3>
-      <p>بكل مستوى في حرف ذهبي بيظهر ثواني وبيختفي. اجمع الحروف العشرة واكتشف الكلمة السرية — نفس حروف الشورتس.</p>
+      <p>بكل مستوى في حرف ذهبي بيظهر ثواني وبيختفي. أول ١٠ دول بتكشف «خريطة زاوية»، والدول العشر اللي بعدها بتكشف كلمة سرية ثانية.</p>
+      <div class="tray-label">الكلمة الأولى — دول ١ إلى ١٠</div>
       <div class="tray" id="tray"></div>
+      <div class="tray-label">الكلمة الثانية — دول ١١ إلى ٢٠</div>
+      <div class="tray" id="tray2"></div>
+    </section>
+
+    <section class="panel daily-card" aria-label="التحدي اليومي">
+      <div class="daily-row">
+        <div class="grow">
+          <h3>📅 التحدي اليومي</h3>
+          <p id="daily-status" style="margin:0">٥ أسئلة جديدة كل يوم من كل دول الخريطة، ومكافأة عملات عند الإكمال.</p>
+        </div>
+        <button class="daily-btn" id="daily-btn">العب تحدي اليوم</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="متجر زاوية">
+      <h3>🛒 متجر زاوية</h3>
+      <p>اكسب عملات من الإجابات الصحيحة وإكمال الدول والتحدي اليومي، واصرفها على مساعدات تستعملها وقت الأسئلة. رصيدك: <b style="color:var(--gold2)"><span id="shop-coins">٠</span> عملة</b></p>
+      <div class="shop-grid">
+        <div class="shop-item"><div class="ico">❤️</div><b>قلب إضافي</b><span>يزيد قلبًا واحدًا أثناء اللعب (حتى ٥ قلوب).</span><div class="own" id="own-heart"></div><button class="buy-btn" data-buy="heart">اشترِ بـ٤٠ 🪙</button></div>
+        <div class="shop-item"><div class="ico">❄️</div><b>تجميد الوقت</b><span>يضيف ١٠ ثوانٍ لوقت السؤال الحالي.</span><div class="own" id="own-freeze"></div><button class="buy-btn" data-buy="freeze">اشترِ بـ٣٠ 🪙</button></div>
+        <div class="shop-item"><div class="ico">💡</div><b>تلميح</b><span>يحذف إجابتين خاطئتين من السؤال الحالي.</span><div class="own" id="own-hint"></div><button class="buy-btn" data-buy="hint">اشترِ بـ٢٥ 🪙</button></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="الإنجازات">
+      <h3>🏅 الإنجازات</h3>
+      <p>كل إنجاز بتفتحه بيعطيك ٢٠ عملة إضافية.</p>
+      <div class="ach-grid" id="ach-grid"></div>
     </section>
 
     <div class="levels" id="levels"></div>
@@ -449,6 +518,11 @@
         <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
         <div class="timer-num" id="timer-num">١٥</div>
       </div>
+      <div class="powerbar" aria-label="مساعدات المتجر">
+        <button class="power-btn" id="power-heart">❤️ قلب إضافي (<span id="pow-heart">٠</span>)</button>
+        <button class="power-btn" id="power-freeze">❄️ +١٠ ثوانٍ (<span id="pow-freeze">٠</span>)</button>
+        <button class="power-btn" id="power-hint">💡 تلميح (<span id="pow-hint">٠</span>)</button>
+      </div>
       <p class="question" id="question"></p>
       <div class="options" id="options"></div>
       <div class="feedback" id="feedback" role="status"></div>
@@ -466,9 +540,9 @@
       <div class="rank" id="end-rank"></div>
       <div class="stats">
         <div class="stat"><b id="st-score">٠</b><span>النقاط</span></div>
-        <div class="stat"><b id="st-countries">٠/١٠</b><span>دولة مفتوحة</span></div>
-        <div class="stat"><b id="st-correct">٠/٣٠</b><span>إجابة صحيحة</span></div>
-        <div class="stat"><b id="st-letters">٠/١٠</b><span>حرف مخبّى</span></div>
+        <div class="stat"><b id="st-countries">٠/٢٠</b><span>دولة مفتوحة</span></div>
+        <div class="stat"><b id="st-correct">٠/٦٠</b><span>إجابة صحيحة</span></div>
+        <div class="stat"><b id="st-letters">٠/٢٠</b><span>حرف مخبّى</span></div>
       </div>
       <p id="end-word" style="font-weight:800; color:var(--muted); line-height:1.9; margin:0 0 18px"></p>
       <div class="name-row">
@@ -539,7 +613,7 @@
 <script>
 "use strict";
 /* ================= data: levels from the channel's video topics ================= */
-var SECRET = ["خ","ر","ي","ط","ة","ز","ا","و","ي","ة"];
+var SECRET = ["خ","ر","ي","ط","ة","ز","ا","و","ي","ة","ر","ح","ل","ا","ت","ز","ا","و","ي","ة"];
 var LEVELS = [
  {country:"قطر", flag:"🇶🇦", topic:"ليش أسعار الطيران بتتبدّل؟", x:62, y:38, c1:"#8a1538", c2:"#c21847", glow:"rgba(194,24,71,.55)", qs:[
    {q:"ليش سعر نفس تذكرة الطيران بيتبدّل من يوم ليوم؟",
@@ -618,7 +692,7 @@ var LEVELS = [
     o:["١٠ ملايين دولار","٣٫٧٩ مليار دولار","٥٠٠ مليون دولار","٥٠ مليار دولار"], a:1,
     why:"٣٫٧٩ مليار دولار بيوم واحد: أضخم إطلاق ترفيهي على الإطلاق."}
  ]},
- {country:"إسبانيا", flag:"🇪🇸", topic:"أغرب عادات رأس السنة", x:34, y:24, c1:"#c1440e", c2:"#f0762b", glow:"rgba(240,118,43,.55)", qs:[
+ {country:"إسبانيا", flag:"🇪🇸", topic:"أغرب عادات رأس السنة", x:30, y:27, c1:"#c1440e", c2:"#f0762b", glow:"rgba(240,118,43,.55)", qs:[
    {q:"بإسبانيا، شو بياكلوا مع دقّات نص الليل؟",
     o:["١٢ قطعة بيتزا","صحن عدس كامل","٧ تمرات","١٢ حبة عنب"], a:3,
     why:"حبة عنب مع كل دقّة، وحبة لكل شهر، جلبًا للحظ بالسنة الجديدة."},
@@ -650,6 +724,116 @@ var LEVELS = [
    {q:"كم الفرق بين أقصى منطقة زمنية شرقًا وأقصاها غربًا؟",
     o:["١٢ ساعة","٢٦ ساعة","٢٤ ساعة بالضبط دائمًا","٤٨ ساعة"], a:1,
     why:"من UTC+14 إلى UTC-12 الفرق ٢٦ ساعة كاملة: أكثر من يوم بين أول وآخر احتفال."}
+ ]},
+ {country:"اليابان", flag:"🇯🇵", topic:"بلد الشمس المشرقة", x:88, y:27, c1:"#b91c4d", c2:"#f43f6e", glow:"rgba(244,63,110,.55)", qs:[
+   {q:"شو أعلى جبل في اليابان؟",
+    o:["إفرست","جبل فوجي","كليمنجارو","جبال الألب"], a:1,
+    why:"جبل فوجي بركان خامد ارتفاعه ٣٧٧٦ مترًا، وهو رمز اليابان الأشهر."},
+   {q:"شو عملة اليابان؟",
+    o:["الدولار","اليورو","الين","الوون"], a:2,
+    why:"الين هو عملة اليابان، وأوراقه النقدية من الأكثر استعمالًا في آسيا."},
+   {q:"قطار اليابان فائق السرعة المشهور اسمه؟",
+    o:["الشينكانسن","المترو الذهبي","قطار الشرق","البرق الأزرق"], a:0,
+    why:"الشينكانسن أو «قطار الرصاصة» يعمل منذ ١٩٦٤ وسرعته تتجاوز ٣٠٠ كم/ساعة."}
+ ]},
+ {country:"البرازيل", flag:"🇧🇷", topic:"أمازون وكرة قدم", x:23, y:73, c1:"#0b7a3e", c2:"#22b45e", glow:"rgba(34,180,94,.55)", qs:[
+   {q:"شو عاصمة البرازيل؟",
+    o:["ريو دي جانيرو","ساو باولو","برازيليا","بوينس آيرس"], a:2,
+    why:"برازيليا هي العاصمة منذ ١٩٦٠، ورغم شهرة ريو فهي ليست العاصمة."},
+   {q:"شو اللغة الرسمية في البرازيل؟",
+    o:["الإسبانية","البرتغالية","الفرنسية","الإنجليزية"], a:1,
+    why:"البرازيل أكبر دولة ناطقة بالبرتغالية في العالم."},
+   {q:"غابة الأمازون مشهورة بأنها؟",
+    o:["أكبر غابة مطرية استوائية في العالم","أعلى غابة في العالم","غابة صنوبر ثلجية","أقدم حديقة في أوروبا"], a:0,
+    why:"الأمازون أكبر غابة مطرية استوائية على الكوكب، وجزؤها الأكبر داخل البرازيل."}
+ ]},
+ {country:"كندا", flag:"🇨🇦", topic:"ثاني أكبر دولة بالعالم", x:15, y:15, c1:"#c8102e", c2:"#ff4d5e", glow:"rgba(255,77,94,.55)", qs:[
+   {q:"كندا ثاني أكبر دولة في العالم بالمساحة بعد مين؟",
+    o:["الصين","أمريكا","أستراليا","روسيا"], a:3,
+    why:"روسيا الأولى مساحة، وكندا الثانية رغم أن سكانها أقل بكثير."},
+   {q:"شو عاصمة كندا؟",
+    o:["تورونتو","أوتاوا","فانكوفر","مونتريال"], a:1,
+    why:"أوتاوا هي العاصمة، أما تورونتو فهي المدينة الأكبر."},
+   {q:"شو اللغتان الرسميتان في كندا؟",
+    o:["الإنجليزية والإسبانية","الفرنسية والألمانية","الإنجليزية والفرنسية","الإنجليزية فقط"], a:2,
+    why:"الإنجليزية والفرنسية لغتان رسميتان على المستوى الفيدرالي في كندا."}
+ ]},
+ {country:"أستراليا", flag:"🇦🇺", topic:"كنغر وحاجز مرجاني عملاق", x:85, y:83, c1:"#0e6e8c", c2:"#18a3c7", glow:"rgba(24,163,199,.55)", qs:[
+   {q:"شو عاصمة أستراليا؟",
+    o:["سيدني","ملبورن","كانبرا","بيرث"], a:2,
+    why:"كانبرا هي العاصمة، وسيدني أكبر مدينة وصاحبة دار الأوبرا الشهيرة."},
+   {q:"الحاجز المرجاني العظيم قبالة أستراليا هو؟",
+    o:["أكبر نظام شعاب مرجانية في العالم","أطول جسر بحري","بركان تحت الماء","جزيرة جليدية"], a:0,
+    why:"هو أكبر نظام شعاب مرجانية على الكوكب ويمتد آلاف الكيلومترات قبالة كوينزلاند."},
+   {q:"الكنغر بيحمل صغيره وين؟",
+    o:["على ظهره","في جيب ببطنه","في عشه بالشجرة","بفمه"], a:1,
+    why:"الكنغر من الجرابيات: الصغير يكمل نموه داخل جيب في بطن أمه."}
+ ]},
+ {country:"الهند", flag:"🇮🇳", topic:"أكبر عدد سكان بالعالم", x:74, y:50, c1:"#d96c00", c2:"#ff9a2e", glow:"rgba(255,154,46,.55)", qs:[
+   {q:"الهند صارت الدولة الأكثر سكانًا في العالم متجاوزةً مين؟",
+    o:["أمريكا","إندونيسيا","الصين","روسيا"], a:2,
+    why:"في ٢٠٢٣ تجاوز عدد سكان الهند سكان الصين بحسب تقديرات الأمم المتحدة."},
+   {q:"تاج محل الشهير موجود في أي مدينة؟",
+    o:["أغرا","مومباي","كلكتا","حيدر آباد"], a:0,
+    why:"تاج محل في أغرا، وبُني في القرن السابع عشر ضريحًا من الرخام الأبيض."},
+   {q:"شو عاصمة الهند؟",
+    o:["مومباي","نيودلهي","بنغالور","تشيناي"], a:1,
+    why:"نيودلهي هي العاصمة، ومومباي أكبر مدينة ومركز السينما «بوليوود»."}
+ ]},
+ {country:"فرنسا", flag:"🇫🇷", topic:"برج إيفل واللوفر", x:41, y:20, c1:"#2743a6", c2:"#5b7fff", glow:"rgba(91,127,255,.55)", qs:[
+   {q:"برج إيفل اكتمل بناؤه سنة؟",
+    o:["١٧٨٩","١٩٥٠","١٨٨٩","٢٠٠٠"], a:2,
+    why:"اكتمل البرج عام ١٨٨٩ بمناسبة المعرض العالمي في باريس."},
+   {q:"لوحة «الموناليزا» معروضة في أي متحف؟",
+    o:["اللوفر في باريس","المتحف البريطاني","متحف الفاتيكان","البرادو في مدريد"], a:0,
+    why:"الموناليزا لدافنشي معروضة في متحف اللوفر، من أكثر متاحف العالم زيارة."},
+   {q:"أي نهر يمرّ في قلب باريس؟",
+    o:["الراين","التايمز","الدانوب","السين"], a:3,
+    why:"نهر السين يشقّ باريس، وعلى ضفافه برج إيفل وكاتدرائية نوتردام."}
+ ]},
+ {country:"ألمانيا", flag:"🇩🇪", topic:"أوتوبان بلا حدّ سرعة", x:53, y:10, c1:"#8a6d00", c2:"#e0b400", glow:"rgba(224,180,0,.5)", qs:[
+   {q:"شو عاصمة ألمانيا؟",
+    o:["ميونخ","برلين","هامبورغ","فرانكفورت"], a:1,
+    why:"برلين هي العاصمة وأكبر مدينة ألمانية، وسقط جدارها الشهير عام ١٩٨٩."},
+   {q:"المؤلف الموسيقي بيتهوفن وُلد في أي مدينة ألمانية؟",
+    o:["برلين","ميونخ","بون","كولونيا"], a:2,
+    why:"وُلد بيتهوفن في بون عام ١٧٧٠، وألّف أعظم أعماله رغم فقدانه السمع تدريجيًا."},
+   {q:"طريق «الأوتوبان» الألماني مشهور بأن؟",
+    o:["أجزاء منه بلا حدّ عام للسرعة","ممنوع عليه السيارات","تحت الأرض بالكامل","مخصص للدراجات فقط"], a:0,
+    why:"أجزاء واسعة من الأوتوبان بلا حدّ عام ملزم للسرعة، مع سرعة موصى بها."}
+ ]},
+ {country:"جنوب أفريقيا", flag:"🇿🇦", topic:"ثلاث عواصم وجبل الطاولة", x:52, y:85, c1:"#0b7a55", c2:"#16b57f", glow:"rgba(22,181,127,.55)", qs:[
+   {q:"جبل الطاولة الشهير يطلّ على أي مدينة؟",
+    o:["جوهانسبرغ","كيب تاون","ديربان","بريتوريا"], a:1,
+    why:"جبل الطاولة قمته مسطّحة كالطاولة ويطلّ على مدينة كيب تاون الساحلية."},
+   {q:"كم عاصمة لجنوب أفريقيا؟",
+    o:["واحدة","اثنتان","ثلاث","خمس"], a:2,
+    why:"ثلاث عواصم: بريتوريا للتنفيذية، وكيب تاون للتشريعية، وبلومفونتين للقضائية."},
+   {q:"نيلسون مانديلا صار رئيسًا لجنوب أفريقيا سنة؟",
+    o:["١٩٩٤","١٩٧٠","٢٠٠٥","١٩٦٠"], a:0,
+    why:"في ١٩٩٤ صار مانديلا أول رئيس منتخب ديمقراطيًا بعد نهاية نظام الفصل العنصري."}
+ ]},
+ {country:"تركيا", flag:"🇹🇷", topic:"مدينة بين قارتين", x:63, y:26, c1:"#b30d2e", c2:"#e8304f", glow:"rgba(232,48,79,.55)", qs:[
+   {q:"إسطنبول مميزة بأنها؟",
+    o:["أعلى مدينة في العالم","تمتدّ بين قارتين: أوروبا وآسيا","جزيرة في المحيط","عاصمة ثلاث دول"], a:1,
+    why:"يفصل مضيق البوسفور شطرَي إسطنبول الأوروبي والآسيوي."},
+   {q:"شو عاصمة تركيا؟",
+    o:["إسطنبول","إزمير","أنقرة","أنطاليا"], a:2,
+    why:"أنقرة هي العاصمة منذ ١٩٢٣، وإسطنبول أكبر مدينة وأشهرها."},
+   {q:"آيا صوفيا الشهيرة موجودة في؟",
+    o:["إسطنبول","أنقرة","بورصة","طرابزون"], a:0,
+    why:"آيا صوفيا في إسطنبول وبُنيت في القرن السادس الميلادي، وقبتها من أعاجيب العمارة."}
+ ]},
+ {country:"آيسلندا", flag:"🇮🇸", topic:"أرض النار والجليد", x:25, y:8, c1:"#1b6ca8", c2:"#3fa9e0", glow:"rgba(63,169,224,.55)", qs:[
+   {q:"شو عاصمة آيسلندا؟",
+    o:["أوسلو","ريكيافيك","هلسنكي","دبلن"], a:1,
+    why:"ريكيافيك عاصمة آيسلندا، وهي أقصى عواصم الدول ذات السيادة شمالًا."},
+   {q:"ليش تُلقَّب آيسلندا بأرض النار والجليد؟",
+    o:["لأنها حارة صيفًا فقط","لاجتماع البراكين والأنهار الجليدية فيها","لألوان علمها فقط","لأنها قرب خط الاستواء"], a:1,
+    why:"فيها براكين نشطة وأنهار جليدية ضخمة بنفس الجزيرة."},
+   {q:"الأضواء الملونة في سماء آيسلندا الشتوية اسمها؟",
+    o:["الشفق القطبي","قوس قزح ليلي","الشهب الذهبية","سراب الجليد"], a:0,
+    why:"الشفق القطبي يظهر حين تصطدم جسيمات من الشمس بالغلاف الجوي قرب القطبين."}
  ]}
 ];
 
@@ -657,7 +841,10 @@ var LEVELS = [
 var state = {
   score:0, hearts:3, streak:0, completed:0, letters:{},
   level:-1, q:0, levelScore:0, answered:false, firstTry:{},
-  board:[], saved:false, muted:false, playerName:""
+  board:[], saved:false, muted:false, playerName:"",
+  coins:0, coinsEarned:0, inventory:{heart:0,freeze:0,hint:0},
+  achievements:{}, dayStreak:0, lastPlayDay:"", dailyDone:"",
+  mode:"level", dailyQs:[], dailyCorrect:0, levelWrong:0, levelCoins:0, qResults:[]
 };
 var LOCAL_KEY="zawya-progress-v1";
 function loadLocal(){
@@ -666,18 +853,32 @@ function loadLocal(){
     if(!raw) return;
     var d=JSON.parse(raw);
     if(typeof d.score==="number") state.score=Math.max(0,d.score);
-    if(typeof d.completed==="number") state.completed=Math.max(0,Math.min(10,d.completed));
+    if(typeof d.completed==="number") state.completed=Math.max(0,Math.min(LEVELS.length,d.completed));
     if(d.letters&&typeof d.letters==="object") state.letters=d.letters;
     if(d.firstTry&&typeof d.firstTry==="object") state.firstTry=d.firstTry;
     if(Array.isArray(d.board)) state.board=d.board;
     if(typeof d.playerName==="string") state.playerName=d.playerName;
+    /* v2 fields: absent in old saves, defaults from state stay */
+    if(typeof d.coins==="number") state.coins=Math.max(0,d.coins);
+    if(typeof d.coinsEarned==="number") state.coinsEarned=Math.max(0,d.coinsEarned);
+    if(d.inventory&&typeof d.inventory==="object")
+      ["heart","freeze","hint"].forEach(function(k){
+        if(typeof d.inventory[k]==="number") state.inventory[k]=Math.max(0,d.inventory[k]);
+      });
+    if(d.achievements&&typeof d.achievements==="object") state.achievements=d.achievements;
+    if(typeof d.dayStreak==="number") state.dayStreak=Math.max(0,d.dayStreak);
+    if(typeof d.lastPlayDay==="string") state.lastPlayDay=d.lastPlayDay;
+    if(typeof d.dailyDone==="string") state.dailyDone=d.dailyDone;
   }catch(e){}
 }
 function saveLocal(){
   try{
     localStorage.setItem(LOCAL_KEY,JSON.stringify({
       score:state.score, completed:state.completed, letters:state.letters,
-      firstTry:state.firstTry, board:state.board, playerName:state.playerName
+      firstTry:state.firstTry, board:state.board, playerName:state.playerName,
+      coins:state.coins, coinsEarned:state.coinsEarned, inventory:state.inventory,
+      achievements:state.achievements, dayStreak:state.dayStreak,
+      lastPlayDay:state.lastPlayDay, dailyDone:state.dailyDone
     }));
   }catch(e){}
 }
@@ -692,16 +893,20 @@ function letterIndices(){
 }
 function progressSnapshot(){
   return {score:state.score, countriesUnlocked:state.completed,
-          letters:letterIndices(), name:state.playerName};
+          letters:letterIndices(), name:state.playerName,
+          firstTry:state.firstTry, coins:state.coins, coinsEarned:state.coinsEarned,
+          inventory:state.inventory, achievements:state.achievements,
+          dayStreak:state.dayStreak, lastPlayDay:state.lastPlayDay,
+          dailyDone:state.dailyDone};
 }
 /* merge a cloud/better progress into local state, keeping the better of both */
 function applyMergedProgress(p){
   if(!p) return;
   if(typeof p.score==="number") state.score=Math.max(state.score,p.score);
   var done=(typeof p.countriesUnlocked==="number")?p.countriesUnlocked:p.completed;
-  if(typeof done==="number") state.completed=Math.max(state.completed,Math.min(10,done));
+  if(typeof done==="number") state.completed=Math.max(state.completed,Math.min(LEVELS.length,done));
   var letters=p.letters;
-  if(Array.isArray(letters)) letters.forEach(function(i){ if(i>=0&&i<10) state.letters[i]=true; });
+  if(Array.isArray(letters)) letters.forEach(function(i){ if(i>=0&&i<LEVELS.length) state.letters[i]=true; });
   else if(letters&&typeof letters==="object")
     Object.keys(letters).forEach(function(k){ if(letters[k]) state.letters[k]=true; });
   if(p.firstTry&&typeof p.firstTry==="object")
@@ -709,6 +914,21 @@ function applyMergedProgress(p){
       if(p.firstTry[k]) state.firstTry[k]=true;
       else if(!(k in state.firstTry)) state.firstTry[k]=false;
     });
+  if(typeof p.coins==="number") state.coins=Math.max(state.coins,p.coins);
+  if(typeof p.coinsEarned==="number") state.coinsEarned=Math.max(state.coinsEarned,p.coinsEarned);
+  if(p.inventory&&typeof p.inventory==="object")
+    ["heart","freeze","hint"].forEach(function(k){
+      if(typeof p.inventory[k]==="number") state.inventory[k]=Math.max(state.inventory[k],p.inventory[k]);
+    });
+  if(p.achievements&&typeof p.achievements==="object")
+    Object.keys(p.achievements).forEach(function(k){ if(p.achievements[k]) state.achievements[k]=true; });
+  if(typeof p.lastPlayDay==="string"&&p.lastPlayDay>state.lastPlayDay){
+    state.lastPlayDay=p.lastPlayDay;
+    if(typeof p.dayStreak==="number") state.dayStreak=p.dayStreak;
+  }else if(p.lastPlayDay===state.lastPlayDay&&typeof p.dayStreak==="number"){
+    state.dayStreak=Math.max(state.dayStreak,p.dayStreak);
+  }
+  if(typeof p.dailyDone==="string"&&p.dailyDone>state.dailyDone) state.dailyDone=p.dailyDone;
   if(p.name&&!state.playerName) state.playerName=p.name;
   saveLocal(); renderHUD(); buildMap();
   var nameInput=$("player-name");
@@ -751,12 +971,15 @@ $("sound-btn").addEventListener("click",function(){
 /* ================= HUD / toast ================= */
 function renderHUD(){
   $("hud-score").textContent=ar(state.score);
-  var h="";
-  for(var i=0;i<3;i++) h+='<span class="'+(i<state.hearts?"":"off")+'">♥</span>';
+  var h="", maxH=Math.max(3,state.hearts);
+  for(var i=0;i<maxH;i++) h+='<span class="'+(i<state.hearts?"":"off")+'">♥</span>';
   $("hud-hearts").innerHTML=h;
   $("hud-hearts").setAttribute("aria-label",ar(state.hearts)+" قلوب");
   $("hud-streak-pill").hidden=state.streak<2;
   $("hud-streak").textContent=ar(state.streak);
+  $("hud-coins").textContent=ar(state.coins);
+  $("hud-day-pill").hidden=state.dayStreak<1;
+  $("hud-day-streak").textContent=ar(state.dayStreak);
 }
 var toastTimer=null;
 function toast(msg){
@@ -802,18 +1025,21 @@ function buildMap(){
     wrap.appendChild(c);
   });
   /* progress + letters */
-  $("progress-label").textContent=ar(state.completed)+" من "+ar(10);
-  $("progress-fill").style.width=(state.completed*10)+"%";
-  $("map-hint").textContent=state.completed>=10
+  $("progress-label").textContent=ar(state.completed)+" من "+ar(LEVELS.length);
+  $("progress-fill").style.width=(state.completed/LEVELS.length*100)+"%";
+  $("map-hint").textContent=state.completed>=LEVELS.length
     ?"الخريطة كاملة! فيك تعيد أي دولة لتجمع الحروف اللي فاتتك."
     :"اكبس على "+LEVELS[state.completed].country+" المضيئة لتبدأ مستواها: "+LEVELS[state.completed].topic;
-  var tray=$("tray"); tray.innerHTML="";
-  SECRET.forEach(function(ch,i){
-    var s=document.createElement("span");
-    s.className="slot"+(state.letters[i]?" got":"");
-    s.textContent=state.letters[i]?ch:"؟";
-    tray.appendChild(s);
+  [["tray",0],["tray2",10]].forEach(function(pair){
+    var tray=$(pair[0]); tray.innerHTML="";
+    for(var i=pair[1];i<pair[1]+10;i++){
+      var s=document.createElement("span");
+      s.className="slot"+(state.letters[i]?" got":"");
+      s.textContent=state.letters[i]?SECRET[i]:"؟";
+      tray.appendChild(s);
+    }
   });
+  renderPanels();
 }
 function pickLevel(i,el){
   if(i>state.completed){
@@ -825,14 +1051,169 @@ function pickLevel(i,el){
   sndClick(); startLevel(i);
 }
 
+
+/* ================= coins / achievements / daily / shop ================= */
+var SHOP={heart:40,freeze:30,hint:25};
+var ACHIEVEMENTS=[
+ {id:"first",ico:"🗺️",name:"أول خطوة",desc:"أكمل أول دولة"},
+ {id:"ten",ico:"🌍",name:"نصف الخريطة",desc:"أكمل ١٠ دول"},
+ {id:"twenty",ico:"🏆",name:"الخريطة كاملة",desc:"أكمل ٢٠ دولة"},
+ {id:"perfect",ico:"🎯",name:"مستوى مثالي",desc:"أنهِ دولة بدون أي خطأ"},
+ {id:"daily",ico:"📅",name:"بطل اليوم",desc:"أكمل تحديًا يوميًا"},
+ {id:"streak7",ico:"🔥",name:"أسبوع كامل",desc:"العب ٧ أيام متتالية"},
+ {id:"secret1",ico:"✨",name:"الكلمة الأولى",desc:"اجمع حروف «خريطة زاوية»"},
+ {id:"secret2",ico:"💎",name:"الكلمة الثانية",desc:"اجمع حروف «رحلات زاوية»"},
+ {id:"coins",ico:"🪙",name:"جامع العملات",desc:"اجمع ٥٠٠ عملة إجمالًا"}
+];
+function addCoins(n){
+  if(n<=0) return;
+  state.coins+=n; state.coinsEarned+=n; state.levelCoins+=n;
+  if(state.coinsEarned>=500) unlockAch("coins");
+}
+function unlockAch(id){
+  if(state.achievements[id]) return false;
+  state.achievements[id]=true;
+  var a=ACHIEVEMENTS.filter(function(x){return x.id===id;})[0];
+  addCoins(20);
+  sndLetter();
+  toast("🏅 إنجاز جديد: "+(a?a.name:id)+" ‎+٢٠ عملة");
+  persist(); renderHUD();
+  return true;
+}
+function checkProgressAchievements(){
+  if(state.completed>=1) unlockAch("first");
+  if(state.completed>=10) unlockAch("ten");
+  if(state.completed>=LEVELS.length) unlockAch("twenty");
+  var first=0,second=0;
+  for(var i=0;i<10;i++){ if(state.letters[i]) first++; if(state.letters[i+10]) second++; }
+  if(first>=10) unlockAch("secret1");
+  if(second>=10) unlockAch("secret2");
+  if(state.dayStreak>=7) unlockAch("streak7");
+}
+function todayStr(d){
+  d=d||new Date();
+  function p(n){return (n<10?"0":"")+n;}
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+function touchPlayDay(){
+  var today=todayStr();
+  if(state.lastPlayDay===today) return;
+  var y=new Date(); y.setDate(y.getDate()-1);
+  state.dayStreak=(state.lastPlayDay===todayStr(y))?state.dayStreak+1:1;
+  state.lastPlayDay=today;
+  if(state.dayStreak>=7) unlockAch("streak7");
+  persist(); renderHUD();
+}
+/* date-seeded daily set: same 5 questions for everyone on the same day */
+function dailyQuestionsFor(dateStr){
+  var h=2166136261;
+  for(var i=0;i<dateStr.length;i++){ h^=dateStr.charCodeAt(i); h=Math.imul(h,16777619); }
+  var seed=h>>>0;
+  function rnd(){ seed=(seed+0x6D2B79F5)>>>0; var t=seed;
+    t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61);
+    return ((t^(t>>>14))>>>0)/4294967296; }
+  var pool=[];
+  LEVELS.forEach(function(l,li){ l.qs.forEach(function(q,qi){ pool.push({l:li,q:qi}); }); });
+  for(var j=pool.length-1;j>0;j--){ var k=Math.floor(rnd()*(j+1)); var tmp=pool[j]; pool[j]=pool[k]; pool[k]=tmp; }
+  return pool.slice(0,5);
+}
+function currentTotal(){ return state.mode==="daily"?state.dailyQs.length:3; }
+function currentItem(){
+  if(state.mode==="daily"){
+    var ref=state.dailyQs[state.q];
+    return LEVELS[ref.l].qs[ref.q];
+  }
+  return LEVELS[state.level].qs[state.q];
+}
+function startDaily(){
+  if(state.dailyDone===todayStr()){ toast("خلّصت تحدي اليوم أصلًا — ارجع بكرا لتحدي جديد."); return; }
+  touchPlayDay();
+  state.mode="daily"; state.dailyQs=dailyQuestionsFor(todayStr());
+  state.q=0; state.levelScore=0; state.levelWrong=0; state.levelCoins=0;
+  state.dailyCorrect=0; state.qResults=[];
+  if(state.hearts<=0) state.hearts=3;
+  $("quiz-flag").textContent="📅";
+  $("quiz-country").textContent="التحدي اليومي";
+  $("quiz-topic").textContent="٥ أسئلة من كل الخريطة • مكافأة عملات عند الإكمال";
+  renderHUD(); show("screen-quiz"); renderQuestion();
+}
+function renderPanels(){
+  var done=state.dailyDone===todayStr();
+  $("daily-status").textContent=done
+    ?"أنجزت تحدي اليوم وأخذت مكافأته. سلسلة أيامك: "+ar(state.dayStreak)+" يوم متتالٍ. ارجع بكرا!"
+    :"٥ أسئلة جديدة كل يوم من كل دول الخريطة، ومكافأة ٥٠ عملة + ١٠ عن كل إجابة صحيحة عند الإكمال.";
+  var db=$("daily-btn");
+  db.disabled=done;
+  db.textContent=done?"أنجزت تحدي اليوم ✓":"العب تحدي اليوم";
+  $("shop-coins").textContent=ar(state.coins);
+  ["heart","freeze","hint"].forEach(function(k){
+    $("own-"+k).textContent="عندك: "+ar(state.inventory[k]);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"),function(b){
+    b.disabled=state.coins<SHOP[b.dataset.buy];
+  });
+  var grid=$("ach-grid"); grid.innerHTML="";
+  ACHIEVEMENTS.forEach(function(a){
+    var d=document.createElement("div");
+    d.className="ach"+(state.achievements[a.id]?" got":"");
+    d.innerHTML='<div class="ico">'+a.ico+'</div><b>'+a.name+'</b><span>'+a.desc+(state.achievements[a.id]?" ✓":"")+"</span>";
+    grid.appendChild(d);
+  });
+}
+function buyItem(kind){
+  var price=SHOP[kind];
+  if(state.coins<price){ sndBad(); toast("عملاتك ما بتكفي — بدك "+ar(price)+" عملة."); return false; }
+  state.coins-=price; state.inventory[kind]++;
+  sndLetter(); persist(); renderHUD(); renderPanels(); renderPowerBar();
+  toast("اشتريتها! صار عندك "+ar(state.inventory[kind])+" منها، استعملها وقت الأسئلة.");
+  return true;
+}
+function renderPowerBar(){
+  ["heart","freeze","hint"].forEach(function(k){
+    $("pow-"+k).textContent=ar(state.inventory[k]);
+    $("power-"+k).disabled=state.inventory[k]<=0||state.answered;
+  });
+}
+function usePower(kind){
+  if(state.answered) return false;
+  if(state.inventory[kind]<=0){ toast("ما عندك منها — اشترِ من المتجر بالخريطة."); return false; }
+  if(kind==="heart"){
+    if(state.hearts>=5){ toast("قلوبك ممتلئة (٥)."); return false; }
+    state.inventory.heart--; state.hearts++;
+    toast("❤️ صار عندك "+ar(state.hearts)+" قلوب.");
+  }else if(kind==="freeze"){
+    state.inventory.freeze--; timeLeft+=10; paintTimer();
+    toast("❄️ تجمّد الوقت: +١٠ ثوانٍ.");
+  }else if(kind==="hint"){
+    var wrong=Array.prototype.filter.call($("options").children,function(b){
+      return !b.dataset.ok&&!b.disabled;
+    });
+    if(!wrong.length){ toast("ما ضلّ إجابات خاطئة تنحذف."); return false; }
+    state.inventory.hint--;
+    shuffle(wrong).slice(0,2).forEach(function(b){ b.disabled=true; b.classList.add("dim"); });
+    toast("💡 حذفنا إجابتين خاطئتين.");
+  }
+  sndLetter(); persist(); renderHUD(); renderPowerBar();
+  return true;
+}
+$("daily-btn").addEventListener("click",function(){ sndClick(); startDaily(); });
+Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"),function(b){
+  b.addEventListener("click",function(){ buyItem(b.dataset.buy); });
+});
+["heart","freeze","hint"].forEach(function(k){
+  $("power-"+k).addEventListener("click",function(){ usePower(k); });
+});
+
 /* ================= quiz ================= */
 function startLevel(i){
-  state.level=i; state.q=0; state.levelScore=0;
+  touchPlayDay();
+  state.mode="level"; state.level=i; state.q=0; state.levelScore=0;
+  state.levelWrong=0; state.levelCoins=0; state.qResults=[];
   if(state.hearts<=0) state.hearts=3;
   var l=LEVELS[i];
   $("quiz-flag").textContent=l.flag;
   $("quiz-country").textContent=l.country;
-  $("quiz-topic").textContent=l.topic+" • المستوى "+ar(i+1)+" من "+ar(10);
+  $("quiz-topic").textContent=l.topic+" • المستوى "+ar(i+1)+" من "+ar(LEVELS.length);
   renderHUD(); show("screen-quiz"); renderQuestion();
 }
 function clearTimers(){
@@ -843,9 +1224,13 @@ function clearTimers(){
 function renderQuestion(){
   clearTimers();
   state.answered=false;
-  var l=LEVELS[state.level], item=l.qs[state.q];
-  var dots=$("q-dots").children;
-  for(var i=0;i<3;i++) dots[i].className=i<state.q?"good":(i===state.q?"on":"");
+  var item=currentItem(), total=currentTotal();
+  var dotsBox=$("q-dots"); dotsBox.innerHTML="";
+  for(var d=0;d<total;d++){
+    var dot=document.createElement("i");
+    dot.className=d<state.q?(state.qResults[d]?"good":"bad"):(d===state.q?"on":"");
+    dotsBox.appendChild(dot);
+  }
   $("question").textContent=item.q;
   $("feedback").className="feedback"; $("feedback").innerHTML="";
   $("next-btn").classList.remove("show");
@@ -859,8 +1244,9 @@ function renderQuestion(){
     b.addEventListener("click",function(){answer(b,opt.ok,false);});
     box.appendChild(b);
   });
+  renderPowerBar();
   /* hidden letter: flashes during the 2nd question of each level */
-  if(state.q===1&&!state.letters[state.level]){
+  if(state.mode==="level"&&state.q===1&&!state.letters[state.level]){
     var hl=$("hidden-letter");
     hl.textContent=SECRET[state.level];
     letterTimers.push(setTimeout(function(){
@@ -868,35 +1254,39 @@ function renderQuestion(){
       letterTimers.push(setTimeout(function(){hl.classList.remove("show");},3200));
     },1400));
   }
-  /* timer */
+  /* timer (decrement-based so the freeze power-up can add seconds) */
   timeLeft=QUESTION_TIME; paintTimer();
-  var started=Date.now();
+  var last=Date.now();
   timerId=setInterval(function(){
-    timeLeft=QUESTION_TIME-(Date.now()-started)/1000;
+    var now=Date.now();
+    timeLeft-=(now-last)/1000; last=now;
     if(timeLeft<=0){timeLeft=0;paintTimer();answer(null,false,true);return;}
     paintTimer();
   },100);
 }
 function paintTimer(){
   var fill=$("timer-fill");
-  fill.style.width=(timeLeft/QUESTION_TIME*100)+"%";
+  fill.style.width=Math.min(100,timeLeft/QUESTION_TIME*100)+"%";
   fill.classList.toggle("danger",timeLeft<=5);
   $("timer-num").textContent=ar(Math.ceil(timeLeft));
 }
 $("hidden-letter").addEventListener("click",function(){
-  if(state.letters[state.level]) return;
+  if(state.mode!=="level"||state.letters[state.level]) return;
   state.letters[state.level]=true;
   state.score+=50; state.levelScore+=50;
   this.classList.remove("show");
-  sndLetter(); renderHUD(); persist();
+  sndLetter(); checkProgressAchievements(); renderHUD(); persist();
   toast("اصطدت الحرف «"+SECRET[state.level]+"» ‎+٥٠ نقطة");
 });
 function answer(btn,ok,timeout){
   if(state.answered) return;
   state.answered=true; clearTimers();
-  var item=LEVELS[state.level].qs[state.q];
-  var key=state.level+"-"+state.q;
-  if(!(key in state.firstTry)) state.firstTry[key]=ok;
+  var item=currentItem();
+  state.qResults[state.q]=ok;
+  if(state.mode==="level"){
+    var key=state.level+"-"+state.q;
+    if(!(key in state.firstTry)) state.firstTry[key]=ok;
+  }else if(ok) state.dailyCorrect++;
   var dots=$("q-dots").children;
   dots[state.q].className=ok?"good":"bad";
   Array.prototype.forEach.call($("options").children,function(b){
@@ -908,27 +1298,28 @@ function answer(btn,ok,timeout){
   var fb=$("feedback"), pts=0;
   if(ok){
     state.streak++;
-    pts=100+Math.round(timeLeft)*10+Math.min(state.streak-1,5)*20;
+    pts=100+Math.round(Math.min(timeLeft,QUESTION_TIME))*10+Math.min(state.streak-1,5)*20;
     state.score+=pts; state.levelScore+=pts;
+    addCoins(5);
     sndGood();
     fb.className="feedback show good";
-    fb.innerHTML="<b>صح! أحسنت.</b> <span class='pts'>+"+ar(pts)+" نقطة</span>"+
+    fb.innerHTML="<b>صح! أحسنت.</b> <span class='pts'>+"+ar(pts)+" نقطة</span> • +٥ 🪙"+
       (state.streak>=2?" • سلسلة "+ar(state.streak)+" إجابات صحيحة":"")+"<br>"+item.why;
   }else{
-    state.streak=0; state.hearts=Math.max(0,state.hearts-1);
+    state.streak=0; state.hearts=Math.max(0,state.hearts-1); state.levelWrong++;
     sndBad();
     fb.className="feedback show bad";
     fb.innerHTML="<b>"+(timeout?"خلص الوقت!":"مو صح.")+"</b> الإجابة الصحيحة مظللة بالأخضر، وخسرت قلبًا.<br>"+item.why;
   }
-  renderHUD(); persist();
+  renderHUD(); renderPowerBar(); persist();
   var nb=$("next-btn");
-  nb.textContent=state.q<2?"السؤال اللي بعده":"شوف نتيجة الدولة";
+  nb.textContent=state.q<currentTotal()-1?"السؤال اللي بعده":(state.mode==="daily"?"شوف نتيجة التحدي":"شوف نتيجة الدولة");
   nb.classList.add("show"); nb.focus({preventScroll:true});
 }
 $("next-btn").addEventListener("click",function(){
   sndClick();
   if(state.hearts<=0){failLevel();return;}
-  if(state.q<2){state.q++;renderQuestion();}
+  if(state.q<currentTotal()-1){state.q++;renderQuestion();}
   else completeLevel();
 });
 $("back-btn").addEventListener("click",function(){
@@ -968,34 +1359,68 @@ $("modal-primary").addEventListener("click",function(){sndClick();closeModal();i
 $("modal-secondary").addEventListener("click",function(){sndClick();closeModal();if(modalActions.secondary)modalActions.secondary();});
 
 function completeLevel(){
+  if(state.mode==="daily"){
+    state.dailyDone=todayStr();
+    var bonus=50+state.dailyCorrect*10;
+    addCoins(bonus);
+    unlockAch("daily"); checkProgressAchievements();
+    renderHUD(); persist();
+    if(window.__cloudSaveNow) window.__cloudSaveNow();
+    confetti(); sndFanfare();
+    openModal("📅","خلّصت تحدي اليوم!",
+      "جاوبت صح على "+ar(state.dailyCorrect)+" من ٥. ارجع بكرا لأسئلة جديدة وحافظ على سلسلة أيامك ("+ar(state.dayStreak)+").",
+      "+"+ar(state.levelScore)+" نقطة • +"+ar(state.levelCoins)+" عملة",
+      "ارجع للخريطة","شوف المتجر",
+      function(){buildMap();show("screen-map");},
+      function(){buildMap();show("screen-map");});
+    return;
+  }
   var i=state.level, l=LEVELS[i], firstTime=i===state.completed;
+  var perfect=state.levelWrong===0;
   if(firstTime){
     state.completed++;
     if(state.hearts<3) state.hearts++;
+    addCoins(30);
   }
+  if(perfect){ addCoins(20); unlockAch("perfect"); }
+  checkProgressAchievements();
   renderHUD(); persist();
   if(window.__cloudSaveNow) window.__cloudSaveNow();
   confetti(); sndFanfare();
   var letterNote=state.letters[i]
     ?"وجمعت حرفها المخبّى «"+SECRET[i]+"»."
     :"بس الحرف المخبّى فاتك هالمرة — فيك تعيد الدولة وتصطده.";
-  if(state.completed>=10&&firstTime){
+  var gain="+"+ar(state.levelScore)+" نقطة"+(state.levelCoins>0?" • +"+ar(state.levelCoins)+" عملة":"")+(perfect?" • مستوى مثالي 🎯":"");
+  if(state.completed>=LEVELS.length&&firstTime){
     openModal(l.flag,"فتحت "+l.country+" وكمّلت الخريطة!",
       "آخر دولة تلوّنت. "+letterNote,
-      "+"+ar(state.levelScore)+" نقطة بهالمستوى",
+      gain,
       "شوف نتيجتي النهائية","الخريطة",
       showEnd,function(){buildMap();show("screen-map");});
   }else{
     var next=LEVELS[state.completed];
     openModal(l.flag,"فتحت "+l.country+"!",
       "تلوّنت على الخريطة. "+letterNote+(firstTime&&next?" الدولة الجاية: "+next.country+" — "+next.topic:""),
-      "+"+ar(state.levelScore)+" نقطة بهالمستوى",
+      gain,
       next&&firstTime?"العب "+next.country:"ارجع للخريطة","الخريطة",
       function(){ if(next&&firstTime) startLevel(state.completed); else {buildMap();show("screen-map");} },
       function(){buildMap();show("screen-map");});
   }
 }
 function failLevel(){
+  if(state.mode==="daily"){
+    var lostD=state.levelScore;
+    state.score=Math.max(0,state.score-lostD);
+    state.levelScore=0; state.hearts=3; state.streak=0;
+    renderHUD(); persist();
+    openModal("💔","خلصت القلوب بالتحدي اليومي",
+      "ما مشكلة — التحدي لسا مفتوح اليوم، فيك تحاول من جديد وتأخذ المكافأة.",
+      lostD>0?"خسرت نقاط هالمحاولة ("+ar(lostD)+")":"",
+      "حاول من جديد","الخريطة",
+      function(){startDaily();},
+      function(){buildMap();show("screen-map");});
+    return;
+  }
   var lost=state.levelScore;
   state.score=Math.max(0,state.score-lost);
   state.levelScore=0; state.hearts=3; state.streak=0;
@@ -1015,20 +1440,20 @@ function correctCount(){
 }
 function letterCount(){return Object.keys(state.letters).length;}
 function rankTitle(){
-  if(state.score>=7500) return "لقبك: أسطورة زاوية";
-  if(state.score>=5500) return "لقبك: مستكشف زاوية";
-  if(state.score>=3800) return "لقبك: رحّالة المعرفة";
+  if(state.score>=14000) return "لقبك: أسطورة زاوية";
+  if(state.score>=10000) return "لقبك: مستكشف زاوية";
+  if(state.score>=6500) return "لقبك: رحّالة المعرفة";
   return "لقبك: بداية المغامرة";
 }
 function showEnd(){
   $("end-rank").textContent=rankTitle();
   $("st-score").textContent=ar(state.score);
-  $("st-countries").textContent=ar(state.completed)+"/"+ar(10);
-  $("st-correct").textContent=ar(correctCount())+"/"+ar(30);
-  $("st-letters").textContent=ar(letterCount())+"/"+ar(10);
-  $("end-word").textContent=letterCount()===10
-    ?"وجمعت الحروف العشرة كلها: الكلمة السرية هي «خريطة زاوية». اكتبها بالتعليقات ليعرف الكل إنك كمّلتها."
-    :"جمعت "+ar(letterCount())+" من ١٠ حروف مخبّية. ارجع للخريطة وأعد الدول اللي فاتك حرفها لتكشف الكلمة السرية.";
+  $("st-countries").textContent=ar(state.completed)+"/"+ar(LEVELS.length);
+  $("st-correct").textContent=ar(correctCount())+"/"+ar(LEVELS.length*3);
+  $("st-letters").textContent=ar(letterCount())+"/"+ar(20);
+  $("end-word").textContent=letterCount()===20
+    ?"وجمعت الحروف العشرين كلها: الكلمتان السريتان «خريطة زاوية» و«رحلات زاوية». اكتبهما بالتعليقات ليعرف الكل إنك كمّلتها."
+    :"جمعت "+ar(letterCount())+" من ٢٠ حرفًا مخبّيًا. ارجع للخريطة وأعد الدول اللي فاتك حرفها لتكشف الكلمتين السريتين.";
   if(state.playerName&&!$("player-name").value) $("player-name").value=state.playerName;
   persist();
   if(window.__cloudSaveNow) window.__cloudSaveNow();
@@ -1054,7 +1479,7 @@ function renderBoard(){
     var pos=document.createElement("span"); pos.className="pos"; pos.textContent=ar(i+1);
     var nm=document.createElement("span"); nm.textContent=e.name;
     var rk=document.createElement("span"); rk.style.color="var(--muted)"; rk.style.fontSize="13px";
-    rk.textContent=(typeof e.countries==="number")?(ar(e.countries)+"/"+ar(10)+" دولة"):(e.rank||"");
+    rk.textContent=(typeof e.countries==="number")?(ar(e.countries)+"/"+ar(LEVELS.length)+" دولة"):(e.rank||"");
     var sc=document.createElement("span"); sc.className="sc"; sc.textContent=ar(e.score);
     li.appendChild(pos); li.appendChild(nm); li.appendChild(rk); li.appendChild(sc);
     list.appendChild(li);
@@ -1078,7 +1503,7 @@ $("save-score-btn").addEventListener("click",function(){
 $("copy-btn").addEventListener("click",function(){
   var text="لعبت «لعبة زاوية» من قناة Zawya | زاوية ولوّنت الخريطة كلها!\n"+
     "نقاطي: "+ar(state.score)+" • "+rankTitle()+"\n"+
-    "إجابات صحيحة: "+ar(correctCount())+"/"+ar(30)+" • حروف مخبّية: "+ar(letterCount())+"/"+ar(10)+"\n"+
+    "إجابات صحيحة: "+ar(correctCount())+"/"+ar(LEVELS.length*3)+" • حروف مخبّية: "+ar(letterCount())+"/"+ar(20)+" • عملات: "+ar(state.coins)+"\n"+
     "مين بيقدر يتفوّق عليّ؟";
   function done(){toast("اننسخت نتيجتك — الصقها وين ما بدك.");sndLetter();}
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -1096,6 +1521,7 @@ $("copy-btn").addEventListener("click",function(){
 $("again-btn").addEventListener("click",function(){
   state.score=0; state.hearts=3; state.streak=0; state.completed=0;
   state.letters={}; state.firstTry={}; state.saved=false;
+  /* coins, inventory, achievements and day streak are kept */
   renderHUD(); buildMap(); saveLocal(); sndClick(); show("screen-map");
   toast("خريطة جديدة بانتظارك — ابدأ من قطر.");
 });
@@ -1162,11 +1588,22 @@ function mergedProgress(nameOverride) {
   const local = window.progressSnapshot();
   const cloud = cloudBest || {};
   const letters = new Set([...(cloud.letters || []), ...(local.letters || [])]);
+  /* coins/inventory: local is authoritative after login-merge, so spending sticks */
+  const achievements = { ...(cloud.achievements || {}), ...(local.achievements || {}) };
+  const cloudDay = cloud.lastPlayDay || "", localDay = local.lastPlayDay || "";
   return {
     name: nameOverride || local.name || cloud.name || playerNameFor(currentUser),
     score: Math.max(local.score || 0, cloud.score || 0),
     countriesUnlocked: Math.max(local.countriesUnlocked || 0, cloud.countriesUnlocked || 0),
-    letters: [...letters].sort((a, b) => a - b)
+    letters: [...letters].sort((a, b) => a - b),
+    firstTry: local.firstTry || {},
+    coins: local.coins || 0,
+    coinsEarned: Math.max(local.coinsEarned || 0, cloud.coinsEarned || 0),
+    inventory: local.inventory || { heart: 0, freeze: 0, hint: 0 },
+    achievements,
+    dayStreak: localDay >= cloudDay ? (local.dayStreak || 0) : (cloud.dayStreak || 0),
+    lastPlayDay: localDay >= cloudDay ? localDay : cloudDay,
+    dailyDone: (local.dailyDone || "") >= (cloud.dailyDone || "") ? (local.dailyDone || "") : cloud.dailyDone
   };
 }
 
@@ -1334,7 +1771,15 @@ if (auth && db) {
           name: v.name || "",
           score: typeof v.score === "number" ? v.score : 0,
           countriesUnlocked: typeof v.countriesUnlocked === "number" ? v.countriesUnlocked : 0,
-          letters: Array.isArray(v.letters) ? v.letters : []
+          letters: Array.isArray(v.letters) ? v.letters : [],
+          firstTry: (v.firstTry && typeof v.firstTry === "object") ? v.firstTry : {},
+          coins: typeof v.coins === "number" ? v.coins : 0,
+          coinsEarned: typeof v.coinsEarned === "number" ? v.coinsEarned : 0,
+          inventory: (v.inventory && typeof v.inventory === "object") ? v.inventory : { heart: 0, freeze: 0, hint: 0 },
+          achievements: (v.achievements && typeof v.achievements === "object") ? v.achievements : {},
+          dayStreak: typeof v.dayStreak === "number" ? v.dayStreak : 0,
+          lastPlayDay: typeof v.lastPlayDay === "string" ? v.lastPlayDay : "",
+          dailyDone: typeof v.dailyDone === "string" ? v.dailyDone : ""
         };
         window.applyMergedProgress(cloudBest);
       }
