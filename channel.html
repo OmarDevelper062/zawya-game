@@ -113,6 +113,7 @@
   }
   .video-card .body{padding:14px 16px 16px}
   .video-card h3{margin:0; font-size:16.5px; font-weight:900; line-height:1.65}
+  .video-card .meta{margin-top:6px; color:var(--muted); font-size:13px; font-weight:700}
   .video-card .watch{margin-top:8px; color:var(--blue2); font-size:13.5px; font-weight:900}
   .note{text-align:center; color:var(--muted); font-weight:700; line-height:1.9; margin:20px auto 0; max-width:640px}
 
@@ -199,11 +200,11 @@
 
     <section aria-labelledby="videos-title">
       <div class="section-head">
-        <h2 id="videos-title">من فيديوهات القناة</h2>
-        <p>مختارات من فيديوهات القناة المنشورة — كل فيديو بيفتح على يوتيوب.</p>
+        <h2 id="videos-title">أحدث فيديوهات القناة</h2>
+        <p>أحدث الفيديوهات المنشورة، وبتتحدث تلقائيًا كل ما ينزل فيديو جديد — كل فيديو بيفتح على يوتيوب.</p>
       </div>
 
-      <div class="grid">
+      <div class="grid" id="videos-grid">
         <a class="video-card" href="https://youtube.com/shorts/opgVUvAmdjo" target="_blank" rel="noopener">
           <div class="thumb">
             <img src="https://i.ytimg.com/vi/opgVUvAmdjo/hqdefault.jpg" alt="غلاف فيديو: ليش سعر تذكرة الطيران بيطير فجأة؟" loading="lazy"
@@ -335,6 +336,102 @@
         : "بقي " + fmt(goal - count) + " مشتركًا بس على الهدف قبل نهاية 2026 — اشتراكك ممكن يكون هو اللي بيكمل الرقم.";
     })
     .catch(function () { /* keep hardcoded fallback values */ });
+})();
+</script>
+
+<script>
+(function () {
+  var API_KEY = "AIzaSyBZTKkt7p1qCiJX6Vti5Qxq0RBV9AaSG3Y";
+  var UPLOADS = "UUIC_9sLEVs6C5xCIRV9aN5Q";
+  var grid = document.getElementById("videos-grid");
+  if (!grid) return;
+  function fmtViews(n) {
+    n = parseInt(n, 10);
+    if (!isFinite(n)) return "";
+    if (n >= 1000000) return (n/1000000).toFixed(n>=10000000?0:1).replace(/\.0$/,"") + "M مشاهدة";
+    if (n >= 1000) return (n/1000).toFixed(n>=10000?0:1).replace(/\.0$/,"") + "K مشاهدة";
+    return n + " مشاهدة";
+  }
+  function relDate(iso) {
+    var t = Date.parse(iso); if (!isFinite(t)) return "";
+    var d = Math.floor((Date.now() - t) / 86400000);
+    if (d <= 0) return "اليوم";
+    if (d === 1) return "أمس";
+    if (d < 30) return "قبل " + d + " يوم";
+    var m = Math.floor(d/30);
+    return m === 1 ? "قبل شهر" : "قبل " + m + " شهر";
+  }
+  function durationSecs(iso) {
+    var m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso || "");
+    if (!m) return 9999;
+    return (+(m[1]||0))*3600 + (+(m[2]||0))*60 + (+(m[3]||0));
+  }
+  function card(v) {
+    var a = document.createElement("a");
+    a.className = "video-card"; a.target = "_blank"; a.rel = "noopener";
+    a.href = v.secs <= 180 ? "https://youtube.com/shorts/" + v.id
+                           : "https://www.youtube.com/watch?v=" + v.id;
+    var thumb = document.createElement("div"); thumb.className = "thumb";
+    var img = document.createElement("img");
+    img.src = v.thumb; img.alt = "غلاف فيديو: " + v.title; img.loading = "lazy";
+    img.onerror = function () { thumb.classList.add("no-thumb"); };
+    var fb = document.createElement("div"); fb.className = "fallback";
+    fb.setAttribute("aria-hidden","true"); fb.textContent = "🎬";
+    var badge = document.createElement("span"); badge.className = "date";
+    badge.textContent = v.views ? fmtViews(v.views) : relDate(v.published);
+    thumb.appendChild(img); thumb.appendChild(fb); thumb.appendChild(badge);
+    var body = document.createElement("div"); body.className = "body";
+    var h = document.createElement("h3"); h.textContent = v.title;
+    var meta = document.createElement("div"); meta.className = "meta";
+    meta.textContent = relDate(v.published);
+    var watch = document.createElement("div"); watch.className = "watch";
+    watch.textContent = "شاهد على يوتيوب ▶";
+    body.appendChild(h); body.appendChild(meta); body.appendChild(watch);
+    a.appendChild(thumb); a.appendChild(body);
+    return a;
+  }
+  var listUrl = "https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails" +
+    "&playlistId=" + UPLOADS + "&maxResults=12&key=" + encodeURIComponent(API_KEY);
+  fetch(listUrl)
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      var items = (data.items || []).filter(function (it) {
+        return it.snippet && it.contentDetails && it.contentDetails.videoId &&
+               it.snippet.title && it.snippet.title !== "Private video" &&
+               it.snippet.title !== "Deleted video";
+      });
+      if (!items.length) return;
+      var videos = items.map(function (it) {
+        var th = it.snippet.thumbnails || {};
+        var t = th.high || th.medium || th.default || {};
+        return { id: it.contentDetails.videoId, title: it.snippet.title,
+                 published: it.contentDetails.videoPublishedAt || it.snippet.publishedAt,
+                 thumb: t.url || ("https://i.ytimg.com/vi/" + it.contentDetails.videoId + "/hqdefault.jpg"),
+                 views: null, secs: 0 };
+      });
+      var ids = videos.map(function (v) { return v.id; }).join(",");
+      var statsUrl = "https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails" +
+        "&id=" + encodeURIComponent(ids) + "&key=" + encodeURIComponent(API_KEY);
+      return fetch(statsUrl)
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+        .then(function (sd) {
+          if (sd && sd.items) {
+            var byId = {};
+            sd.items.forEach(function (it) { byId[it.id] = it; });
+            videos = videos.filter(function (v) { return byId[v.id]; });
+            videos.forEach(function (v) {
+              var it = byId[v.id];
+              v.views = it.statistics && it.statistics.viewCount;
+              v.secs = durationSecs(it.contentDetails && it.contentDetails.duration);
+            });
+          }
+          if (!videos.length) return;
+          grid.innerHTML = "";
+          videos.forEach(function (v) { grid.appendChild(card(v)); });
+        });
+    })
+    .catch(function () { /* keep the six fallback cards */ });
 })();
 </script>
 </body>
