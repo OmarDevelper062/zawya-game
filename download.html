@@ -71,10 +71,151 @@
   .dl-cta{display:inline-flex;align-items:center;gap:8px;min-height:52px;margin-top:18px;background:linear-gradient(135deg,#2ea8ff,#1663c7);color:#fff;text-decoration:none;border-radius:999px;padding:13px 32px;font-size:17px;font-weight:900;box-shadow:0 10px 28px rgba(46,168,255,.35)}
   .dl-cta:hover,.dl-cta:focus-visible{filter:brightness(1.1)}
   @media (max-width:560px){.site-nav-in{justify-content:center}.site-links{margin-inline-start:0;justify-content:center}.site-links a{padding:7px 12px;font-size:13.5px}}
+
+  /* ---------- launch countdown gate ---------- */
+  body.gate-locked .wrap{display:none}
+  .launch-gate{display:none;max-width:1020px;margin:0 auto;padding:48px 16px 72px;text-align:center}
+  body.gate-locked .launch-gate{display:block}
+  .gate-card{background:linear-gradient(160deg,rgba(24,42,71,.92),rgba(20,35,60,.92));border:1px solid var(--line);border-radius:28px;padding:44px 22px 38px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+  .gate-emoji{font-size:64px;line-height:1}
+  .gate-card h1{margin:14px 0 8px;font-size:clamp(30px,6vw,48px);font-weight:900}
+  .gate-card .gate-sub{color:var(--muted);font-weight:800;font-size:clamp(15px,2.6vw,19px);line-height:1.9;margin:0 auto;max-width:640px}
+  .gate-sub b{color:var(--gold2)}
+  .countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0 8px;direction:ltr}
+  .cd-box{min-width:96px;background:rgba(11,18,32,.75);border:1px solid rgba(255,209,102,.4);border-radius:18px;padding:16px 10px 12px}
+  .cd-num{display:block;font-size:clamp(34px,7vw,52px);font-weight:900;color:var(--gold2);line-height:1.1;font-variant-numeric:tabular-nums}
+  .cd-lbl{display:block;color:var(--muted);font-weight:800;font-size:14px;margin-top:4px}
+  .gate-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .gate-links a{text-decoration:none;font-weight:900;border-radius:999px;padding:13px 26px;font-size:16px}
+  .gate-links .g-yt{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#08111f;box-shadow:0 8px 24px rgba(255,182,39,.35)}
+  .gate-links .g-dl{background:rgba(20,35,60,.9);color:var(--text);border:1px solid var(--line)}
+  .gate-hype{margin-top:26px;position:relative}
+  .hype-btn{font-family:inherit;font-weight:900;font-size:clamp(20px,4.5vw,28px);border:none;cursor:pointer;border-radius:999px;padding:18px 46px;color:#08111f;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 12px 32px rgba(255,182,39,.45);transition:transform .12s}
+  .hype-btn:active{transform:scale(.93)}
+  .hype-btn.shake{animation:hype-shake .35s}
+  @keyframes hype-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-1.5deg)}50%{transform:translateX(5px) rotate(1.5deg)}75%{transform:translateX(-3px)}}
+  .hype-msg{margin:16px 0 0;font-weight:900;font-size:clamp(16px,3vw,20px);color:var(--gold2);min-height:1.6em}
+  .hype-count{margin:4px 0 0;color:var(--muted);font-weight:800;font-size:14px}
+  .hype-star{position:fixed;pointer-events:none;font-size:26px;z-index:60;animation:hype-fly 1s ease-out forwards}
+  @keyframes hype-fly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.6) rotate(160deg)}}
+  @media (max-width:560px){.cd-box{min-width:70px;padding:12px 6px 10px}.countdown{gap:8px}}
 </style>
 </head>
 <body>
 <nav class="site-nav" aria-label="تنقل موقع زاوية"><div class="site-nav-in"><a class="site-brand" href="index.html"><img class="mark-img" src="data:image/png;base64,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" alt="" aria-hidden="true" width="36" height="36" />زاوية</a><div class="site-links"><a href="index.html">🎮 اللعبة</a><a href="channel.html">📺 القناة</a><a href="download.html" class="active" aria-current="page">📱 تحميل الأندرويد</a></div></div></nav>
+
+<section class="launch-gate" id="launch-gate" aria-label="العد التنازلي لافتتاح تحميل لعبة زاوية">
+  <div class="gate-card">
+    <div class="gate-emoji" aria-hidden="true">📱🎮</div>
+    <h1>تحميل لعبة زاوية يفتح قريبًا!</h1>
+    <p class="gate-sub">التحميل يفتح مع نزول فيديو الإعلان على القناة<br><b>قريبًا…</b><br>30 دولة و90 سؤالًا وتحدّي ضد صديق وبطولة أسبوعية بانتظارك 🏆</p>
+    <div class="countdown" role="timer" aria-label="الوقت المتبقي لافتتاح التحميل">
+      <div class="cd-box"><span class="cd-num" id="cd-days">0</span><span class="cd-lbl">يوم</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-hours">0</span><span class="cd-lbl">ساعة</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-mins">0</span><span class="cd-lbl">دقيقة</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-secs">0</span><span class="cd-lbl">ثانية</span></div>
+    </div>
+    <div class="gate-hype">
+      <button class="hype-btn" id="hype-btn" type="button">أنا جاهز! 🔥</button>
+      <p class="hype-msg" id="hype-msg" aria-live="polite"></p>
+      <p class="hype-count" id="hype-count"></p>
+    </div>
+    <div class="gate-links">
+      <a class="g-yt" href="channel.html">📺 صفحة القناة</a>
+      <a class="g-dl" href="index.html">🎮 صفحة اللعبة</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var LAUNCH = new Date('2027-01-01T13:00:00+03:00').getTime();
+  var ar = function(n){ return String(n); };
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  function tick(){
+    var diff = LAUNCH - Date.now();
+    if (diff <= 0){
+      document.body.classList.remove('gate-locked');
+      var g = document.getElementById('launch-gate');
+      if (g) g.remove();
+      return true;
+    }
+    document.body.classList.add('gate-locked');
+    var s = Math.floor(diff / 1000);
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    var set = function(id, v){ var el = document.getElementById(id); if (el) el.textContent = ar(v); };
+    set('cd-days', d); set('cd-hours', pad(h)); set('cd-mins', pad(m)); set('cd-secs', pad(sec));
+    return false;
+  }
+  var HYPE_KEY = 'zawya-hype-v1';
+  var hype = 0;
+  try { hype = parseInt(localStorage.getItem(HYPE_KEY) || '0', 10) || 0; } catch(e){}
+  var hypeBtn = document.getElementById('hype-btn');
+  var hypeMsg = document.getElementById('hype-msg');
+  var hypeCount = document.getElementById('hype-count');
+  function hypeText(){
+    if (hype >= 100) return 'مستحيل! أنت بطل زاوية الأول! 🏆';
+    if (hype >= 50) return 'أنت أسطورة زاوية! 👑';
+    if (hype >= 25) return 'الحماس عم يولّع! 🔥🔥';
+    if (hype >= 10) return 'حماسك وصل! 🚀';
+    if (hype >= 1) return 'يلا، كمّل! 💪';
+    return '';
+  }
+  function hypeRender(){
+    if (hypeMsg) hypeMsg.textContent = hypeText();
+    if (hypeCount) hypeCount.textContent = hype > 0 ? 'ضغطت الزر ' + ar(hype) + ' مرة' : '';
+  }
+  function hypeSound(){
+    try {
+      var ex = JSON.parse(localStorage.getItem('zawya-extras-v1') || '{}');
+      if (ex.muted) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = hypeSound.ctx || (hypeSound.ctx = new AC());
+      if (ctx.state === 'suspended') ctx.resume();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = 520 + Math.min(hype, 50) * 12;
+      g.gain.setValueAtTime(0.12, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.2);
+    } catch(e){}
+  }
+  function hypeBurst(){
+    if (!hypeBtn || !document.body) return;
+    var r = hypeBtn.getBoundingClientRect();
+    var icons = ['⭐','❤️','🔥','✨','🎉'];
+    for (var i = 0; i < 8; i++){
+      var s = document.createElement('span');
+      s.className = 'hype-star';
+      s.textContent = icons[Math.floor(Math.random() * icons.length)];
+      s.style.left = (r.left + r.width / 2) + 'px';
+      s.style.top = (r.top + r.height / 2) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 260 - 130) + 'px');
+      s.style.setProperty('--dy', (-(60 + Math.random() * 160)) + 'px');
+      document.body.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1050); })(s);
+    }
+  }
+  if (hypeBtn){
+    hypeRender();
+    hypeBtn.addEventListener('click', function(){
+      hype++;
+      try { localStorage.setItem(HYPE_KEY, String(hype)); } catch(e){}
+      hypeRender();
+      hypeBtn.classList.remove('shake');
+      void hypeBtn.offsetWidth;
+      hypeBtn.classList.add('shake');
+      hypeBurst();
+      hypeSound();
+      if (navigator.vibrate) { try { navigator.vibrate(15); } catch(e){} }
+    });
+  }
+  if (!tick()){
+    var iv = setInterval(function(){ if (tick()) clearInterval(iv); }, 250);
+  }
+})();
+</script>
 <div class="wrap">
 
   <!-- ====== القسم 1: الواجهة ====== -->
