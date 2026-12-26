@@ -468,12 +468,12 @@
   <div class="gate-card">
     <div class="gate-emoji" aria-hidden="true">🎮🗺️</div>
     <h1>لعبة زاوية تفتح قريبًا!</h1>
-    <p class="gate-sub">اللعبة تفتح مع نزول فيديو الإعلان على القناة<br><b>قريبًا…</b><br>٣٠ دولة و٩٠ سؤالًا وتحدّي ضد صديق وبطولة أسبوعية بانتظارك 🏆</p>
+    <p class="gate-sub">اللعبة تفتح مع نزول فيديو الإعلان على القناة<br><b>قريبًا…</b><br>30 دولة و90 سؤالًا وتحدّي ضد صديق وبطولة أسبوعية بانتظارك 🏆</p>
     <div class="countdown" role="timer" aria-label="الوقت المتبقي لافتتاح اللعبة">
-      <div class="cd-box"><span class="cd-num" id="cd-days">٠</span><span class="cd-lbl">يوم</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-hours">٠</span><span class="cd-lbl">ساعة</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-mins">٠</span><span class="cd-lbl">دقيقة</span></div>
-      <div class="cd-box"><span class="cd-num" id="cd-secs">٠</span><span class="cd-lbl">ثانية</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-days">0</span><span class="cd-lbl">يوم</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-hours">0</span><span class="cd-lbl">ساعة</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-mins">0</span><span class="cd-lbl">دقيقة</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-secs">0</span><span class="cd-lbl">ثانية</span></div>
     </div>
     <div class="gate-hype">
       <button class="hype-btn" id="hype-btn" type="button">أنا جاهز! 🔥</button>
@@ -489,7 +489,7 @@
 <script>
 (function(){
   var LAUNCH = new Date('2027-01-01T13:00:00+03:00').getTime();
-  var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var ar = function(n){ return String(n); };
   var pad = function(n){ return (n < 10 ? '0' : '') + n; };
   function tick(){
     var diff = LAUNCH - Date.now();
