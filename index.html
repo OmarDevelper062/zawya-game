@@ -431,10 +431,72 @@
   .link-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .link-row input{flex:1;min-width:200px;background:#0f1a2e;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px;font-family:inherit;direction:ltr;text-align:left}
   .weekly-list{margin:8px 0;padding-inline-start:22px;line-height:2;font-weight:800}
+
+  /* ---------- launch countdown gate ---------- */
+  body.gate-locked .wrap{display:none}
+  .launch-gate{display:none;max-width:1020px;margin:0 auto;padding:48px 16px 72px;text-align:center}
+  body.gate-locked .launch-gate{display:block}
+  .gate-card{background:linear-gradient(160deg,rgba(24,42,71,.92),rgba(20,35,60,.92));border:1px solid var(--line);border-radius:28px;padding:44px 22px 38px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+  .gate-emoji{font-size:64px;line-height:1}
+  .gate-card h1{margin:14px 0 8px;font-size:clamp(30px,6vw,48px);font-weight:900}
+  .gate-card .gate-sub{color:var(--muted);font-weight:800;font-size:clamp(15px,2.6vw,19px);line-height:1.9;margin:0 auto;max-width:640px}
+  .gate-sub b{color:var(--gold2)}
+  .countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0 8px;direction:ltr}
+  .cd-box{min-width:96px;background:rgba(11,18,32,.75);border:1px solid rgba(255,209,102,.4);border-radius:18px;padding:16px 10px 12px}
+  .cd-num{display:block;font-size:clamp(34px,7vw,52px);font-weight:900;color:var(--gold2);line-height:1.1;font-variant-numeric:tabular-nums}
+  .cd-lbl{display:block;color:var(--muted);font-weight:800;font-size:14px;margin-top:4px}
+  .gate-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .gate-links a{text-decoration:none;font-weight:900;border-radius:999px;padding:13px 26px;font-size:16px}
+  .gate-links .g-yt{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#08111f;box-shadow:0 8px 24px rgba(255,182,39,.35)}
+  .gate-links .g-dl{background:rgba(20,35,60,.9);color:var(--text);border:1px solid var(--line)}
+  @media (max-width:560px){.cd-box{min-width:70px;padding:12px 6px 10px}.countdown{gap:8px}}
 </style>
 </head>
 <body>
 <nav class="site-nav" aria-label="تنقل موقع زاوية"><div class="site-nav-in"><a class="site-brand" href="index.html"><img class="mark-img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAB/lBMVEUMGjwlY+sAAAD1xUINHUE5w/s3u/YjXekFDC7sR5j+/v4AAD4MGj0QIkQqee0shfD/0UIogbMtlMkHCxoZXO/juUEcIzcAAFUQJU4wmfL9yjkzp/EZY/AMGj0yNT0VNXEMGj4iWtUMGjyEckAMGj4ldqccSrC5mUEMGjwMGj2dgTgYRG1LSD0AAH8dWITatUpzZkAXO4wmKDHOqUETM1rQS6RWUT+iiUAgZZN6ZzUSK2dGctAOGUYxpNpPXdlxhq3Opz0bUn1pWc50m/IMG0DBrGwNG0AaQp0fUcF/cECHVcKOdjachUC4qHPJ2Pnc5vw5bNu1yvcNG0AOJTNmVzJkW0CXU7yRlpOpULSniTkNHEANG0AfYI1Geu6EiJOBjqCTsfPbsT4MG0IAOTlcfb1Uhe9gf7qBbDWIqvS1lTuinoSjvfa90PnBnTzLsWPT1NgSFB4AVVUkJEgzOUw/QD89QlUyVaQrjcFbVEB/g4+Ab0CmoILcSp//0C8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD6LCQTAAAAgHRSTlP+/wD//v///////wRhDv///////////wP//////1H//9D/E/+p////MJH///8C//////////////////8Q/////////0//z///////////////lAv///////90pf///////zIE/////////////////wMH//////////////8AABahBG4AAAzjSURBVHja7Z2HX9tIFsfHlmwPGIzAFfeOOUxMS0IIJJCQhE0IpPe9JLt723ev97v//aZItsqMNJKb9Dm/5JPPbuLy++q9edPeMCAccAMiL8rG4/FJC0Nfmd0cBUBWk744UTs0fbtHgM0s/rN+uvB+vQoma+vN9VKHMGQ9A2SJ+HdVIGObMAD5yuqzBeyKuCcALP+rZ9XJSzdSgGbpkIpxB4DfUboPpql+AIHdEHcHgPSf3veBepUBvKvzvAA48ktV38inblg/FPfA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" alt="" aria-hidden="true" width="36" height="36" />زاوية</a><div class="site-links"><a href="index.html" class="active" aria-current="page">🎮 اللعبة</a><a href="channel.html">📺 القناة</a><a href="download.html">📱 تحميل الأندرويد</a></div></div></nav>
+
+<section class="launch-gate" id="launch-gate" aria-label="العد التنازلي لافتتاح لعبة زاوية">
+  <div class="gate-card">
+    <div class="gate-emoji" aria-hidden="true">🎮🗺️</div>
+    <h1>لعبة زاوية تفتح قريبًا!</h1>
+    <p class="gate-sub">اللعبة تفتح مع نزول فيديو الإعلان على القناة<br><b>1 يناير 2027 — ساعة 1 ظهرًا بتوقيت قطر</b><br>٣٠ دولة و٩٠ سؤالًا وتحدّي ضد صديق وبطولة أسبوعية بانتظارك 🏆</p>
+    <div class="countdown" role="timer" aria-label="الوقت المتبقي لافتتاح اللعبة">
+      <div class="cd-box"><span class="cd-num" id="cd-days">٠</span><span class="cd-lbl">يوم</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-hours">٠</span><span class="cd-lbl">ساعة</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-mins">٠</span><span class="cd-lbl">دقيقة</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-secs">٠</span><span class="cd-lbl">ثانية</span></div>
+    </div>
+    <div class="gate-links">
+      <a class="g-yt" href="channel.html">📺 صفحة القناة</a>
+      <a class="g-dl" href="download.html">📱 حمّل اللعبة على أندرويد</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var LAUNCH = new Date('2027-01-01T13:00:00+03:00').getTime();
+  var ar = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  function tick(){
+    var diff = LAUNCH - Date.now();
+    if (diff <= 0){
+      document.body.classList.remove('gate-locked');
+      var g = document.getElementById('launch-gate');
+      if (g) g.remove();
+      return true;
+    }
+    document.body.classList.add('gate-locked');
+    var s = Math.floor(diff / 1000);
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    var set = function(id, v){ var el = document.getElementById(id); if (el) el.textContent = ar(v); };
+    set('cd-days', d); set('cd-hours', pad(h)); set('cd-mins', pad(m)); set('cd-secs', pad(sec));
+    return false;
+  }
+  if (!tick()){
+    var iv = setInterval(function(){ if (tick()) clearInterval(iv); }, 250);
+  }
+})();
+</script>
 <div class="wrap">
 
   <header class="topbar">
