@@ -449,6 +449,15 @@
   .gate-links a{text-decoration:none;font-weight:900;border-radius:999px;padding:13px 26px;font-size:16px}
   .gate-links .g-yt{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#08111f;box-shadow:0 8px 24px rgba(255,182,39,.35)}
   .gate-links .g-dl{background:rgba(20,35,60,.9);color:var(--text);border:1px solid var(--line)}
+  .gate-hype{margin-top:26px;position:relative}
+  .hype-btn{font-family:inherit;font-weight:900;font-size:clamp(20px,4.5vw,28px);border:none;cursor:pointer;border-radius:999px;padding:18px 46px;color:#08111f;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 12px 32px rgba(255,182,39,.45);transition:transform .12s}
+  .hype-btn:active{transform:scale(.93)}
+  .hype-btn.shake{animation:hype-shake .35s}
+  @keyframes hype-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-1.5deg)}50%{transform:translateX(5px) rotate(1.5deg)}75%{transform:translateX(-3px)}}
+  .hype-msg{margin:16px 0 0;font-weight:900;font-size:clamp(16px,3vw,20px);color:var(--gold2);min-height:1.6em}
+  .hype-count{margin:4px 0 0;color:var(--muted);font-weight:800;font-size:14px}
+  .hype-star{position:fixed;pointer-events:none;font-size:26px;z-index:60;animation:hype-fly 1s ease-out forwards}
+  @keyframes hype-fly{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.6) rotate(160deg)}}
   @media (max-width:560px){.cd-box{min-width:70px;padding:12px 6px 10px}.countdown{gap:8px}}
 </style>
 </head>
@@ -459,12 +468,17 @@
   <div class="gate-card">
     <div class="gate-emoji" aria-hidden="true">🎮🗺️</div>
     <h1>لعبة زاوية تفتح قريبًا!</h1>
-    <p class="gate-sub">اللعبة تفتح مع نزول فيديو الإعلان على القناة<br><b>1 يناير 2027 — ساعة 1 ظهرًا بتوقيت قطر</b><br>٣٠ دولة و٩٠ سؤالًا وتحدّي ضد صديق وبطولة أسبوعية بانتظارك 🏆</p>
+    <p class="gate-sub">اللعبة تفتح مع نزول فيديو الإعلان على القناة<br><b>قريبًا…</b><br>٣٠ دولة و٩٠ سؤالًا وتحدّي ضد صديق وبطولة أسبوعية بانتظارك 🏆</p>
     <div class="countdown" role="timer" aria-label="الوقت المتبقي لافتتاح اللعبة">
       <div class="cd-box"><span class="cd-num" id="cd-days">٠</span><span class="cd-lbl">يوم</span></div>
       <div class="cd-box"><span class="cd-num" id="cd-hours">٠</span><span class="cd-lbl">ساعة</span></div>
       <div class="cd-box"><span class="cd-num" id="cd-mins">٠</span><span class="cd-lbl">دقيقة</span></div>
       <div class="cd-box"><span class="cd-num" id="cd-secs">٠</span><span class="cd-lbl">ثانية</span></div>
+    </div>
+    <div class="gate-hype">
+      <button class="hype-btn" id="hype-btn" type="button">أنا جاهز! 🔥</button>
+      <p class="hype-msg" id="hype-msg" aria-live="polite"></p>
+      <p class="hype-count" id="hype-count"></p>
     </div>
     <div class="gate-links">
       <a class="g-yt" href="channel.html">📺 صفحة القناة</a>
@@ -491,6 +505,72 @@
     var set = function(id, v){ var el = document.getElementById(id); if (el) el.textContent = ar(v); };
     set('cd-days', d); set('cd-hours', pad(h)); set('cd-mins', pad(m)); set('cd-secs', pad(sec));
     return false;
+  }
+  /* hype button */
+  var HYPE_KEY = 'zawya-hype-v1';
+  var hype = 0;
+  try { hype = parseInt(localStorage.getItem(HYPE_KEY) || '0', 10) || 0; } catch(e){}
+  var hypeBtn = document.getElementById('hype-btn');
+  var hypeMsg = document.getElementById('hype-msg');
+  var hypeCount = document.getElementById('hype-count');
+  function hypeText(){
+    if (hype >= 100) return 'مستحيل! أنت بطل زاوية الأول! 🏆';
+    if (hype >= 50) return 'أنت أسطورة زاوية! 👑';
+    if (hype >= 25) return 'الحماس عم يولّع! 🔥🔥';
+    if (hype >= 10) return 'حماسك وصل! 🚀';
+    if (hype >= 1) return 'يلا، كمّل! 💪';
+    return '';
+  }
+  function hypeRender(){
+    if (hypeMsg) hypeMsg.textContent = hypeText();
+    if (hypeCount) hypeCount.textContent = hype > 0 ? 'ضغطت الزر ' + ar(hype) + ' مرة' : '';
+  }
+  function hypeSound(){
+    try {
+      var ex = JSON.parse(localStorage.getItem('zawya-extras-v1') || '{}');
+      if (ex.muted) return;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = hypeSound.ctx || (hypeSound.ctx = new AC());
+      if (ctx.state === 'suspended') ctx.resume();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = 520 + Math.min(hype, 50) * 12;
+      g.gain.setValueAtTime(0.12, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.2);
+    } catch(e){}
+  }
+  function hypeBurst(){
+    if (!hypeBtn || !document.body) return;
+    var r = hypeBtn.getBoundingClientRect();
+    var icons = ['⭐','❤️','🔥','✨','🎉'];
+    for (var i = 0; i < 8; i++){
+      var s = document.createElement('span');
+      s.className = 'hype-star';
+      s.textContent = icons[Math.floor(Math.random() * icons.length)];
+      s.style.left = (r.left + r.width / 2) + 'px';
+      s.style.top = (r.top + r.height / 2) + 'px';
+      s.style.setProperty('--dx', (Math.random() * 260 - 130) + 'px');
+      s.style.setProperty('--dy', (-(60 + Math.random() * 160)) + 'px');
+      document.body.appendChild(s);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1050); })(s);
+    }
+  }
+  if (hypeBtn){
+    hypeRender();
+    hypeBtn.addEventListener('click', function(){
+      hype++;
+      try { localStorage.setItem(HYPE_KEY, String(hype)); } catch(e){}
+      hypeRender();
+      hypeBtn.classList.remove('shake');
+      void hypeBtn.offsetWidth;
+      hypeBtn.classList.add('shake');
+      hypeBurst();
+      hypeSound();
+      if (navigator.vibrate) { try { navigator.vibrate(15); } catch(e){} }
+    });
   }
   if (!tick()){
     var iv = setInterval(function(){ if (tick()) clearInterval(iv); }, 250);
