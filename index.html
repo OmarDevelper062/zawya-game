@@ -94,6 +94,14 @@
     background:#0c1930; color:var(--text); border:1px solid var(--line); font-size:19px; font-weight:900; line-height:1}
   .auth-note{text-align:center; color:var(--muted); font-size:13px; font-weight:700; line-height:1.8; margin:12px 0 0}
 
+  body[data-theme="space"]{--bg:#120826;--bg2:#1d0f3d;--card:#241348;--card2:#2e1a5c;--blue:#8b5cf6;--blue2:#c4b5fd;--gold:#f472b6;--gold2:#fbcfe8;--line:rgba(196,181,253,.25)}
+  body[data-theme="emerald"]{--bg:#06231a;--bg2:#0a3325;--card:#0d3d2c;--card2:#12503a;--blue:#10b981;--blue2:#6ee7b7;--gold:#facc15;--gold2:#fde68a;--line:rgba(110,231,183,.25)}
+  body[data-theme="sunset"]{--bg:#2a0f1e;--bg2:#3d1428;--card:#4a1a30;--card2:#5c213c;--blue:#fb7185;--blue2:#fda4af;--gold:#fb923c;--gold2:#fed7aa;--line:rgba(253,164,175,.25)}
+  body[data-theme="royal"]{--bg:#1a1405;--bg2:#2a2008;--card:#382b0d;--card2:#473712;--blue:#eab308;--blue2:#fde047;--gold:#f59e0b;--gold2:#fcd34d;--line:rgba(253,224,71,.28)}
+  .shop-btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#08111f;border:0;border-radius:999px;padding:8px 18px;font-weight:900;font-size:15px;box-shadow:0 6px 20px rgba(255,182,39,.4)}
+  .shop-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 4px}
+  .shop-head h2{margin:0;font-size:clamp(26px,5vw,36px);font-weight:900}
+  .shop-balance{margin-inline-start:auto}
   .screen{display:none}
   .screen.active{display:block; animation:fadeIn .35s ease}
   @keyframes fadeIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
@@ -593,6 +601,7 @@
       </span>
       <span class="pill"><span class="coin-ico" aria-hidden="true">🪙</span><span class="lbl">عملات</span><span id="hud-coins">٠</span></span>
       <span class="pill" id="hud-day-pill" hidden><span aria-hidden="true">🔥</span><span class="lbl">أيام متتالية</span><span id="hud-day-streak">٠</span></span>
+      <button class="shop-btn" id="shop-open-btn" type="button">🛒 المتجر</button>
       <a class="channel-link" href="channel.html">قناتي 📺</a>
       <button class="account-btn" id="account-btn">تسجيل الدخول</button>
       <span class="user-chip" id="user-chip" hidden>
@@ -616,6 +625,7 @@
         <div class="card"><div class="num">٣</div><div><h3>اصطد الحرف</h3><p>حرف ذهبي مخبّى بيظهر لحظات بكل مستوى. اكبسه قبل ما يختفي واجمع الكلمات السرية الثلاث.</p></div></div>
       </div>
       <button class="big-btn" id="start-btn">ابدأ اللعب</button>
+      <button class="big-btn" id="shop-open-btn2" type="button" style="background:linear-gradient(135deg,var(--blue2),var(--blue));color:#08111f">🛒 متجر زاوية</button>
       <p class="meta">٣٠ دولة &nbsp;•&nbsp; ٩٠ سؤالًا &nbsp;•&nbsp; تحدي يومي &nbsp;•&nbsp; ثلاث كلمات سرية</p>
       <p class="meta" id="guest-note">فيك تلعب كضيف فورًا، أو سجّل دخولك حتى ينحفظ تقدّمك وتدخل لوحة الصدارة العالمية.</p>
       <a class="dl-cta" href="download.html">📱 حمّل اللعبة على أندرويد</a>
@@ -668,15 +678,6 @@
       </div>
     </section>
 
-    <section class="panel" aria-label="متجر زاوية">
-      <h3>🛒 متجر زاوية</h3>
-      <p>اكسب عملات من الإجابات الصحيحة وإكمال الدول والتحدي اليومي، واصرفها على مساعدات تستعملها وقت الأسئلة. رصيدك: <b style="color:var(--gold2)"><span id="shop-coins">٠</span> عملة</b></p>
-      <div class="shop-grid">
-        <div class="shop-item"><div class="ico">❤️</div><b>قلب إضافي</b><span>يزيد قلبًا واحدًا أثناء اللعب (حتى ٥ قلوب).</span><div class="own" id="own-heart"></div><button class="buy-btn" data-buy="heart">اشترِ بـ٤٠ 🪙</button></div>
-        <div class="shop-item"><div class="ico">❄️</div><b>تجميد الوقت</b><span>يضيف ١٠ ثوانٍ لوقت السؤال الحالي.</span><div class="own" id="own-freeze"></div><button class="buy-btn" data-buy="freeze">اشترِ بـ٣٠ 🪙</button></div>
-        <div class="shop-item"><div class="ico">💡</div><b>تلميح</b><span>يحذف إجابتين خاطئتين من السؤال الحالي.</span><div class="own" id="own-hint"></div><button class="buy-btn" data-buy="hint">اشترِ بـ٢٥ 🪙</button></div>
-      </div>
-    </section>
 
     <section class="panel" aria-label="الإنجازات">
       <h3>🏅 الإنجازات</h3>
@@ -718,6 +719,43 @@
       <p id="weekly-word"></p>
     </section>
 
+    <div class="levels" id="levels"></div>
+  </main>
+
+  <!-- ======= SHOP ======= -->
+  <main class="screen" id="screen-shop">
+    <div class="shop-head">
+      <h2>🛒 متجر زاوية</h2>
+      <span class="pill shop-balance"><span class="coin-ico" aria-hidden="true">🪙</span><span class="lbl">رصيدك</span><span id="shop-balance">٠</span></span>
+      <button class="back-btn" id="shop-back-btn" type="button">رجوع للخريطة</button>
+    </div>
+    <p style="color:var(--muted);font-weight:700;line-height:1.8">اصرف عملاتك على مساعدات تنفعك باللعب، وسكنات لشخصيتك، وثيمات تغيّر شكل اللعبة كلها.</p>
+    <section class="panel" aria-label="متجر زاوية">
+      <h3>🛒 متجر زاوية</h3>
+      <p>اكسب عملات من الإجابات الصحيحة وإكمال الدول والتحدي اليومي، واصرفها على مساعدات تستعملها وقت الأسئلة. رصيدك: <b style="color:var(--gold2)"><span id="shop-coins">٠</span> عملة</b></p>
+      <div class="shop-grid">
+        <div class="shop-item"><div class="ico">❤️</div><b>قلب إضافي</b><span>يزيد قلبًا واحدًا أثناء اللعب (حتى ٥ قلوب).</span><div class="own" id="own-heart"></div><button class="buy-btn" data-buy="heart">اشترِ بـ٤٠ 🪙</button></div>
+        <div class="shop-item"><div class="ico">❄️</div><b>تجميد الوقت</b><span>يضيف ١٠ ثوانٍ لوقت السؤال الحالي.</span><div class="own" id="own-freeze"></div><button class="buy-btn" data-buy="freeze">اشترِ بـ٣٠ 🪙</button></div>
+        <div class="shop-item"><div class="ico">💡</div><b>تلميح</b><span>يحذف إجابتين خاطئتين من السؤال الحالي.</span><div class="own" id="own-hint"></div><button class="buy-btn" data-buy="hint">اشترِ بـ٢٥ 🪙</button></div>
+        <div class="shop-item"><div class="ico">⏭️</div><b>تخطي سؤال</b><span>تخطَّ سؤالًا صعبًا بدون خسارة قلب.</span><div class="own" id="own-skip"></div><button class="buy-btn" data-buy="skip">اشترِ بـ٦٠ 🪙</button></div>
+        <div class="shop-item"><div class="ico">✨</div><b>مضاعفة العملات</b><span>فعّلها أثناء اللعب لتصير كل عملة تكسبها بهالمحاولة ضعفين.</span><div class="own" id="own-double"></div><button class="buy-btn" data-buy="double">اشترِ بـ٨٠ 🪙</button></div>
+        <div class="shop-item"><div class="ico">🛟</div><b>إنقاذ</b><span>إذا خلصت قلوبك، بيرجع لك قلبين وتكمل بدل ما تخسر المحاولة.</span><div class="own" id="own-revive"></div><button class="buy-btn" data-buy="revive">اشترِ بـ١٠٠ 🪙</button></div>
+        <div class="shop-item"><div class="ico">🛡️</div><b>درع الحماية</b><span>يحميك من خسارة قلب عند أول إجابة خاطئة، ويُستهلك تلقائيًا.</span><div class="own" id="own-shield"></div><button class="buy-btn" data-buy="shield">اشترِ بـ٧٠ 🪙</button></div>
+        <div class="shop-item"><div class="ico">🧲</div><b>مغناطيس الحروف</b><span>استعمله أثناء أي مستوى ليجذب الحرف المخبّى فورًا.</span><div class="own" id="own-magnet"></div><button class="buy-btn" data-buy="magnet">اشترِ بـ٩٠ 🪙</button></div>
+        <div class="shop-item"><div class="ico">🎁</div><b>صندوق المفاجأة</b><span>افتحه فورًا: عملات أو مساعدة عشوائية، ويمكن تربح أكثر من سعره.</span><div class="own">جرب حظك!</div><button class="buy-btn" data-buy="mystery">افتح بـ٥٠ 🪙</button></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="سكنات الشخصية">
+      <h3>🎭 سكنات الشخصية</h3>
+      <p>غيّر شكل شخصيتك باللعبة. السكن يظهر بالمتجر وبأعلى اللعبة.</p>
+      <div class="shop-grid" id="skin-grid"></div>
+    </section>
+    <section class="panel" aria-label="ثيمات اللعبة">
+      <h3>🎨 ثيمات اللعبة</h3>
+      <p>ثيمات تغيّر ألوان اللعبة وشكلها بالكامل. جرّب وبدّل بين اللي تملكه أي وقت.</p>
+      <div class="shop-grid" id="theme-grid"></div>
+    </section>
     <section class="panel" aria-label="شخصيتك ومتجر الملابس">
       <h3>👤 شخصيتك ومتجر الملابس</h3>
       <div class="char-stage">
@@ -726,7 +764,6 @@
       </div>
       <div class="shop-grid" id="wardrobe-grid"></div>
     </section>
-    <div class="levels" id="levels"></div>
   </main>
 
   <!-- ======= QUIZ ======= -->
@@ -750,6 +787,10 @@
         <button class="power-btn" id="power-heart">❤️ قلب إضافي (<span id="pow-heart">٠</span>)</button>
         <button class="power-btn" id="power-freeze">❄️ +١٠ ثوانٍ (<span id="pow-freeze">٠</span>)</button>
         <button class="power-btn" id="power-hint">💡 تلميح (<span id="pow-hint">٠</span>)</button>
+        <button class="power-btn" id="power-skip">⏭️ تخطي (<span id="pow-skip">٠</span>)</button>
+        <button class="power-btn" id="power-double">✨ عملات ×٢ (<span id="pow-double">٠</span>)</button>
+        <button class="power-btn" id="power-magnet">🧲 مغناطيس حرف (<span id="pow-magnet">٠</span>)</button>
+        <button class="power-btn" id="power-shield" disabled>🛡️ درع (<span id="pow-shield">٠</span>)</button>
       </div>
       <p class="question" id="question"></p>
       <div class="options" id="options"></div>
@@ -1200,7 +1241,7 @@ var state = {
   score:0, hearts:3, streak:0, completed:0, letters:{},
   level:-1, q:0, levelScore:0, answered:false, firstTry:{},
   board:[], saved:false, muted:false, playerName:"",
-  coins:0, coinsEarned:0, inventory:{heart:0,freeze:0,hint:0},
+  coins:0, coinsEarned:0, inventory:{heart:0,freeze:0,hint:0,skip:0,double:0,revive:0,shield:0,magnet:0}, coinBoost:false,
   achievements:{}, dayStreak:0, lastPlayDay:"", dailyDone:"",
   mode:"level", dailyQs:[], dailyCorrect:0, levelWrong:0, levelCoins:0, qResults:[]
 };
@@ -1220,7 +1261,7 @@ function loadLocal(){
     if(typeof d.coins==="number") state.coins=Math.max(0,d.coins);
     if(typeof d.coinsEarned==="number") state.coinsEarned=Math.max(0,d.coinsEarned);
     if(d.inventory&&typeof d.inventory==="object")
-      ["heart","freeze","hint"].forEach(function(k){
+      ["heart","freeze","hint","skip","double","revive","shield","magnet"].forEach(function(k){
         if(typeof d.inventory[k]==="number") state.inventory[k]=Math.max(0,d.inventory[k]);
       });
     if(d.achievements&&typeof d.achievements==="object") state.achievements=d.achievements;
@@ -1275,7 +1316,7 @@ function applyMergedProgress(p){
   if(typeof p.coins==="number") state.coins=Math.max(state.coins,p.coins);
   if(typeof p.coinsEarned==="number") state.coinsEarned=Math.max(state.coinsEarned,p.coinsEarned);
   if(p.inventory&&typeof p.inventory==="object")
-    ["heart","freeze","hint"].forEach(function(k){
+    ["heart","freeze","hint","skip","double","revive","shield","magnet"].forEach(function(k){
       if(typeof p.inventory[k]==="number") state.inventory[k]=Math.max(state.inventory[k],p.inventory[k]);
     });
   if(p.achievements&&typeof p.achievements==="object")
@@ -1411,7 +1452,7 @@ function pickLevel(i,el){
 
 
 /* ================= coins / achievements / daily / shop ================= */
-var SHOP={heart:40,freeze:30,hint:25};
+var SHOP={heart:40,freeze:30,hint:25,skip:60,double:80,revive:100,shield:70,magnet:90,mystery:50};
 var ACHIEVEMENTS=[
  {id:"first",ico:"🗺️",name:"أول خطوة",desc:"أكمل أول دولة"},
  {id:"ten",ico:"🌍",name:"نصف الخريطة",desc:"أكمل ١٠ دول"},
@@ -1427,6 +1468,7 @@ var ACHIEVEMENTS=[
 ];
 function addCoins(n){
   if(n<=0) return;
+  if(state.coinBoost) n*=2;
   state.coins+=n; state.coinsEarned+=n; state.levelCoins+=n;
   if(state.coinsEarned>=500) unlockAch("coins");
 }
@@ -1490,7 +1532,7 @@ function currentItem(){
 function startDaily(){
   if(state.dailyDone===todayStr()){ toast("خلّصت تحدي اليوم أصلًا — ارجع بكرا لتحدي جديد."); return; }
   touchPlayDay();
-  state.mode="daily"; state.dailyQs=dailyQuestionsFor(todayStr());
+  state.mode="daily"; state.coinBoost=false; state.dailyQs=dailyQuestionsFor(todayStr());
   state.q=0; state.levelScore=0; state.levelWrong=0; state.levelCoins=0;
   state.dailyCorrect=0; state.qResults=[];
   if(state.hearts<=0) state.hearts=3;
@@ -1507,8 +1549,8 @@ function renderPanels(){
   var db=$("daily-btn");
   db.disabled=done;
   db.textContent=done?"أنجزت تحدي اليوم ✓":"العب تحدي اليوم";
-  $("shop-coins").textContent=ar(state.coins);
-  ["heart","freeze","hint"].forEach(function(k){
+  $("shop-coins").textContent=ar(state.coins); var _sb=$("shop-balance"); if(_sb)_sb.textContent=ar(state.coins);
+  ["heart","freeze","hint","skip","double","revive","shield","magnet"].forEach(function(k){
     $("own-"+k).textContent="عندك: "+ar(state.inventory[k]);
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"),function(b){
@@ -1524,6 +1566,16 @@ function renderPanels(){
 }
 function buyItem(kind){
   var price=SHOP[kind];
+  if(kind==="mystery"){
+    if(state.coins<price){ sndBad(); toast("عملاتك ما بتكفي — بدك "+ar(price)+" عملة."); return false; }
+    state.coins-=price;
+    var prizes=[{t:"١٢٠ عملة",coins:120},{t:"٨٠ عملة",coins:80},{t:"٤٠ عملة",coins:40},{t:"٢٠ عملة",coins:20},{t:"قلب إضافي ❤️",item:"heart"},{t:"تلميح 💡",item:"hint"},{t:"تخطي سؤال ⏭️",item:"skip"},{t:"درع حماية 🛡️",item:"shield"}];
+    var prize=prizes[Math.floor(Math.random()*prizes.length)];
+    if(prize.coins)addCoins(prize.coins); if(prize.item)state.inventory[prize.item]++;
+    sndFanfare(); confetti(); persist(); renderHUD(); renderPanels(); renderPowerBar();
+    toast("🎁 صندوق المفاجأة أعطاك: "+prize.t+"!");
+    return true;
+  }
   if(state.coins<price){ sndBad(); toast("عملاتك ما بتكفي — بدك "+ar(price)+" عملة."); return false; }
   state.coins-=price; state.inventory[kind]++;
   sndLetter(); persist(); renderHUD(); renderPanels(); renderPowerBar();
@@ -1531,16 +1583,30 @@ function buyItem(kind){
   return true;
 }
 function renderPowerBar(){
-  ["heart","freeze","hint"].forEach(function(k){
-    $("pow-"+k).textContent=ar(state.inventory[k]);
-    $("power-"+k).disabled=state.inventory[k]<=0||state.answered;
+  var labels={heart:"❤️ قلب",freeze:"❄️ +١٠ ثوانٍ",hint:"💡 تلميح",skip:"⏭️ تخطي",double:"✨ عملات ×٢",magnet:"🧲 مغناطيس حرف"};
+  ["heart","freeze","hint","skip","double","magnet"].forEach(function(k){
+    var b=$("power-"+k); if(!b) return;
+    if(k==="double"&&state.coinBoost){
+      b.textContent="✨ عملات ×٢ مفعّلة ✓"; b.disabled=true; return;
+    }
+    b.textContent=labels[k]+(state.inventory[k]>0?" ("+ar(state.inventory[k])+")":" — "+ar(SHOP[k])+" 🪙");
+    b.disabled=state.answered||(state.inventory[k]<=0&&state.coins<SHOP[k]);
   });
+  var sh=$("power-shield"); if(sh){sh.textContent="🛡️ درع ("+ar(state.inventory.shield)+")";sh.disabled=true;}
 }
 function usePower(kind){
   if(state.answered) return false;
-  if(state.inventory[kind]<=0){ toast("ما عندك منها — اشترِ من المتجر بالخريطة."); return false; }
+  if(kind==="double"&&state.coinBoost){ toast("مضاعفة العملات مفعّلة أصلًا بهالمحاولة ✨"); return false; }
+  if(kind==="heart"&&state.hearts>=5){ toast("قلوبك ممتلئة (٥)."); return false; }
+  if(kind==="magnet"&&(state.mode!=="level"||state.letters[state.level])){ toast("الحرف المخبّى مجمّع أصلًا بهالمستوى."); return false; }
+  if(kind==="hint"&&!Array.prototype.some.call($("options").children,function(b){return !b.dataset.ok&&!b.disabled;})){ toast("ما ضلّ إجابات خاطئة تنحذف."); return false; }
+  if(state.inventory[kind]<=0){
+    if(state.coins<SHOP[kind]){ toast("عملاتك ما بتكفي — بدك "+ar(SHOP[kind])+" عملة."); return false; }
+    state.coins-=SHOP[kind]; state.inventory[kind]++;
+    toast("اشتريتها بـ"+ar(SHOP[kind])+" 🪙 واستعملتها فورًا.");
+  }
   if(kind==="heart"){
-    if(state.hearts>=5){ toast("قلوبك ممتلئة (٥)."); return false; }
+    
     state.inventory.heart--; state.hearts++;
     toast("❤️ صار عندك "+ar(state.hearts)+" قلوب.");
   }else if(kind==="freeze"){
@@ -1550,10 +1616,40 @@ function usePower(kind){
     var wrong=Array.prototype.filter.call($("options").children,function(b){
       return !b.dataset.ok&&!b.disabled;
     });
-    if(!wrong.length){ toast("ما ضلّ إجابات خاطئة تنحذف."); return false; }
+    
     state.inventory.hint--;
     shuffle(wrong).slice(0,2).forEach(function(b){ b.disabled=true; b.classList.add("dim"); });
     toast("💡 حذفنا إجابتين خاطئتين.");
+  }else if(kind==="double"){
+    state.inventory.double--; state.coinBoost=true;
+    toast("✨ مضاعفة العملات مفعّلة! كل عملة بهالمحاولة صارت ضعفين.");
+  }else if(kind==="magnet"){
+    if(state.mode!=="level"||state.letters[state.level]){ toast("الحرف المخبّى مجمّع أصلًا بهالمستوى."); return false; }
+    state.inventory.magnet--; state.letters[state.level]=true;
+    state.score+=50; state.levelScore+=50;
+    $("hidden-letter").classList.remove("show");
+    checkProgressAchievements();
+    toast("🧲 المغناطيس جذب الحرف «"+SECRET[state.level]+"» ‎+٥٠ نقطة");
+  }else if(kind==="skip"){
+    state.inventory.skip--;
+    state.answered=true; clearTimers();
+    var item=currentItem();
+    state.qResults[state.q]=false;
+    if(state.mode==="level"){
+      var key=state.level+"-"+state.q;
+      if(!(key in state.firstTry)) state.firstTry[key]=false;
+    }
+    var dots=$("q-dots").children; dots[state.q].className="bad";
+    Array.prototype.forEach.call($("options").children,function(b){
+      b.disabled=true;
+      if(b.dataset.ok) b.classList.add("correct"); else b.classList.add("dim");
+    });
+    var fb=$("feedback");
+    fb.className="feedback show bad";
+    fb.innerHTML="<b>⏭️ تخطيت السؤال بدون خسارة قلب.</b> الإجابة الصحيحة مظللة بالأخضر.<br>"+item.why;
+    var nb=$("next-btn");
+    nb.textContent=state.q<currentTotal()-1?"السؤال اللي بعده":(state.mode==="daily"?"شوف نتيجة التحدي":"شوف نتيجة الدولة");
+    nb.classList.add("show"); nb.focus({preventScroll:true});
   }
   sndLetter(); persist(); renderHUD(); renderPowerBar();
   return true;
@@ -1562,14 +1658,14 @@ $("daily-btn").addEventListener("click",function(){ sndClick(); startDaily(); })
 Array.prototype.forEach.call(document.querySelectorAll("[data-buy]"),function(b){
   b.addEventListener("click",function(){ buyItem(b.dataset.buy); });
 });
-["heart","freeze","hint"].forEach(function(k){
+["heart","freeze","hint","skip","double","magnet"].forEach(function(k){
   $("power-"+k).addEventListener("click",function(){ usePower(k); });
 });
 
 /* ================= quiz ================= */
 function startLevel(i){
   touchPlayDay();
-  state.mode="level"; state.level=i; state.q=0; state.levelScore=0;
+  state.mode="level"; state.coinBoost=false; state.level=i; state.q=0; state.levelScore=0;
   state.levelWrong=0; state.levelCoins=0; state.qResults=[];
   if(state.hearts<=0) state.hearts=3;
   var l=LEVELS[i];
@@ -1666,13 +1762,16 @@ function answer(btn,ok,timeout){
     if(window.__addWeekly) window.__addWeekly(pts);
     sndGood();
     fb.className="feedback show good";
-    fb.innerHTML="<b>صح! أحسنت.</b> <span class='pts'>+"+ar(pts)+" نقطة</span> • +٥ 🪙"+
+    fb.innerHTML="<b>صح! أحسنت.</b> <span class='pts'>+"+ar(pts)+" نقطة</span> • +"+ar(state.coinBoost?10:5)+" 🪙"+
       (state.streak>=2?" • سلسلة "+ar(state.streak)+" إجابات صحيحة":"")+"<br>"+item.why;
   }else{
-    state.streak=0; state.hearts=Math.max(0,state.hearts-1); state.levelWrong++;
+    state.streak=0; state.levelWrong++;
+    var shielded=false;
+    if(state.inventory.shield>0){state.inventory.shield--;shielded=true;}
+    else state.hearts=Math.max(0,state.hearts-1);
     sndBad();
     fb.className="feedback show bad";
-    fb.innerHTML="<b>"+(timeout?"خلص الوقت!":"مو صح.")+"</b> الإجابة الصحيحة مظللة بالأخضر، وخسرت قلبًا.<br>"+item.why;
+    fb.innerHTML="<b>"+(timeout?"خلص الوقت!":"مو صح.")+"</b> الإجابة الصحيحة مظللة بالأخضر، "+(shielded?"بس الدرع حماك وما خسرت قلبًا 🛡️":"وخسرت قلبًا")+".<br>"+item.why;
   }
   renderHUD(); renderPowerBar(); persist();
   var nb=$("next-btn");
@@ -1681,6 +1780,11 @@ function answer(btn,ok,timeout){
 }
 $("next-btn").addEventListener("click",function(){
   sndClick();
+  if(state.hearts<=0&&state.inventory.revive>0){
+    state.inventory.revive--; state.hearts=2;
+    sndFanfare(); persist(); renderHUD();
+    toast("🛟 الإنقاذ اشتغل! رجع لك قلبين وكملت المحاولة.");
+  }
   if(state.hearts<=0){failLevel();return;}
   if(state.q<currentTotal()-1){state.q++;renderQuestion();}
   else completeLevel();
@@ -1905,7 +2009,7 @@ $("auth-form").addEventListener("submit",function(e){ e.preventDefault(); });
 "use strict";
 /* ===== extras: modes, friend challenge, weekly, wheel, map mode, music, wardrobe ===== */
 var EX_KEY="zawya-extras-v1";
-var ex={wheelLast:"",owned:{},equipped:{hat:"",glasses:"",acc:""},weeklyKey:"",weeklyScore:0,weeklyBoard:[],muted:false,music:false};
+var ex={wheelLast:"",owned:{},equipped:{hat:"",glasses:"",acc:""},weeklyKey:"",weeklyScore:0,weeklyBoard:[],muted:false,music:false,skinOwned:{},skin:"",themeOwned:{},theme:""};
 try{var _raw=localStorage.getItem(EX_KEY);if(_raw){var _d=JSON.parse(_raw);for(var _k in ex)if(_k in _d)ex[_k]=_d[_k];}}catch(e){}
 function exSave(){try{localStorage.setItem(EX_KEY,JSON.stringify(ex));}catch(e){}}
 function isoWeekKey(d){d=d||new Date();var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var day=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-day+3);var first=new Date(Date.UTC(t.getUTCFullYear(),0,4));var wk=1+Math.round(((t-first)/864e5-3+((first.getUTCDay()+6)%7))/7);return t.getUTCFullYear()+"-W"+(wk<10?"0":"")+wk;}
@@ -1971,7 +2075,7 @@ function buildModeQs(mode,seed){
 /* ---- generic extra quiz engine ---- */
 var exq={qs:[],i:0,score:0,correct:0,answered:false,title:"",onDone:null,mapTargets:[]};
 function startExtra(title,icon,qs,onDone){
-  touchPlayDay();exq={qs:qs,i:0,score:0,correct:0,answered:false,title:title,onDone:onDone,mapTargets:[]};
+  touchPlayDay();state.coinBoost=false;exq={qs:qs,i:0,score:0,correct:0,answered:false,title:title,onDone:onDone,mapTargets:[]};
   $("extra-flag").textContent=icon;$("extra-title").textContent=title;
   show("screen-extra");renderExtra();
 }
@@ -2016,7 +2120,7 @@ function answerExtra(btn,ok){
       b.disabled=true;if(b.dataset.ok)b.classList.add("correct");else if(b===btn)b.classList.add("wrong");else b.classList.add("dim");});
   }
   if(ok){exq.correct++;exq.score+=100;state.score+=100;addCoins(5);window.__addWeekly(100);sndGood();
-    fb.className="feedback show good";fb.innerHTML="<b>صح! +١٠٠ نقطة و+٥ 🪙</b><br>"+item.why;
+    fb.className="feedback show good";fb.innerHTML="<b>صح! +١٠٠ نقطة و+"+ar(state.coinBoost?10:5)+" 🪙</b><br>"+item.why;
   }else{sndBad();fb.className="feedback show bad";fb.innerHTML="<b>مو صح.</b><br>"+item.why;}
   renderHUD();persist();
   var nb=$("extra-next");nb.textContent=exq.i<exq.qs.length-1?"التالي":"شوف النتيجة";nb.classList.add("show");
@@ -2139,8 +2243,10 @@ function renderCharacter(){
   $("char-hat").textContent=ex.equipped.hat&&byId[ex.equipped.hat]?byId[ex.equipped.hat].ico:"";
   $("char-glasses").textContent=ex.equipped.glasses&&byId[ex.equipped.glasses]?byId[ex.equipped.glasses].ico:"";
   $("char-acc").textContent=ex.equipped.acc&&byId[ex.equipped.acc]?byId[ex.equipped.acc].ico:"";
+  var skinEmoji=(window.__skinEmoji?window.__skinEmoji():"🧑");
+  var ce=$("char-emoji"); if(ce)ce.textContent=skinEmoji;
   var brand=$("brand-char");
-  if(brand)brand.textContent=(ex.equipped.hat&&byId[ex.equipped.hat]?byId[ex.equipped.hat].ico:"")+"🧑";
+  if(brand)brand.textContent=(ex.equipped.hat&&byId[ex.equipped.hat]?byId[ex.equipped.hat].ico:"")+skinEmoji;
   var grid=$("wardrobe-grid");grid.innerHTML="";
   WARDROBE.forEach(function(w){
     var owned=!!ex.owned[w.id],worn=ex.equipped[w.slot]===w.id;
@@ -2182,9 +2288,67 @@ document.addEventListener("click",function once(){
   document.removeEventListener("click",once);
 });
 
+/* ---- skins, themes, dedicated shop screen ---- */
+var SKINS=[{id:"hero",ico:"🦸",name:"بطل خارق",price:150},{id:"astro",ico:"🧑‍🚀",name:"رائد فضاء",price:250},{id:"ninja",ico:"🥷",name:"نينجا",price:200},{id:"robot",ico:"🤖",name:"روبوت",price:300},{id:"lion",ico:"🦁",name:"أسد",price:180},{id:"wizard",ico:"🧙",name:"ساحر",price:220}];
+window.__skinEmoji=function(){var sk=SKINS.filter(function(x){return x.id===ex.skin;})[0];return sk?sk.ico:"🧑";};
+function renderSkins(){
+  var grid=$("skin-grid");if(!grid)return;grid.innerHTML="";
+  var def=document.createElement("div");def.className="shop-item";
+  def.innerHTML='<div class="ico">🧑</div><b>الشخصية الأساسية</b><span>'+(ex.skin?"":"لابسها هلا ✓")+"</span>";
+  var db=document.createElement("button");db.className="buy-btn";db.textContent=ex.skin?"البسها":"مفعّلة ✓";db.disabled=!ex.skin;
+  db.addEventListener("click",function(){ex.skin="";exSave();renderSkins();renderCharacter();sndClick();});
+  def.appendChild(db);grid.appendChild(def);
+  SKINS.forEach(function(sk){
+    var owned=!!ex.skinOwned[sk.id],worn=ex.skin===sk.id;
+    var d=document.createElement("div");d.className="shop-item";
+    d.innerHTML='<div class="ico">'+sk.ico+"</div><b>"+sk.name+"</b><span>"+(owned?(worn?"لابسها هلا ✓":"عندك ياها"):"سكن خاص لشخصيتك")+"</span>";
+    var b=document.createElement("button");b.className="buy-btn";
+    b.textContent=owned?(worn?"مفعّلة ✓":"البسها"):("اشترِ بـ"+ar(sk.price)+" 🪙");
+    b.disabled=worn||(!owned&&state.coins<sk.price);
+    b.addEventListener("click",function(){
+      if(!ex.skinOwned[sk.id]){
+        if(state.coins<sk.price){sndBad();toast("عملاتك ما بتكفي — بدك "+ar(sk.price)+" عملة.");return;}
+        state.coins-=sk.price;ex.skinOwned[sk.id]=true;sndFanfare();toast("اشتريت سكن "+sk.name+" "+sk.ico);
+      }else sndClick();
+      ex.skin=sk.id;exSave();persist();renderHUD();renderPanels();renderSkins();renderCharacter();
+    });
+    d.appendChild(b);grid.appendChild(d);
+  });
+}
+var THEMES=[{id:"space",ico:"🌌",name:"ثيم الفضاء",price:150},{id:"emerald",ico:"🌿",name:"ثيم الزمرد",price:120},{id:"sunset",ico:"🌅",name:"ثيم الغروب",price:120},{id:"royal",ico:"👑",name:"ثيم الملكي الذهبي",price:350}];
+function applyTheme(){if(ex.theme)document.body.setAttribute("data-theme",ex.theme);else document.body.removeAttribute("data-theme");}
+function renderThemes(){
+  var grid=$("theme-grid");if(!grid)return;grid.innerHTML="";
+  var def=document.createElement("div");def.className="shop-item";
+  def.innerHTML='<div class="ico">🌍</div><b>الثيم الأساسي</b><span>'+(ex.theme?"":"مفعّل هلا ✓")+"</span>";
+  var db=document.createElement("button");db.className="buy-btn";db.textContent=ex.theme?"فعّله":"مفعّل ✓";db.disabled=!ex.theme;
+  db.addEventListener("click",function(){ex.theme="";exSave();applyTheme();renderThemes();sndClick();});
+  def.appendChild(db);grid.appendChild(def);
+  THEMES.forEach(function(th){
+    var owned=!!ex.themeOwned[th.id],active=ex.theme===th.id;
+    var d=document.createElement("div");d.className="shop-item";
+    d.innerHTML='<div class="ico">'+th.ico+"</div><b>"+th.name+"</b><span>"+(owned?(active?"مفعّل هلا ✓":"عندك ياه"):"يغيّر ألوان اللعبة كلها")+"</span>";
+    var b=document.createElement("button");b.className="buy-btn";
+    b.textContent=owned?(active?"مفعّل ✓":"فعّله"):("اشترِ بـ"+ar(th.price)+" 🪙");
+    b.disabled=active||(!owned&&state.coins<th.price);
+    b.addEventListener("click",function(){
+      if(!ex.themeOwned[th.id]){
+        if(state.coins<th.price){sndBad();toast("عملاتك ما بتكفي — بدك "+ar(th.price)+" عملة.");return;}
+        state.coins-=th.price;ex.themeOwned[th.id]=true;sndFanfare();toast("اشتريت "+th.name+" "+th.ico);
+      }else sndClick();
+      ex.theme=th.id;exSave();applyTheme();persist();renderHUD();renderPanels();renderThemes();
+    });
+    d.appendChild(b);grid.appendChild(d);
+  });
+}
+function openShop(){sndClick();renderPanels();renderSkins();renderThemes();renderCharacter();show("screen-shop");window.scrollTo(0,0);}
+["shop-open-btn","shop-open-btn2"].forEach(function(id){var b=$(id);if(b)b.addEventListener("click",openShop);});
+var _shopBack=$("shop-back-btn");if(_shopBack)_shopBack.addEventListener("click",function(){sndClick();buildMap();show("screen-map");});
+applyTheme();
+
 /* ---- init extras ---- */
 if(ex.muted){state.muted=true;var sb=$("sound-btn");sb.textContent="الصوت: صامت";sb.setAttribute("aria-pressed","true");}
-renderWeekly();renderWheel();renderCharacter();
+renderWeekly();renderWheel();renderCharacter();renderSkins();renderThemes();
 if(window.__refreshWeekly)setTimeout(window.__refreshWeekly,1500);
 window.__extras={ex:ex,buildModeQs:buildModeQs,challengeQs:challengeQs,challengeLink:challengeLink,wardrobeAction:wardrobeAction,WARDROBE:WARDROBE,startExtra:startExtra};
 
@@ -2250,7 +2414,7 @@ function mergedProgress(nameOverride) {
     firstTry: local.firstTry || {},
     coins: local.coins || 0,
     coinsEarned: Math.max(local.coinsEarned || 0, cloud.coinsEarned || 0),
-    inventory: local.inventory || { heart: 0, freeze: 0, hint: 0 },
+    inventory: local.inventory || { heart: 0, freeze: 0, hint: 0, skip: 0, double: 0, revive: 0, shield: 0, magnet: 0 },
     achievements,
     dayStreak: localDay >= cloudDay ? (local.dayStreak || 0) : (cloud.dayStreak || 0),
     lastPlayDay: localDay >= cloudDay ? localDay : cloudDay,
@@ -2443,7 +2607,7 @@ if (auth && db) {
           firstTry: (v.firstTry && typeof v.firstTry === "object") ? v.firstTry : {},
           coins: typeof v.coins === "number" ? v.coins : 0,
           coinsEarned: typeof v.coinsEarned === "number" ? v.coinsEarned : 0,
-          inventory: (v.inventory && typeof v.inventory === "object") ? v.inventory : { heart: 0, freeze: 0, hint: 0 },
+          inventory: (v.inventory && typeof v.inventory === "object") ? v.inventory : { heart: 0, freeze: 0, hint: 0, skip: 0, double: 0, revive: 0, shield: 0, magnet: 0 },
           achievements: (v.achievements && typeof v.achievements === "object") ? v.achievements : {},
           dayStreak: typeof v.dayStreak === "number" ? v.dayStreak : 0,
           lastPlayDay: typeof v.lastPlayDay === "string" ? v.lastPlayDay : "",
